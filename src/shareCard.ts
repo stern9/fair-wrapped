@@ -67,7 +67,7 @@ function fitText(
   return truncate(ctx, text, maxW);
 }
 
-export async function downloadSummaryPng(data: WrappedData, ch: WrappedChannel): Promise<string> {
+export async function downloadSummaryPng(data: WrappedData, ch: WrappedChannel): Promise<"shared" | "downloaded"> {
   const W = 1080;
   const H = 1350;
   const canvas = document.createElement("canvas");
@@ -280,6 +280,18 @@ export async function downloadSummaryPng(data: WrappedData, ch: WrappedChannel):
     throw new Error("No se pudo codificar la imagen PNG.");
   }
   const filename = `${data.community.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-wrapped-${ch.period_badge}.png`;
+  const file = new File([blob], filename, { type: "image/png" });
+  if (typeof navigator !== "undefined" && typeof navigator.share === "function" && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: data.title });
+      return "shared";
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return "shared";
+      }
+      // Si falla el share sheet nativo, cae al fallback de descarga directa.
+    }
+  }
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.download = filename;
@@ -288,5 +300,5 @@ export async function downloadSummaryPng(data: WrappedData, ch: WrappedChannel):
   link.click();
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  return filename;
+  return "downloaded";
 }

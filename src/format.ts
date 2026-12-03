@@ -40,6 +40,12 @@ export function monthFull(ym: string): string {
   return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${ym.slice(0, 4)}`;
 }
 
+export function monthNameOnly(ym: string): string {
+  const m = Number(ym.slice(5, 7)) - 1;
+  const name = MONTHS_ES[m] ?? ym;
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+}
+
 export function fmtDayShort(iso: string): string {
   const parts = iso.slice(0, 10).split("-");
   if (parts.length !== 3) return iso;
