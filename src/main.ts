@@ -969,10 +969,9 @@ function mountApp(root: HTMLElement, st: AppState): void {
   let activeTouchId: number | null = null;
   let touchStartX = 0;
   let touchStartY = 0;
-  let currentStageEl: HTMLElement | null = null;
 
   const rerender = (focusKey?: string, resetScroll = false): void => {
-    const prevStageScrollTop = currentStageEl?.scrollTop ?? 0;
+    const prevScrollY = window.scrollY;
     st.animateSlide = resetScroll;
     const ch = st.data.channels[st.channelIndex] ?? st.data.channels[0]!;
     const activeAtm = SLIDE_ATMOSPHERES[st.slideIndex] ?? "atm-noche";
@@ -1020,6 +1019,25 @@ function mountApp(root: HTMLElement, st: AppState): void {
             : h("span", { class: "brand-wordmark" }, st.data.title),
         ),
         h("div", { class: "topbar-controls" },
+          st.mode === "story"
+            ? [
+                h("span", { class: "top-step num", "aria-hidden": "true" }, `${st.slideIndex + 1}/${SLIDE_LABELS.length}`),
+                h("button", {
+                  type: "button",
+                  class: "top-nav-btn",
+                  "aria-label": "Capítulo anterior",
+                  disabled: st.slideIndex === 0,
+                  onclick: () => go(st.slideIndex - 1),
+                }, "‹"),
+                h("button", {
+                  type: "button",
+                  class: "top-nav-btn next",
+                  "aria-label": pendingQuizOnCurrent ? "Ver el dato" : "Siguiente capítulo",
+                  disabled: !pendingQuizOnCurrent && st.slideIndex === SLIDE_LABELS.length - 1,
+                  onclick: goForward,
+                }, "›"),
+              ]
+            : null,
           h("button", {
             type: "button",
             class: "mode-toggle",
@@ -1055,7 +1073,6 @@ function mountApp(root: HTMLElement, st: AppState): void {
         ? renderSlide(st.slideIndex)
         : SLIDE_LABELS.map((_, idx) => renderSlide(idx)),
     );
-    currentStageEl = stage;
 
     const storyNav = st.mode === "story"
       ? h("nav", { class: "story-nav", "aria-label": "Navegación entre capítulos" },
@@ -1089,10 +1106,10 @@ function mountApp(root: HTMLElement, st: AppState): void {
 
     root.replaceChildren(shell);
 
-    if (st.mode === "story") {
-      stage.scrollTop = resetScroll ? 0 : prevStageScrollTop;
-    } else if (resetScroll) {
+    if (resetScroll) {
       window.scrollTo({ top: 0, behavior: "auto" });
+    } else if (prevScrollY > 0) {
+      window.scrollTo({ top: prevScrollY, behavior: "auto" });
     }
 
     if (focusKey === "slide-heading") {
