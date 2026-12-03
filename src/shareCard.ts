@@ -18,6 +18,13 @@ const C = {
   panel: "rgba(255, 255, 255, 0.08)",
 } as const;
 
+interface ModelQuoteCard {
+  label: string;
+  provider: string;
+  quote: string;
+  accent: string;
+}
+
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -63,19 +70,73 @@ function fitText(
   return truncate(ctx, text, maxW);
 }
 
-function wrapTwoLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): [string, string | null] {
-  if (ctx.measureText(text).width <= maxW) return [text, null];
-  const words = text.split(/\s+/);
-  let line1 = "";
-  let idx = 0;
-  while (idx < words.length) {
-    const next = line1 ? `${line1} ${words[idx]}` : words[idx]!;
-    if (ctx.measureText(next).width > maxW && line1) break;
-    line1 = next;
-    idx++;
+function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number, maxLines: number): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let cur = "";
+  let i = 0;
+  while (i < words.length && lines.length < maxLines) {
+    const word = words[i]!;
+    const next = cur ? `${cur} ${word}` : word;
+    if (ctx.measureText(next).width <= maxW || !cur) {
+      cur = next;
+      i++;
+    } else {
+      lines.push(cur);
+      cur = "";
+    }
   }
-  const rest = words.slice(idx).join(" ");
-  return [line1, rest ? truncate(ctx, rest, maxW) : null];
+  if (cur && lines.length < maxLines) {
+    const remaining = i < words.length ? `${cur} ${words.slice(i).join(" ")}` : cur;
+    lines.push(truncate(ctx, remaining, maxW));
+  } else if (i < words.length && lines.length > 0) {
+    const last = lines[lines.length - 1]!;
+    lines[lines.length - 1] = truncate(ctx, `${last} ${words.slice(i).join(" ")}`, maxW);
+  }
+  return lines;
+}
+
+function pickThreeModelQuotes(roundtable: RoundtableData | null): ModelQuoteCard[] {
+  if (!roundtable?.families?.length) return [];
+  const preferred: Array<{ famId: string; modelId: string; accent: string }> = [
+    { famId: "claude", modelId: "claude-opus-5-5", accent: "#e09474" },
+    { famId: "gemini", modelId: "gemini-4-carbon", accent: "#69b9df" },
+    { famId: "openai", modelId: "gpt-6.2-astra", accent: "#5bd1a8" },
+  ];
+
+  const out: ModelQuoteCard[] = [];
+  const used = new Set<string>();
+
+  for (const pref of preferred) {
+    const fam = roundtable.families.find((f) => f.id === pref.famId);
+    const model = fam?.models.find((m) => m.id === pref.modelId) ?? fam?.models[0];
+    if (model && !used.has(model.id)) {
+      used.add(model.id);
+      out.push({
+        label: model.label,
+        provider: model.badge.split("·")[0]?.trim() || fam?.name || "",
+        quote: model.headline.replace(/\.$/, ""),
+        accent: pref.accent,
+      });
+    }
+  }
+
+  // Fallback si cambian los IDs en futuros JSON
+  const fallbackAccents = ["#e09474", "#69b9df", "#5bd1a8"];
+  for (const fam of roundtable.families) {
+    if (out.length >= 3) break;
+    const model = fam.models.find((m) => !used.has(m.id));
+    if (model) {
+      used.add(model.id);
+      out.push({
+        label: model.label,
+        provider: model.badge.split("·")[0]?.trim() || fam.name,
+        quote: model.headline.replace(/\.$/, ""),
+        accent: fallbackAccents[out.length] ?? C.sky,
+      });
+    }
+  }
+  return out.slice(0, 3);
 }
 
 export async function downloadSummaryPng(
@@ -85,7 +146,7 @@ export async function downloadSummaryPng(
 ): Promise<"shared" | "downloaded"> {
   const W = 1080;
   const H = 1350;
-  const PAD = 84;
+  const PAD = 76;
   const CONTENT_W = W - PAD * 2;
   const canvas = document.createElement("canvas");
   canvas.width = W;
@@ -96,7 +157,7 @@ export async function downloadSummaryPng(
   }
 
   try {
-    await document.fonts.load(`800 64px ${SANS}`, "FAIR.CR Wrapped 2026 ñ·%");
+    await document.fonts.load(`800 64px ${SANS}`, "FAIR.CR Wrapped 2026 ñ·%«»");
   } catch {
     // Fallback de fuentes del sistema.
   }
@@ -109,7 +170,7 @@ export async function downloadSummaryPng(
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  const glow1 = ctx.createRadialGradient(180, 120, 20, 180, 120, 680);
+  const glow1 = ctx.createRadialGradient(180, 110, 20, 180, 110, 640);
   glow1.addColorStop(0, "rgba(105, 185, 223, 0.24)");
   glow1.addColorStop(1, "rgba(105, 185, 223, 0)");
   ctx.fillStyle = glow1;
@@ -118,12 +179,12 @@ export async function downloadSummaryPng(
   // Cinta azul decorativa de marca FAIR
   ctx.save();
   ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(105, 185, 223, 0.16)";
-  ctx.lineWidth = 40;
+  ctx.strokeStyle = "rgba(105, 185, 223, 0.15)";
+  ctx.lineWidth = 36;
   ctx.beginPath();
-  ctx.moveTo(460, 180);
-  ctx.bezierCurveTo(640, 40, 810, 260, 960, 110);
-  ctx.bezierCurveTo(1030, 40, 1080, 70, 1140, 115);
+  ctx.moveTo(480, 172);
+  ctx.bezierCurveTo(650, 40, 820, 240, 960, 102);
+  ctx.bezierCurveTo(1030, 38, 1080, 66, 1140, 108);
   ctx.stroke();
   ctx.restore();
 
@@ -132,72 +193,71 @@ export async function downloadSummaryPng(
   ctx.fillRect(0, 0, W, 8);
 
   // Encabezado: wordmark fair.cr + WRAPPED 2026
-  ctx.font = `700 54px ${SERIF}`;
+  ctx.font = `700 50px ${SERIF}`;
   const brand = data.community.trim().toLowerCase();
   const dotAt = brand.indexOf(".");
   const brandBase = dotAt > 0 ? brand.slice(0, dotAt) : brand;
   const brandTld = dotAt > 0 ? brand.slice(dotAt) : "";
   ctx.fillStyle = C.white;
-  ctx.fillText(brandBase, PAD, 112);
+  ctx.fillText(brandBase, PAD, 104);
   const baseW = ctx.measureText(brandBase).width;
   ctx.fillStyle = C.sky;
-  ctx.fillText(brandTld, PAD + baseW, 112);
+  ctx.fillText(brandTld, PAD + baseW, 104);
 
   ctx.font = `800 22px ${SANS}`;
   ctx.fillStyle = C.skyLight;
   ctx.textAlign = "right";
-  ctx.fillText(`WRAPPED ${ch.period_badge.toUpperCase()}`, W - PAD, 106);
+  ctx.fillText(`WRAPPED ${ch.period_badge.toUpperCase()}`, W - PAD, 98);
   ctx.textAlign = "left";
 
-  // Número héroe: mensajes totales + usuarios activos + palabras
-  ctx.font = `800 132px ${SANS}`;
+  // Número héroe compacto: mensajes totales + usuarios activos + palabras
+  ctx.font = `800 116px ${SANS}`;
   ctx.fillStyle = C.white;
-  ctx.fillText(fmtInt(ch.totals.participant_messages), PAD, 270);
+  ctx.fillText(fmtInt(ch.totals.participant_messages), PAD, 236);
 
-  ctx.font = `700 36px ${SANS}`;
+  ctx.font = `700 34px ${SANS}`;
   ctx.fillStyle = C.sky;
-  ctx.fillText("mensajes sobre IA en 2026", PAD, 326);
+  ctx.fillText("mensajes sobre IA en 2026", PAD, 286);
 
   const novels = ch.words.total_words >= 40_000 ? ` (unas ${fmtDec(ch.words.total_words / 75_000, 1)} novelas)` : "";
   const heroSub = `${fmtInt(ch.totals.active_authors)} usuarios activos · ${fmtInt(ch.words.total_words)} palabras escritas${novels}`;
-  const fittedSub = fitText(ctx, heroSub, CONTENT_W, (sz) => `500 ${sz}px ${SANS}`, 27, 20);
+  const fittedSub = fitText(ctx, heroSub, CONTENT_W, (sz) => `500 ${sz}px ${SANS}`, 25, 19);
   ctx.fillStyle = C.muted;
-  ctx.fillText(fittedSub, PAD, 372);
+  ctx.fillText(fittedSub, PAD, 326);
 
   // Tira visual de constancia: 306 puntitos (uno por día, solo 9 apagados)
-  const stripY = 418;
+  const stripY = 354;
+  const stripH = 166;
   const totalDays = Math.max(1, ch.totals.conversation_days);
   const activeDays = Math.min(totalDays, ch.totals.active_days);
   const silentDays = Math.max(0, totalDays - activeDays);
   const activePct = fmtPct(activeDays / totalDays);
 
-  roundRect(ctx, PAD, stripY, CONTENT_W, 178, 24);
+  roundRect(ctx, PAD, stripY, CONTENT_W, stripH, 22);
   ctx.fillStyle = C.panel;
   ctx.fill();
   ctx.strokeStyle = C.hairline;
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  ctx.font = `800 30px ${SANS}`;
+  ctx.font = `800 28px ${SANS}`;
   ctx.fillStyle = C.white;
-  ctx.fillText(`${fmtInt(activeDays)} de ${fmtInt(totalDays)} días con actividad (${activePct})`, PAD + 28, stripY + 48);
+  ctx.fillText(`${fmtInt(activeDays)} de ${fmtInt(totalDays)} días con actividad (${activePct})`, PAD + 26, stripY + 44);
 
   const streakTxt = ch.longest_streak
     ? `Solo ${fmtInt(silentDays)} días sin mensajes · racha de ${fmtInt(ch.longest_streak.days)} días seguidos`
     : `Solo ${fmtInt(silentDays)} días sin mensajes en todo el año`;
-  ctx.font = `500 22px ${SANS}`;
+  ctx.font = `500 21px ${SANS}`;
   ctx.fillStyle = C.muted;
-  ctx.fillText(truncate(ctx, streakTxt, CONTENT_W - 56), PAD + 28, stripY + 80);
+  ctx.fillText(truncate(ctx, streakTxt, CONTENT_W - 52), PAD + 26, stripY + 74);
 
-  // Grilla de puntitos (6 filas × hasta 52 columnas)
   const rows = 6;
   const cols = Math.ceil(totalDays / rows);
-  const gridLeft = PAD + 28;
-  const gridW = CONTENT_W - 56;
+  const gridLeft = PAD + 26;
+  const gridW = CONTENT_W - 52;
   const stepX = gridW / Math.max(1, cols - 1);
-  const stepY = 13;
-  const gridTop = stripY + 104;
-  // Reparte visualmente los días sin mensajes de forma uniforme a lo largo de la tira
+  const stepY = 12;
+  const gridTop = stripY + 96;
   const silentSet = new Set<number>();
   if (silentDays > 0) {
     const spacing = totalDays / (silentDays + 1);
@@ -211,23 +271,21 @@ export async function downloadSummaryPng(
     const cx = gridLeft + col * stepX;
     const cy = gridTop + row * stepY;
     ctx.beginPath();
-    ctx.arc(cx, cy, 4.1, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 3.8, 0, Math.PI * 2);
     ctx.fillStyle = silentSet.has(d) ? "rgba(255, 255, 255, 0.16)" : C.sky;
     ctx.fill();
   }
 
-  // Bloque central dividido: 4 datos memorables (izquierda) + Sticker #1 gracioso (derecha)
-  const midY = 626;
-  const midH = 540;
-  const leftW = 556;
-  const rightX = PAD + leftW + 26;
-  const rightW = CONTENT_W - leftW - 26;
+  // Bloque medio: 2 datos clave (izquierda) + Sticker #1 compacto (derecha)
+  const midY = 544;
+  const midH = 264;
+  const rightW = 292;
+  const gapMid = 22;
+  const leftW = CONTENT_W - rightW - gapMid;
+  const rightX = PAD + leftW + gapMid;
 
-  // Panel izquierdo: 4 datos de alto impacto sin ruido
   const aiEco = ch.link_ecosystem?.find((e) => e.key === "ai_tech")?.links ?? 0;
   const crNews = ch.media_outlets?.cr_links ?? 0;
-  const halfRank = ch.concentration.half_rank;
-  const famCount = roundtable?.families.filter((f) => f.models.length > 0).length ?? 0;
 
   const facts: Array<[string, string]> = [];
   if (ch.peak_month && ch.peak_day) {
@@ -243,18 +301,6 @@ export async function downloadSummaryPng(
       "DE GITHUB A CR HOY",
       `${fmtInt(aiEco)} enlaces de IA y código · ${fmtInt(crNews)} noticias de Costa Rica`,
     ]);
-  }
-  if (halfRank != null) {
-    facts.push([
-      "PARTICIPACIÓN DEL GRUPO",
-      `${fmtInt(halfRank)} personas escriben la mitad del chat entre ${fmtInt(ch.totals.active_authors)}`,
-    ]);
-  }
-  if (famCount > 0) {
-    facts.push([
-      `MESA DE ${famCount} FAMILIAS DE IA`,
-      "Coinciden en que toca pasar de comentar a construir juntos",
-    ]);
   } else if (ch.top_domains[0]) {
     facts.push([
       "SITIO MÁS COMPARTIDO",
@@ -262,7 +308,7 @@ export async function downloadSummaryPng(
     ]);
   }
 
-  roundRect(ctx, PAD, midY, leftW, midH, 24);
+  roundRect(ctx, PAD, midY, leftW, midH, 22);
   ctx.fillStyle = C.panel;
   ctx.fill();
   ctx.strokeStyle = C.hairline;
@@ -270,66 +316,117 @@ export async function downloadSummaryPng(
   ctx.stroke();
 
   const slotH = midH / Math.max(1, facts.length);
-  facts.slice(0, 4).forEach(([k, v], i) => {
+  facts.slice(0, 2).forEach(([k, v], i) => {
     const sy = midY + i * slotH;
     if (i > 0) {
       ctx.fillStyle = C.hairline;
-      ctx.fillRect(PAD + 28, sy, leftW - 56, 1.5);
+      ctx.fillRect(PAD + 26, sy, leftW - 52, 1.5);
     }
-    ctx.font = `800 17px ${SANS}`;
+    ctx.font = `800 16px ${SANS}`;
     ctx.fillStyle = C.sky;
-    ctx.fillText(k, PAD + 28, sy + 42);
+    ctx.fillText(k, PAD + 26, sy + 42);
 
     ctx.font = `700 25px ${SANS}`;
     ctx.fillStyle = C.white;
-    const [l1, l2] = wrapTwoLines(ctx, v, leftW - 56);
-    ctx.fillText(l1, PAD + 28, sy + 78);
-    if (l2) {
-      ctx.fillText(l2, PAD + 28, sy + 110);
-    }
+    const lines = wrapLines(ctx, v, leftW - 52, 2);
+    lines.forEach((line, li) => {
+      ctx.fillText(line, PAD + 26, sy + 78 + li * 32);
+    });
   });
 
-  // Panel derecho: Sticker #1 sobre papel crema (el toque gracioso del grupo)
-  roundRect(ctx, rightX, midY, rightW, midH, 24);
+  // Sticker #1 compacto en papel crema (el toque gracioso del grupo)
+  roundRect(ctx, rightX, midY, rightW, midH, 22);
   ctx.fillStyle = C.paper;
   ctx.fill();
 
   const topSticker = ch.stickers.items[0];
-  ctx.font = `800 18px ${SANS}`;
+  ctx.font = `800 15px ${SANS}`;
   ctx.fillStyle = C.navy;
   ctx.textAlign = "center";
-  ctx.fillText("STICKER #1 DEL AÑO", rightX + rightW / 2, midY + 52);
+  ctx.fillText("STICKER #1 DEL AÑO", rightX + rightW / 2, midY + 34);
 
   const validStickerSrc = safeStickerSrc(topSticker?.src ?? null);
   if (validStickerSrc) {
     const stickerUrl = `${import.meta.env.BASE_URL}${validStickerSrc}`;
     const img = await loadImage(stickerUrl);
     if (img) {
-      const maxS = 264;
+      const maxS = 152;
       const scale = Math.min(maxS / img.width, maxS / img.height);
       const dw = img.width * scale;
       const dh = img.height * scale;
-      ctx.drawImage(img, rightX + (rightW - dw) / 2, midY + 90 + (maxS - dh) / 2, dw, dh);
+      ctx.drawImage(img, rightX + (rightW - dw) / 2, midY + 48 + (maxS - dh) / 2, dw, dh);
     }
   }
 
-  ctx.font = `800 54px ${SANS}`;
+  ctx.font = `800 24px ${SANS}`;
   ctx.fillStyle = C.navy;
-  ctx.fillText(topSticker ? `${fmtInt(topSticker.times)} veces` : "—", rightX + rightW / 2, midY + 448);
-
-  ctx.font = `600 21px ${SANS}`;
+  ctx.fillText(
+    topSticker ? `${fmtInt(topSticker.times)} veces` : "—",
+    rightX + rightW / 2,
+    midY + 234,
+  );
+  ctx.font = `600 15px ${SANS}`;
   ctx.fillStyle = C.inkMuted;
-  ctx.fillText(`${fmtInt(ch.stickers.sticker_messages)} stickers en el grupo`, rightX + rightW / 2, midY + 486);
+  ctx.fillText(`${fmtInt(ch.stickers.sticker_messages)} stickers enviados`, rightX + rightW / 2, midY + 254);
   ctx.textAlign = "left";
+
+  // Bloque inferior: 3 columnas con extractos reales de 3 modelos de IA
+  const quotes = pickThreeModelQuotes(roundtable);
+  if (quotes.length > 0) {
+    const secY = 842;
+    ctx.font = `800 17px ${SANS}`;
+    ctx.fillStyle = C.skyLight;
+    ctx.fillText("LO QUE DIJERON 3 MODELOS DE IA SOBRE FAIR.CR", PAD, secY);
+
+    const cardY = secY + 20;
+    const cardH = 326;
+    const colGap = 18;
+    const colW = (CONTENT_W - colGap * (quotes.length - 1)) / quotes.length;
+
+    quotes.forEach((q, idx) => {
+      const cx = PAD + idx * (colW + colGap);
+      ctx.save();
+      roundRect(ctx, cx, cardY, colW, cardH, 20);
+      ctx.clip();
+      ctx.fillStyle = C.panel;
+      ctx.fillRect(cx, cardY, colW, cardH);
+      ctx.fillStyle = q.accent;
+      ctx.fillRect(cx, cardY, colW, 6);
+      ctx.restore();
+
+      roundRect(ctx, cx, cardY, colW, cardH, 20);
+      ctx.strokeStyle = C.hairline;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.font = `800 20px ${SANS}`;
+      ctx.fillStyle = C.white;
+      ctx.fillText(truncate(ctx, q.label, colW - 36), cx + 18, cardY + 42);
+
+      ctx.font = `700 14px ${SANS}`;
+      ctx.fillStyle = q.accent;
+      ctx.fillText(truncate(ctx, q.provider.toUpperCase(), colW - 36), cx + 18, cardY + 66);
+
+      ctx.fillStyle = C.hairline;
+      ctx.fillRect(cx + 18, cardY + 82, colW - 36, 1);
+
+      ctx.font = `400 22px ${SERIF}`;
+      ctx.fillStyle = C.white;
+      const qLines = wrapLines(ctx, `«${q.quote}»`, colW - 36, 6);
+      qLines.forEach((line, li) => {
+        ctx.fillText(line, cx + 18, cardY + 120 + li * 31);
+      });
+    });
+  }
 
   // Pie limpio en español
   ctx.font = `700 24px ${SANS}`;
   ctx.fillStyle = C.white;
-  ctx.fillText("fair.cr · Comunidad de IA en Costa Rica", PAD, 1244);
+  ctx.fillText("fair.cr · Comunidad de IA en Costa Rica", PAD, 1252);
 
   ctx.font = `500 20px ${SANS}`;
   ctx.fillStyle = C.muted;
-  ctx.fillText(truncate(ctx, `${ch.period_span} · sin teléfonos ni mensajes privados`, CONTENT_W), PAD, 1280);
+  ctx.fillText(truncate(ctx, `${ch.period_span} · sin teléfonos ni mensajes privados`, CONTENT_W), PAD, 1286);
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) {
