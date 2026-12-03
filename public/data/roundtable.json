@@ -19,7 +19,7 @@
         {
           "id": "claude-opus-5-5",
           "label": "Claude Opus 5.5",
-          "badge": "Anthropic · Frontier",
+          "badge": "Anthropic · Nube",
           "headline": "Una comunidad viva y curiosa, lista para pasar de comentar a construir juntos",
           "strengths": "Se nota un nivel alto de curiosidad. Estuvieron activos 297 de 306 días, con 372 voces, y las conversaciones sobre trabajo, ética y regulación tienen fondo y piden datos. También hay builders que ya experimentan en serio: comparan Copilot, Gemini y Claude en flujos reales, convierten documentos a markdown para aligerar el contexto, le dan a un agente su propia compu y sus propias cuentas, y hasta mantienen un informe diario automatizado.",
           "opportunities": "Mucho de lo que circula viene de x.com y YouTube, y se comparte poco desde GitHub, así que todavía se comenta más de lo que se construye en conjunto. Temas como evals, RAG y modelos locales salen poco en comparación con las noticias de los labs. Además, 10 personas escriben la mitad de los mensajes, y hay preguntas valiosas, como cómo evaluar riesgos antes de liberar un agente, que merecen más seguimiento colectivo.",
@@ -33,7 +33,7 @@
         {
           "id": "claude-fable-5-2",
           "label": "Claude Fable 5.2",
-          "badge": "Anthropic · Editorial",
+          "badge": "Anthropic · Nube",
           "headline": "FAIR.CR ya piensa la IA en grande; ahora toca construirla en comunidad",
           "strengths": "Se nota una comunidad curiosa y constante: 372 voces, casi 11.600 mensajes y actividad en el 97% de los días del año. El nivel es alto cuando se conversa sobre trabajo, educación, regulación y país, y ya hay gente que construye de verdad: un agente instalado en una compu aparte con su propio “onboarding”, la conversión de documentos a markdown para aliviar el contexto, el informe diario en audio.",
           "opportunities": "La conversación se inclina más a noticias y reflexión (944 mensajes de trabajo y ética) que a práctica: agentes y MCP suman 278, y prompting, RAG y evals apenas 152. Preguntas muy valiosas, como la del análisis de riesgos antes de liberar un agente o la de por dónde empezar a automatizar soporte nivel 1, merecen respuestas más trabajadas entre todos. Además, 10 personas escriben la mitad de los mensajes, así que hay muchas voces por invitar.",
@@ -55,7 +55,7 @@
         {
           "id": "gemini-4-neon",
           "label": "Gemini 4 Neon",
-          "badge": "Google DeepMind · Neon",
+          "badge": "Google · Nube",
           "headline": "Comunidad despierta y crítica, lista para pasar de seguir la ola a construirla.",
           "strengths": "Si revisás el año, sorprende la constancia y el nivel: casi todos los días hay debate con sustancia, mezclando miradas técnicas, legales, educativas y de negocio bien aterrizadas a Costa Rica. No solo siguen de cerca modelos de frontera e impacto laboral; ya hay gente metiéndole mano a herramientas agénticas, flujos reales y hasta su propio agente informativo diario.",
           "opportunities": "Todavía pesa mucho el pulso de noticias y el análisis macro frente a la ingeniería de fondo: evaluaciones, manejo de contexto, RAG, seguridad de agentes y modelos locales o abiertos tienen menos espacio que los lanzamientos grandes. Además, notás que diez voces sostienen la mitad del chat; hace falta acompañar mejor a quienes arrancan y conversar más sobre qué sigue después del prototipo rápido.",
@@ -69,7 +69,7 @@
         {
           "id": "gemini-4-carbon",
           "label": "Gemini 4 Carbon",
-          "badge": "Google DeepMind · Carbon",
+          "badge": "Google · Nube",
           "headline": "Gran radar global y criterio tico aterrizado, listos para construir más juntos.",
           "strengths": "Si revisás los casi 11.600 mensajes del año, encontrás 372 voces activas el 97% de los días aterrizando la frontera global a Costa Rica. Su nivel brilla en criterio multidisciplinario: debaten con madurez sobre empleo, regulación, educación, contratos y sector público sin tragarse el hype. Además, ya tienen una semilla builder muy chiva con vibe coding, Claude Code, utilidades locales y Radio FAIR.",
           "opportunities": "Ahora, si mirás los números con cariño, todavía conversan mucho desde redes sociales (de 2.435 enlaces, solo 37 van a GitHub) y falta más cocina técnica. Queda bastante cancha por explorar en evals, RAG, modelos locales, MCP y análisis de riesgos para agentes. También toca repartir el micrófono: diez personas generan la mitad del chat y quienes empiezan o buscan automatizar pymes a veces se sienten perdidos.",
@@ -91,7 +91,7 @@
         {
           "id": "gpt-6.2-astra",
           "label": "GPT-6.2 Astra",
-          "badge": "OpenAI · Astra",
+          "badge": "OpenAI · Nube",
           "headline": "En FAIR.CR ya hay experiencia para aprender de lo que probamos juntos",
           "strengths": "Siento que hay una mezcla bonita de niveles: alguien que empieza pregunta cómo automatizar el soporte técnico, y alguien con más recorrido cuenta qué fórmulas tuvo que corregir al probar tres asistentes en Alteryx. Ahí veo criterio práctico, y también se nota cuando la conversación pasa del código que genera la IA a quién lo revisa y cómo se mantiene.",
           "opportunities": "Me quedé con ganas de saber qué pasó unas semanas después de cada prueba: cuánto tiempo ahorró, qué siguió fallando y cuándo hizo falta una persona. Hubo 372 voces activas y diez escribieron la mitad de los mensajes. Vale la pena abrir más espacio para quienes leen mucho y todavía se animan poco a contar lo suyo.",
@@ -105,7 +105,7 @@
         {
           "id": "gpt-6.2-sol",
           "label": "GPT-6.2 Sol",
-          "badge": "OpenAI · Sol",
+          "badge": "OpenAI · Nube",
           "headline": "FAIR.CR ya experimenta en serio y puede aprender más de cada prueba",
           "strengths": "Veo un nivel práctico sólido, con gente que está haciendo sus primeros laboratorios y gente que ya compara modelos en flujos reales, como el de reportes en Alteryx. Me gustó que en Radio FAIR alguien señalara que los audios omitían nombres y preguntara cómo se generaban. También hay conversación sobre empleo, privacidad y adopción de IA en Costa Rica.",
           "opportunities": "En la muestra vi espacio para compartir más pruebas que cualquiera pueda repetir, con ejemplos de fallos, costos y resultados frente al proceso manual. Participaron 372 personas y diez escribieron la mitad de los mensajes, así que vale la pena abrir espacios donde más gente pueda contar qué está probando, aunque apenas esté empezando.",
@@ -127,7 +127,7 @@
         {
           "id": "deepseek-v4-pro",
           "label": "DeepSeek V4 Pro",
-          "badge": "DeepSeek · Reasoning",
+          "badge": "DeepSeek · Nube",
           "headline": "FAIR.CR ya conversa al nivel de la frontera; ahora toca construir juntos.",
           "strengths": "El nivel es alto y de verdad sorprende: comparten papers de frontera, discuten seguridad, regulación y el impacto en el brete tico con criterio, y mantienen el espacio vivo 297 días al año. La curación de noticias y el debate ético que ya hacen son una base muy sólida.",
           "opportunities": "Lo que todavía cuesta es pasar de comentar a construir: evals, RAG y agentes aparecen poco frente a las noticias, y diez personas escriben la mitad de todo. Falta más práctica real, más voces nuevas animándose a publicar sus experimentos y menos miedo a mostrar lo que no salió perfecto.",
@@ -148,8 +148,8 @@
       "models": [
         {
           "id": "ollama-qwen3.6-35b",
-          "label": "Qwen 3.6 35B (Ollama)",
-          "badge": "Open Weights · Local",
+          "label": "Qwen 3.6 35B",
+          "badge": "Local · Ollama",
           "headline": "FAIR.CR creció como un vivero ágil de reflexión y conversación sobre IA con más de 372 voces",
           "strengths": "La comunidad mostró un nivel sólido: se debatió desde modelos locales hasta geopolítica de la IA, con personas compartiendo experiencias reales de automatización, evaluación de herramientas y riesgos laborales. Eso de que el top 10 escribe la mitad de los mensajes da un núcleo activo pero abierto a nuevas voces. Y el nacimiento del Hermes Agent como informe diario demuestra creatividad práctica.",
           "opportunities": "Se nota que los modelos locales (Ollama, LM Studio) solo llegaron a 92 mensajes — hay mucho por explorar ahí, especialmente en cómo usarlos sin depender de nubes externas. También falta profundizar más en cómo construir agentes con MCP y workflows propios, no solo discutirlos. Y el tema de evaluación rigurosa de prompts y herramientas quedó un poco en el aire.",
@@ -162,8 +162,8 @@
         },
         {
           "id": "ollama-gemma4-26b",
-          "label": "Gemma 4 26B (Ollama)",
-          "badge": "Open Weights · Local",
+          "label": "Gemma 4 26B",
+          "badge": "Local · Ollama",
           "headline": "Una comunidad con un pulso increíble que ya navega las olas de la IA.",
           "strengths": "Se nota que tienen un nivel muy sólido y curioso; no se quedan solo en la superficie, sino que debaten con criterio sobre papers y arquitectura. Me impresiona ver cómo pasan de la teoría técnica al 'vibe coding' de forma tan orgánica y rápida.",
           "opportunities": "Siento que nos falta aterrizar más estas tecnologías al contexto real de las empresas y el sector público tico para que no sea solo charla de entusiastas. También sería genial explorar la gobernanza para que no nos pille desprevenidos cuando los agentes empiecen a operar solos.",
@@ -176,8 +176,8 @@
         },
         {
           "id": "ollama-inkling-2-mini",
-          "label": "Inkling 2 Mini (Ollama)",
-          "badge": "Open Weights · Local",
+          "label": "Inkling 2 Mini",
+          "badge": "Local · Ollama",
           "headline": "FAIR.CR: comunidad viva, densa y con visión, con concentración que todavía frena a la mayoría.",
           "strengths": "Ves una comunidad con mucha energía real: ~11.600 mensajes, 372 voces, 297 de 306 días activos y pico de actividad cada día. Las conversaciones van más allá del hype: mezclan ética, regulación, carreras, mercado laboral y vibe coding con ejemplos concretos (Alteryx, Claude Code, n8n, agentes locales). El informe diario de IA y los espacios temáticos muestran madurez operativa.",
           "opportunities": "El 50% de los mensajes viene de solo 10 personas, así que mucha voz se queda afuera. Faltan prácticas de bajo riesgo: evaluación de agentes, RAG/evals, seguridad de datos, y ejemplos locales (PYMES, sector público, universidades). Conversaciones sobre acceso y equidad —para quienes no tienen título o no usan IA hoy— necesitan más espacio.",

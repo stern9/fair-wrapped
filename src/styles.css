@@ -472,6 +472,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 46px;
   padding: 0 22px;
   border-radius: 99px;
@@ -482,6 +483,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 15px;
   transition: transform .15s ease, opacity .15s ease;
 }
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #128c4a;
+  border: 1.5px solid rgba(18, 140, 74, .42);
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn-whatsapp svg { flex: none; }
 .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -1081,12 +1098,24 @@ details.transparency blockquote {
   margin-top: 16px;
   padding-top: 12px;
   border-top: 1px solid var(--atm-border);
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--atm-muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  align-items: center;
+  gap: 8px 14px;
+}
+.repo-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.repo-links a {
+  color: var(--atm-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Barra de navegación al pie del capítulo (flujo normal, nunca fija ni tapando contenido) */
@@ -1168,8 +1197,9 @@ details.transparency blockquote {
 
 @media (hover: hover) {
   .btn-primary:hover { transform: translateY(-1px); opacity: .94; }
-  .btn-ghost:hover, .btn-mini:hover, .mode-toggle:hover, .nav-btn:hover:not(:disabled) { background: var(--atm-panel-strong); }
-  .nav-btn.next:hover:not(:disabled) { opacity: .92; }
+  .btn-whatsapp:hover { transform: translateY(-1px); background: #f1faf4; border-color: #128c4a; }
+  .btn-ghost:hover, .btn-mini:hover, .mode-toggle:hover, .nav-btn:hover:not(:disabled), .top-nav-btn:hover:not(:disabled) { background: var(--atm-panel-strong); }
+  .nav-btn.next:hover:not(:disabled), .top-nav-btn.next:hover:not(:disabled) { opacity: .92; }
   .quiz-opt:hover { background: var(--atm-panel-strong); transform: translateY(-1px); }
   .svg-bar:hover, .svg-cell:hover { filter: brightness(1.12); }
 }

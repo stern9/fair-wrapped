@@ -2,11 +2,11 @@
   "schema_version": 1,
   "community": "FAIR.CR",
   "title": "FAIR.CR Wrapped 2026",
-  "subtitle": "Comunidad costarricense de entusiastas y builders de inteligencia artificial",
+  "subtitle": "Comunidad abierta de inteligencia artificial en Costa Rica",
   "generated_at": "2026-12-03 02:20 UTC",
   "cta": {
-    "headline": "¿Todavía no sos parte de FAIR.CR?",
-    "body": "Somos una comunidad abierta de personas en Costa Rica aprendiendo, compartiendo y construyendo con inteligencia artificial.",
+    "headline": "Unite a la comunidad de WhatsApp",
+    "body": "Somos una comunidad abierta en Costa Rica donde compartimos lo que aprendemos, recursos y proyectos reales con inteligencia artificial.",
     "whatsapp_url": "https://chat.whatsapp.com/DxEzxrQiSiq8Oyifn1LDaB",
     "site_url": "https://fair.cr"
   },
@@ -1077,28 +1077,28 @@
         {
           "key": "madrugada",
           "label": "Madrugada",
-          "span": "00:00 – 05:59",
+          "span": "00:00 a 05:59",
           "messages": 208,
           "share": 0.0179
         },
         {
           "key": "manana",
           "label": "Mañana",
-          "span": "06:00 – 11:59",
+          "span": "06:00 a 11:59",
           "messages": 4406,
           "share": 0.3801
         },
         {
           "key": "tarde",
           "label": "Tarde",
-          "span": "12:00 – 17:59",
+          "span": "12:00 a 17:59",
           "messages": 4663,
           "share": 0.4023
         },
         {
           "key": "noche",
           "label": "Noche",
-          "span": "18:00 – 23:59",
+          "span": "18:00 a 23:59",
           "messages": 2314,
           "share": 0.1996
         }
@@ -3052,7 +3052,7 @@
         },
         {
           "key": "ai_tech",
-          "label": "Labs de IA, código y papers",
+          "label": "Sitios de IA, código y estudios",
           "links": 206,
           "share": 0.0908
         },
@@ -3064,7 +3064,7 @@
         },
         {
           "key": "other",
-          "label": "Otros sitios, blogs y herramientas",
+          "label": "Otros sitios y herramientas",
           "links": 744,
           "share": 0.328
         }
@@ -3136,7 +3136,7 @@
           },
           {
             "domain": "crhoy.com",
-            "name": "CRHoy",
+            "name": "CR Hoy",
             "scope": "cr",
             "messages": 14,
             "links": 14,
@@ -3152,7 +3152,7 @@
           },
           {
             "domain": "delfino.cr",
-            "name": "Delfino.cr",
+            "name": "Delfino",
             "scope": "cr",
             "messages": 12,
             "links": 12,
@@ -3210,7 +3210,7 @@
         "cr_outlets": [
           {
             "domain": "crhoy.com",
-            "name": "CRHoy",
+            "name": "CR Hoy",
             "scope": "cr",
             "messages": 14,
             "links": 14,
@@ -3218,7 +3218,7 @@
           },
           {
             "domain": "delfino.cr",
-            "name": "Delfino.cr",
+            "name": "Delfino",
             "scope": "cr",
             "messages": 12,
             "links": 12,
@@ -3359,7 +3359,7 @@
           {
             "url": "https://delfino.cr/2026/05/ccss-usara-inteligencia-artificial-para-depurar-listas-de-espera",
             "domain": "delfino.cr",
-            "outlet": "Delfino.cr",
+            "outlet": "Delfino",
             "scope": "cr",
             "shares": 2,
             "last_shared": "2026-05-07"
@@ -3383,7 +3383,7 @@
           {
             "url": "https://crhoy.com/tecnologia/uso-de-ia-en-poder-judicial-la-responsabilidad-del-contenido-recae-sobre-el-funcionario/",
             "domain": "crhoy.com",
-            "outlet": "CRHoy",
+            "outlet": "CR Hoy",
             "scope": "cr",
             "shares": 2,
             "last_shared": "2026-03-08"
@@ -3835,7 +3835,7 @@
           "count": 81
         },
         {
-          "label": "Stickers",
+          "label": "Stickers (incl. 80 repetidos)",
           "count": 314
         },
         {
@@ -3855,7 +3855,7 @@
           "count": 11
         },
         {
-          "label": "Adjuntos (fotos, videos, archivos)",
+          "label": "Archivos adjuntos",
           "count": 1137
         },
         {
@@ -3965,43 +3965,43 @@
           "kicker": "Más mensajes enviados",
           "label": "Jaime Figueres",
           "value": "1 607 mensajes (13,9 %)",
-          "rule": "Mayor volumen de mensajes de participante en el período."
+          "rule": "Quien más mensajes escribió en 2026."
         },
         {
-          "kicker": "Más constante",
+          "kicker": "Más días activos",
           "label": "Jaime Figueres",
           "value": "244 días activos",
-          "rule": "Días calendario distintos con al menos un mensaje."
+          "rule": "Cada día cuenta una vez si escribió al menos un mensaje."
         },
         {
-          "kicker": "Mayor fuente de enlaces",
+          "kicker": "Más enlaces compartidos",
           "label": "Jaime Figueres",
           "value": "526 enlaces en 460 mensajes",
-          "rule": "Total de URLs compartidas en el período."
+          "rule": "Total de enlaces compartidos en 2026."
         },
         {
           "kicker": "Más stickers enviados",
           "label": "Daniel López",
           "value": "41 stickers",
-          "rule": "Cuenta todos los mensajes de sticker, con o sin imagen."
+          "rule": "Cuenta todos los stickers enviados en el grupo."
         },
         {
-          "kicker": "Más noctámbulo",
+          "kicker": "Más mensajes de madrugada",
           "label": "Federico Méndez",
           "value": "32 mensajes de madrugada",
-          "rule": "Mensajes entre 00:00 y 05:59 hora local (mínimo 5)."
+          "rule": "Mensajes entre 00:00 y 05:59, hora de Costa Rica (mínimo 5)."
         },
         {
-          "kicker": "Mensajes más extensos",
+          "kicker": "Mensajes más largos en promedio",
           "label": "John Fonseca",
           "value": "90,7 palabras por mensaje",
-          "rule": "Promedio en 16 mensajes con texto (mínimo 10)."
+          "rule": "Promedio en mensajes con texto (mínimo 10 mensajes)."
         },
         {
           "kicker": "Más encuestas creadas",
           "label": "Jaime Figueres",
           "value": "4 encuestas",
-          "rule": "Encuestas de WhatsApp publicadas en el período."
+          "rule": "Encuestas publicadas en el grupo en 2026."
         }
       ]
     }

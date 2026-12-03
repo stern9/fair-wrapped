@@ -9,11 +9,11 @@ const AXIS_TEXT = "#5f6470";
 export function buildMonthlyChart(ch: WrappedChannel): HTMLElement {
   const monthly = ch.monthly;
   if (!monthly.length) {
-    return h("div", { class: "empty" }, "Sin actividad mensual registrada en este período.");
+    return h("div", { class: "empty" }, "No hay datos por mes en 2026.");
   }
   const wrap = h("div", { class: "chart-shell" });
   const tip = h("div", { class: "chart-tip", role: "status", "aria-live": "polite" },
-    "Tocá o pasá el cursor por cada mes para ver el detalle.");
+    "Tocá un mes para ver los datos.");
   const mx = Math.max(...monthly.map((m) => m.messages), 1);
   const w = 740;
   const height = 216;
@@ -64,7 +64,7 @@ export function buildMonthlyChart(ch: WrappedChannel): HTMLElement {
       role: "button",
       "aria-label": `${monthFull(m.month)}: ${fmtInt(m.messages)} mensajes`,
     });
-    const detail = `${monthFull(m.month)}: ${fmtInt(m.messages)} mensajes · ${fmtInt(m.authors)} voces activas · ${m.active_days}/${m.days_covered} días${m.partial ? " (mes parcial)" : ""}`;
+    const detail = `${monthFull(m.month)}: ${fmtInt(m.messages)} mensajes · ${fmtInt(m.authors)} usuarios activos ese mes · ${m.active_days} de ${m.days_covered} días${m.partial ? " (mes incompleto)" : ""}`;
     const show = (): void => { tip.textContent = detail; };
     rect.addEventListener("mouseenter", show);
     rect.addEventListener("focus", show);
@@ -93,7 +93,7 @@ export function buildMonthlyChart(ch: WrappedChannel): HTMLElement {
   wrap.append(svg, tip);
   if (monthly.some((m) => m.partial)) {
     wrap.append(h("p", { class: "chart-note" },
-      "* Las barras rayadas son meses parciales (no cubiertos del 1 al último día) y no se comparan con meses completos."));
+      "* Las barras rayadas son meses incompletos, por eso no compiten por el máximo."));
   }
   return wrap;
 }
@@ -106,12 +106,12 @@ export function buildHeatmapChart(ch: WrappedChannel): HTMLElement {
     if (r.messages > mx) mx = r.messages;
   }
   if (mx === 0) {
-    return h("div", { class: "empty" }, "Sin distribución horaria registrada en este período.");
+    return h("div", { class: "empty" }, "No hay datos por hora en 2026.");
   }
 
   const wrap = h("div", { class: "chart-shell" });
   const tip = h("div", { class: "chart-tip", role: "status", "aria-live": "polite" },
-    "Tocá o pasá el cursor por cualquier celda para ver el volumen por hora.");
+    "Tocá cualquier celda para ver los datos.");
 
   const left = 42;
   const top = 22;
@@ -149,7 +149,7 @@ export function buildHeatmapChart(ch: WrappedChannel): HTMLElement {
         ...(val === 0 ? { stroke: "#dde6f0", "stroke-width": 0.75 } : {}),
         class: "svg-cell",
       });
-      const label = `${WEEKDAYS_SUN[wdIdx]} ${String(hr).padStart(2, "0")}:00–${String(hr).padStart(2, "0")}:59 → ${fmtInt(val)} mensajes`;
+      const label = `${WEEKDAYS_SUN[wdIdx]}, ${String(hr).padStart(2, "0")}:00 a ${String(hr).padStart(2, "0")}:59: ${fmtInt(val)} mensajes`;
       cell.appendChild(svgEl("title", {}, label));
       const show = (): void => { tip.textContent = label; };
       cell.addEventListener("mouseenter", show);
@@ -164,13 +164,13 @@ export function buildHeatmapChart(ch: WrappedChannel): HTMLElement {
   swatches.forEach((col, i) => {
     svg.appendChild(svgEl("rect", { x: left + 38 + i * 18, y: ly - 9, width: 14, height: 10, rx: 3, fill: col }));
   });
-  svg.appendChild(svgEl("text", { x: left + 38 + swatches.length * 18 + 6, y: ly, "font-size": 10, fill: AXIS_TEXT }, "Más (pico en azul marino)"));
+  svg.appendChild(svgEl("text", { x: left + 38 + swatches.length * 18 + 6, y: ly, "font-size": 10, fill: AXIS_TEXT }, "Más"));
 
-  // Tabla accesible por día de la semana para lectores de pantalla y móviles chicos.
+  // Tabla por día de la semana para lectura rápida y móviles chicos.
   const dayTable = h("details", { class: "transparency", css: { "margin-top": "10px" } },
-    h("summary", null, "Ver resumen por día de la semana (tabla accesible)"),
+    h("summary", null, "Ver resumen por día"),
     h("table", { class: "mini-table" },
-      h("thead", null, h("tr", null, h("th", null, "Día"), h("th", { class: "num" }, "Mensajes"), h("th", { class: "num" }, "Hora pico"))),
+      h("thead", null, h("tr", null, h("th", null, "Día"), h("th", { class: "num" }, "Mensajes"), h("th", { class: "num" }, "Hora más activa"))),
       h("tbody", null,
         WEEKDAY_ROWS.map(([wdIdx]) => {
           const dayTotal = ch.weekday[wdIdx] ?? 0;
@@ -227,7 +227,7 @@ export function buildConcentrationChart(ch: WrappedChannel): HTMLElement | null 
     svgEl("polygon", { points: area, fill: "url(#fw-area)" }),
     svgEl("polyline", { points: poly, fill: "none", stroke: "#2d71b2", "stroke-width": 2.5, "stroke-linejoin": "round" }),
     svgEl("text", { x: padL, y: height - 6, "font-size": 10, fill: AXIS_TEXT }, "1"),
-    svgEl("text", { x: w - padR, y: height - 6, "text-anchor": "end", "font-size": 10, fill: AXIS_TEXT }, `${fmtInt(nTot)} voces`),
+    svgEl("text", { x: w - padR, y: height - 6, "text-anchor": "end", "font-size": 10, fill: AXIS_TEXT }, `${fmtInt(nTot)} usuarios activos`),
   );
 
   const half = ch.concentration.half_rank;
@@ -242,6 +242,6 @@ export function buildConcentrationChart(ch: WrappedChannel): HTMLElement | null 
   return h("div", { class: "chart-shell" },
     svg,
     h("p", { class: "chart-note" },
-      `Top 5 = ${fmtPct(ch.concentration.top5.share)} · Top 10 = ${fmtPct(ch.concentration.top10.share)}${half != null ? ` · ${fmtInt(half)} voces escriben el 50 %` : ""}`),
+      `Los 5 usuarios más activos enviaron el ${fmtPct(ch.concentration.top5.share)} y los 10 más activos, el ${fmtPct(ch.concentration.top10.share)}${half != null ? `. Con ${fmtInt(half)} personas se llega al 50 %` : ""}.`),
   );
 }

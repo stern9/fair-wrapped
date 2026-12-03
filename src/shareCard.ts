@@ -1,25 +1,21 @@
 // Generador de tarjeta PNG 1080x1350 (4:5) con Canvas 2D, lista para compartir en WhatsApp o redes.
-import { fmtDec, fmtInt, fmtPct, safeStickerSrc } from "./format";
-import type { WrappedChannel, WrappedData } from "./types";
+import { fmtDec, fmtInt, fmtPct, monthNameOnly, safeStickerSrc } from "./format";
+import type { RoundtableData, WrappedChannel, WrappedData } from "./types";
 
-// Identidad visual de fair.cr (mismos tokens que src/styles.css).
 const SANS = '"Hanken Grotesk Variable", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif';
 const SERIF = 'Georgia, "Times New Roman", serif';
 const C = {
-  ink: "#12124e",
-  nightTop: "#163763",
-  nightMuted: "#c5d9ed",
+  night: "#0b1229",
+  navy: "#12124e",
+  blueDeep: "#163763",
   white: "#ffffff",
-  tint: "#edf4fb",
-  muted: "#5f6470",
-  blue: "#2d71b2",
-  blueInk: "#245b90",
-  indigo: "#6565a6",
-  indigoInk: "#55558e",
-  green: "#247866",
-  greenInk: "#1d6354",
+  muted: "#c5d9ed",
+  paper: "#f6ebe5",
+  inkMuted: "#524d66",
   sky: "#69b9df",
   skyLight: "#9bcefa",
+  hairline: "rgba(255, 255, 255, 0.14)",
+  panel: "rgba(255, 255, 255, 0.08)",
 } as const;
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
@@ -67,217 +63,277 @@ function fitText(
   return truncate(ctx, text, maxW);
 }
 
-export async function downloadSummaryPng(data: WrappedData, ch: WrappedChannel): Promise<"shared" | "downloaded"> {
+function wrapTwoLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): [string, string | null] {
+  if (ctx.measureText(text).width <= maxW) return [text, null];
+  const words = text.split(/\s+/);
+  let line1 = "";
+  let idx = 0;
+  while (idx < words.length) {
+    const next = line1 ? `${line1} ${words[idx]}` : words[idx]!;
+    if (ctx.measureText(next).width > maxW && line1) break;
+    line1 = next;
+    idx++;
+  }
+  const rest = words.slice(idx).join(" ");
+  return [line1, rest ? truncate(ctx, rest, maxW) : null];
+}
+
+export async function downloadSummaryPng(
+  data: WrappedData,
+  ch: WrappedChannel,
+  roundtable: RoundtableData | null = null,
+): Promise<"shared" | "downloaded"> {
   const W = 1080;
   const H = 1350;
+  const PAD = 84;
+  const CONTENT_W = W - PAD * 2;
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d");
   if (!ctx) {
-    throw new Error("El navegador no pudo inicializar el lienzo 2D para generar el PNG.");
+    throw new Error("No se pudo inicializar el lienzo para crear la imagen.");
   }
 
-  // Hanken Grotesk se sirve desde el mismo origen; se espera a que cargue para que el lienzo no caiga al fallback.
   try {
-    await document.fonts.load(`800 60px ${SANS}`, "FAIR.CR Wrapped 2026 DÍA RÉCORD ñ·×–…");
+    await document.fonts.load(`800 64px ${SANS}`, "FAIR.CR Wrapped 2026 ñ·%");
   } catch {
-    // Sin la API de fuentes se dibuja con la pila de respaldo.
+    // Fallback de fuentes del sistema.
   }
 
-  // Fondo "noche" del pie de fair.cr: degradado #163763 → #12124e con halos azules
+  // Fondo noche editorial FAIR.CR
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, C.nightTop);
-  bg.addColorStop(1, C.ink);
+  bg.addColorStop(0, C.night);
+  bg.addColorStop(0.55, C.navy);
+  bg.addColorStop(1, C.blueDeep);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  const g1 = ctx.createRadialGradient(160, 0, 20, 160, 0, 760);
-  g1.addColorStop(0, "rgba(58, 134, 208, 0.42)");
-  g1.addColorStop(1, "rgba(58, 134, 208, 0)");
-  ctx.fillStyle = g1;
+  const glow1 = ctx.createRadialGradient(180, 120, 20, 180, 120, 680);
+  glow1.addColorStop(0, "rgba(105, 185, 223, 0.24)");
+  glow1.addColorStop(1, "rgba(105, 185, 223, 0)");
+  ctx.fillStyle = glow1;
   ctx.fillRect(0, 0, W, H);
 
-  const g2 = ctx.createRadialGradient(940, H, 20, 940, H, 700);
-  g2.addColorStop(0, "rgba(45, 113, 178, 0.34)");
-  g2.addColorStop(1, "rgba(45, 113, 178, 0)");
-  ctx.fillStyle = g2;
-  ctx.fillRect(0, 0, W, H);
-
-  // Cinta azul decorativa (motivo de las ilustraciones de fair.cr)
+  // Cinta azul decorativa de marca FAIR
   ctx.save();
   ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(105, 185, 223, 0.26)";
-  ctx.lineWidth = 44;
+  ctx.strokeStyle = "rgba(105, 185, 223, 0.16)";
+  ctx.lineWidth = 40;
   ctx.beginPath();
-  ctx.moveTo(430, 232);
-  ctx.bezierCurveTo(600, 80, 760, 300, 900, 150);
-  ctx.bezierCurveTo(980, 64, 1060, 96, 1130, 150);
-  ctx.stroke();
-  ctx.strokeStyle = "rgba(155, 206, 250, 0.16)";
-  ctx.lineWidth = 14;
-  ctx.beginPath();
-  ctx.moveTo(400, 286);
-  ctx.bezierCurveTo(600, 140, 770, 350, 920, 204);
-  ctx.bezierCurveTo(1000, 128, 1070, 150, 1130, 196);
+  ctx.moveTo(460, 180);
+  ctx.bezierCurveTo(640, 40, 810, 260, 960, 110);
+  ctx.bezierCurveTo(1030, 40, 1080, 70, 1140, 115);
   ctx.stroke();
   ctx.restore();
 
-  // Filete superior, como el borde del pie de fair.cr
-  ctx.fillStyle = "rgba(155, 206, 250, 0.5)";
-  ctx.fillRect(0, 0, W, 6);
+  // Filete celeste superior
+  ctx.fillStyle = C.sky;
+  ctx.fillRect(0, 0, W, 8);
 
-  // Wordmark "fair.cr" (serif, ".cr" en celeste) + etiqueta del Wrapped alineada a la derecha
-  ctx.font = `400 62px ${SERIF}`;
+  // Encabezado: wordmark fair.cr + WRAPPED 2026
+  ctx.font = `700 54px ${SERIF}`;
   const brand = data.community.trim().toLowerCase();
   const dotAt = brand.indexOf(".");
   const brandBase = dotAt > 0 ? brand.slice(0, dotAt) : brand;
   const brandTld = dotAt > 0 ? brand.slice(dotAt) : "";
-  const baseShown = truncate(ctx, brandBase, 420);
   ctx.fillStyle = C.white;
-  ctx.fillText(baseShown, 96, 124);
-  const baseW = ctx.measureText(baseShown).width;
-  ctx.fillStyle = C.skyLight;
-  ctx.fillText(brandTld, 96 + baseW, 124);
-  const brandW = baseW + ctx.measureText(brandTld).width;
+  ctx.fillText(brandBase, PAD, 112);
+  const baseW = ctx.measureText(brandBase).width;
+  ctx.fillStyle = C.sky;
+  ctx.fillText(brandTld, PAD + baseW, 112);
 
-  const pillText = `COMMUNITY WRAPPED · ${ch.period_badge.toUpperCase()} · ${ch.label.toUpperCase()}`;
-  ctx.font = `700 21px ${SANS}`;
+  ctx.font = `800 22px ${SANS}`;
   ctx.fillStyle = C.skyLight;
   ctx.textAlign = "right";
-  ctx.fillText(truncate(ctx, pillText, Math.max(160, W - 192 - brandW - 36)), W - 96, 120);
+  ctx.fillText(`WRAPPED ${ch.period_badge.toUpperCase()}`, W - PAD, 106);
   ctx.textAlign = "left";
 
-  // Título principal (ajusta el tamaño automáticamente para que nunca corte el año)
-  const fittedTitle = fitText(
-    ctx,
-    data.title,
-    W - 192,
-    (sz) => `800 ${sz}px ${SANS}`,
-    70,
-    42,
-  );
+  // Número héroe: mensajes totales + usuarios activos + palabras
+  ctx.font = `800 132px ${SANS}`;
   ctx.fillStyle = C.white;
-  ctx.fillText(fittedTitle, 96, 216);
+  ctx.fillText(fmtInt(ch.totals.participant_messages), PAD, 270);
 
-  ctx.font = `400 28px ${SANS}`;
-  ctx.fillStyle = C.nightMuted;
-  ctx.fillText(truncate(ctx, `${ch.period_span} · Costa Rica`, W - 192), 96, 264);
+  ctx.font = `700 36px ${SANS}`;
+  ctx.fillStyle = C.sky;
+  ctx.fillText("mensajes sobre IA en 2026", PAD, 326);
 
-  // 4 métricas principales (2x2): tarjetas blancas con filete superior del color de cada eje
-  const tiles = [
-    { val: fmtInt(ch.totals.participant_messages), lbl: "Mensajes enviados", sub: `${fmtDec(ch.averages.per_day)} msgs/día promedio`, axis: C.blue, color: C.blueInk },
-    { val: fmtInt(ch.totals.active_authors), lbl: "Voces activas", sub: `${fmtInt(ch.totals.active_days)}/${fmtInt(ch.totals.conversation_days)} días con chat`, axis: C.indigo, color: C.indigoInk },
-    { val: fmtInt(ch.totals.total_links), lbl: "Enlaces compartidos", sub: `${fmtInt(ch.totals.distinct_domains)} dominios distintos`, axis: C.green, color: C.greenInk },
-    { val: fmtInt(ch.stickers.sticker_messages), lbl: "Stickers enviados", sub: `${fmtInt(ch.stickers.distinct)} diseños distintos`, axis: C.sky, color: C.ink },
-  ];
+  const novels = ch.words.total_words >= 40_000 ? ` (unas ${fmtDec(ch.words.total_words / 75_000, 1)} novelas)` : "";
+  const heroSub = `${fmtInt(ch.totals.active_authors)} usuarios activos · ${fmtInt(ch.words.total_words)} palabras escritas${novels}`;
+  const fittedSub = fitText(ctx, heroSub, CONTENT_W, (sz) => `500 ${sz}px ${SANS}`, 27, 20);
+  ctx.fillStyle = C.muted;
+  ctx.fillText(fittedSub, PAD, 372);
 
-  tiles.forEach((tile, idx) => {
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    const tx = 96 + col * 452;
-    const ty = 308 + row * 196;
-    ctx.save();
-    roundRect(ctx, tx, ty, 432, 174, 24);
-    ctx.clip();
-    ctx.fillStyle = C.white;
-    ctx.fillRect(tx, ty, 432, 174);
-    ctx.fillStyle = tile.axis;
-    ctx.fillRect(tx, ty, 432, 8);
-    ctx.restore();
+  // Tira visual de constancia: 306 puntitos (uno por día, solo 9 apagados)
+  const stripY = 418;
+  const totalDays = Math.max(1, ch.totals.conversation_days);
+  const activeDays = Math.min(totalDays, ch.totals.active_days);
+  const silentDays = Math.max(0, totalDays - activeDays);
+  const activePct = fmtPct(activeDays / totalDays);
 
-    ctx.font = `800 62px ${SANS}`;
-    ctx.fillStyle = tile.color;
-    ctx.fillText(truncate(ctx, tile.val, 376), tx + 28, ty + 86);
-
-    ctx.font = `700 25px ${SANS}`;
-    ctx.fillStyle = C.ink;
-    ctx.fillText(truncate(ctx, tile.lbl, 376), tx + 28, ty + 124);
-
-    ctx.font = `400 21px ${SANS}`;
-    ctx.fillStyle = C.muted;
-    ctx.fillText(truncate(ctx, tile.sub, 376), tx + 28, ty + 154);
-  });
-
-  // Panel de destacados (izquierda) + Sticker #1 (derecha)
-  const boxY = 720;
-  const boxH = 440;
-  roundRect(ctx, 96, boxY, 560, boxH, 26);
-  ctx.fillStyle = C.white;
+  roundRect(ctx, PAD, stripY, CONTENT_W, 178, 24);
+  ctx.fillStyle = C.panel;
   ctx.fill();
-
-  const highlights: Array<[string, string]> = [];
-  if (ch.peak_month) highlights.push(["MES MÁS ENCENDIDO", `${ch.peak_month.label} · ${fmtInt(ch.peak_month.messages)} msgs`]);
-  if (ch.peak_day) {
-    const shortDayLabel = ch.peak_day.label.replace(` de ${ch.period_badge}`, "");
-    highlights.push(["DÍA RÉCORD", `${shortDayLabel} · ${fmtInt(ch.peak_day.messages)} msgs`]);
-  }
-  if (ch.longest_streak) highlights.push(["RACHA MÁS LARGA", `${fmtInt(ch.longest_streak.days)} días seguidos sin pausa`]);
-  if (ch.top_domains[0]) highlights.push(["FUENTE #1 DE ENLACES", `${ch.top_domains[0].domain} (${fmtInt(ch.top_domains[0].links)} enlaces · ${fmtPct(ch.top_domains[0].share)})`]);
-  if (ch.averages.peak_hour != null) highlights.push(["HORA PICO (CR)", `${String(ch.averages.peak_hour).padStart(2, "0")}:00 – ${String(ch.averages.peak_hour).padStart(2, "0")}:59`]);
-
-  highlights.slice(0, 5).forEach(([k, v], i) => {
-    const yy = boxY + 52 + i * 80;
-    if (i > 0) {
-      ctx.fillStyle = "rgba(18, 18, 78, 0.09)";
-      ctx.fillRect(128, yy - 30, 496, 1.5);
-    }
-    ctx.font = `700 17px ${SANS}`;
-    ctx.fillStyle = C.blueInk;
-    ctx.fillText(truncate(ctx, k, 496), 128, yy);
-    const fittedVal = fitText(ctx, v, 496, (sz) => `700 ${sz}px ${SANS}`, 26, 19);
-    ctx.fillStyle = i === 3 ? C.blue : C.ink;
-    ctx.fillText(fittedVal, 128, yy + 32);
-  });
-
-  // Sticker #1 card
-  const stX = 680;
-  const stW = 304;
-  roundRect(ctx, stX, boxY, stW, boxH, 26);
-  ctx.fillStyle = C.tint;
-  ctx.fill();
-  ctx.strokeStyle = C.skyLight;
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = C.hairline;
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
+  ctx.font = `800 30px ${SANS}`;
+  ctx.fillStyle = C.white;
+  ctx.fillText(`${fmtInt(activeDays)} de ${fmtInt(totalDays)} días con actividad (${activePct})`, PAD + 28, stripY + 48);
+
+  const streakTxt = ch.longest_streak
+    ? `Solo ${fmtInt(silentDays)} días sin mensajes · racha de ${fmtInt(ch.longest_streak.days)} días seguidos`
+    : `Solo ${fmtInt(silentDays)} días sin mensajes en todo el año`;
+  ctx.font = `500 22px ${SANS}`;
+  ctx.fillStyle = C.muted;
+  ctx.fillText(truncate(ctx, streakTxt, CONTENT_W - 56), PAD + 28, stripY + 80);
+
+  // Grilla de puntitos (6 filas × hasta 52 columnas)
+  const rows = 6;
+  const cols = Math.ceil(totalDays / rows);
+  const gridLeft = PAD + 28;
+  const gridW = CONTENT_W - 56;
+  const stepX = gridW / Math.max(1, cols - 1);
+  const stepY = 13;
+  const gridTop = stripY + 104;
+  // Reparte visualmente los días sin mensajes de forma uniforme a lo largo de la tira
+  const silentSet = new Set<number>();
+  if (silentDays > 0) {
+    const spacing = totalDays / (silentDays + 1);
+    for (let k = 1; k <= silentDays; k++) {
+      silentSet.add(Math.min(totalDays - 1, Math.round(k * spacing)));
+    }
+  }
+  for (let d = 0; d < totalDays; d++) {
+    const col = Math.floor(d / rows);
+    const row = d % rows;
+    const cx = gridLeft + col * stepX;
+    const cy = gridTop + row * stepY;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4.1, 0, Math.PI * 2);
+    ctx.fillStyle = silentSet.has(d) ? "rgba(255, 255, 255, 0.16)" : C.sky;
+    ctx.fill();
+  }
+
+  // Bloque central dividido: 4 datos memorables (izquierda) + Sticker #1 gracioso (derecha)
+  const midY = 626;
+  const midH = 540;
+  const leftW = 556;
+  const rightX = PAD + leftW + 26;
+  const rightW = CONTENT_W - leftW - 26;
+
+  // Panel izquierdo: 4 datos de alto impacto sin ruido
+  const aiEco = ch.link_ecosystem?.find((e) => e.key === "ai_tech")?.links ?? 0;
+  const crNews = ch.media_outlets?.cr_links ?? 0;
+  const halfRank = ch.concentration.half_rank;
+  const famCount = roundtable?.families.filter((f) => f.models.length > 0).length ?? 0;
+
+  const facts: Array<[string, string]> = [];
+  if (ch.peak_month && ch.peak_day) {
+    const peakMonth = monthNameOnly(ch.peak_month.month);
+    const shortDay = ch.peak_day.label.replace(` de ${ch.period_badge}`, "").replace(/^[A-Za-zÁÉÍÓÚáéíóú]+\s+/, "");
+    facts.push([
+      "MES Y DÍA MÁS ACTIVOS",
+      `${peakMonth} (${fmtInt(ch.peak_month.messages)} mensajes) · ${shortDay} (${fmtInt(ch.peak_day.messages)})`,
+    ]);
+  }
+  if (aiEco > 0 || crNews > 0) {
+    facts.push([
+      "DE GITHUB A CR HOY",
+      `${fmtInt(aiEco)} enlaces de IA y código · ${fmtInt(crNews)} noticias de Costa Rica`,
+    ]);
+  }
+  if (halfRank != null) {
+    facts.push([
+      "PARTICIPACIÓN DEL GRUPO",
+      `${fmtInt(halfRank)} personas escriben la mitad del chat entre ${fmtInt(ch.totals.active_authors)}`,
+    ]);
+  }
+  if (famCount > 0) {
+    facts.push([
+      `MESA DE ${famCount} FAMILIAS DE IA`,
+      "Coinciden en que toca pasar de comentar a construir juntos",
+    ]);
+  } else if (ch.top_domains[0]) {
+    facts.push([
+      "SITIO MÁS COMPARTIDO",
+      `${ch.top_domains[0].domain} con ${fmtInt(ch.top_domains[0].links)} enlaces`,
+    ]);
+  }
+
+  roundRect(ctx, PAD, midY, leftW, midH, 24);
+  ctx.fillStyle = C.panel;
+  ctx.fill();
+  ctx.strokeStyle = C.hairline;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  const slotH = midH / Math.max(1, facts.length);
+  facts.slice(0, 4).forEach(([k, v], i) => {
+    const sy = midY + i * slotH;
+    if (i > 0) {
+      ctx.fillStyle = C.hairline;
+      ctx.fillRect(PAD + 28, sy, leftW - 56, 1.5);
+    }
+    ctx.font = `800 17px ${SANS}`;
+    ctx.fillStyle = C.sky;
+    ctx.fillText(k, PAD + 28, sy + 42);
+
+    ctx.font = `700 25px ${SANS}`;
+    ctx.fillStyle = C.white;
+    const [l1, l2] = wrapTwoLines(ctx, v, leftW - 56);
+    ctx.fillText(l1, PAD + 28, sy + 78);
+    if (l2) {
+      ctx.fillText(l2, PAD + 28, sy + 110);
+    }
+  });
+
+  // Panel derecho: Sticker #1 sobre papel crema (el toque gracioso del grupo)
+  roundRect(ctx, rightX, midY, rightW, midH, 24);
+  ctx.fillStyle = C.paper;
+  ctx.fill();
+
   const topSticker = ch.stickers.items[0];
-  const isPack = Boolean(topSticker?.pack && topSticker.pack.length > 1);
-  ctx.font = `700 18px ${SANS}`;
-  ctx.fillStyle = C.blueInk;
+  ctx.font = `800 18px ${SANS}`;
+  ctx.fillStyle = C.navy;
   ctx.textAlign = "center";
-  ctx.fillText(isPack ? "PACK #1 DEL AÑO" : "STICKER #1 DEL AÑO", stX + stW / 2, boxY + 48);
+  ctx.fillText("STICKER #1 DEL AÑO", rightX + rightW / 2, midY + 52);
 
   const validStickerSrc = safeStickerSrc(topSticker?.src ?? null);
   if (validStickerSrc) {
     const stickerUrl = `${import.meta.env.BASE_URL}${validStickerSrc}`;
     const img = await loadImage(stickerUrl);
     if (img) {
-      const maxS = 220;
+      const maxS = 264;
       const scale = Math.min(maxS / img.width, maxS / img.height);
       const dw = img.width * scale;
       const dh = img.height * scale;
-      ctx.drawImage(img, stX + (stW - dw) / 2, boxY + 78 + (maxS - dh) / 2, dw, dh);
+      ctx.drawImage(img, rightX + (rightW - dw) / 2, midY + 90 + (maxS - dh) / 2, dw, dh);
     }
   }
-  ctx.font = `800 56px ${SANS}`;
-  ctx.fillStyle = C.ink;
-  ctx.fillText(topSticker ? `${fmtInt(topSticker.times)}×` : "—", stX + stW / 2, boxY + 370);
-  ctx.font = `400 20px ${SANS}`;
-  ctx.fillStyle = C.muted;
-  ctx.fillText(isPack && topSticker?.pack ? `en ${topSticker.pack.length} variantes` : "veces enviado", stX + stW / 2, boxY + 404);
+
+  ctx.font = `800 54px ${SANS}`;
+  ctx.fillStyle = C.navy;
+  ctx.fillText(topSticker ? `${fmtInt(topSticker.times)} veces` : "—", rightX + rightW / 2, midY + 448);
+
+  ctx.font = `600 21px ${SANS}`;
+  ctx.fillStyle = C.inkMuted;
+  ctx.fillText(`${fmtInt(ch.stickers.sticker_messages)} stickers en el grupo`, rightX + rightW / 2, midY + 486);
   ctx.textAlign = "left";
 
-  // Pie de tarjeta
+  // Pie limpio en español
   ctx.font = `700 24px ${SANS}`;
   ctx.fillStyle = C.white;
-  ctx.fillText(truncate(ctx, `${data.community} · Costa Rica AI Community`, W - 192), 96, 1236);
-  ctx.font = `400 21px ${SANS}`;
-  ctx.fillStyle = C.nightMuted;
-  ctx.fillText(truncate(ctx, "Calculado 100 % en local con Community Lens · sin teléfonos ni citas privadas", W - 192), 96, 1272);
+  ctx.fillText("fair.cr · Comunidad de IA en Costa Rica", PAD, 1244);
+
+  ctx.font = `500 20px ${SANS}`;
+  ctx.fillStyle = C.muted;
+  ctx.fillText(truncate(ctx, `${ch.period_span} · sin teléfonos ni mensajes privados`, CONTENT_W), PAD, 1280);
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) {
-    throw new Error("No se pudo codificar la imagen PNG.");
+    throw new Error("No se pudo generar la imagen.");
   }
   const filename = `${data.community.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-wrapped-${ch.period_badge}.png`;
   const file = new File([blob], filename, { type: "image/png" });
@@ -289,7 +345,6 @@ export async function downloadSummaryPng(data: WrappedData, ch: WrappedChannel):
       if (err instanceof DOMException && err.name === "AbortError") {
         return "shared";
       }
-      // Si falla el share sheet nativo, cae al fallback de descarga directa.
     }
   }
   const url = URL.createObjectURL(blob);
