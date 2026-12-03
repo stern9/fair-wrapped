@@ -1,61 +1,52 @@
 # FAIR.CR Wrapped 2026
 
-Sitio estático en TypeScript + Vite para mostrar el **Wrapped anual de FAIR.CR** (comunidad costarricense de entusiastas y builders de IA), pensado para desplegarse en **Cloudflare Pages** (o Vercel / cualquier servidor estático).
+Resumen anual interactivo de **[FAIR.CR](https://fair.cr)**, comunidad costarricense de entusiastas y builders de inteligencia artificial.
 
-## Arquitectura y privacidad
+Todas las estadísticas se generan localmente con **[Community Lens](https://github.com/stern9/community-lens)** (sin enviar chats desde el navegador) y se publican como un sitio estático liviano en TypeScript + Vite.
 
-- **100 % estático**: sin servidor, sin base de datos pública y sin envío de chats a internet desde el navegador.
-- **Datos locales**: todas las métricas deterministas se calculan localmente con [Community Lens](../community-lens) y se exportan a `public/data/wrapped.json` + `public/stickers/*.webp`.
-- **Higiene de datos públicos**:
-  - Nunca se exportan mensajes textuales ni citas.
-  - Nunca se exportan números de teléfono (`kind == "phone"` o patrones telefónicos).
-  - Dominios privados (`chat.whatsapp.com`, `zoom.us`, `meet.google.com`, `docs.google.com`, `drive.google.com`, etc.) quedan filtrados automáticamente.
-  - Los stickers se pueden curar/excluir antes de desplegar con `--excluir-sticker <prefijo-sha256>`.
-- **Multicanal listo**: el esquema `channels: [...]` soporta uno o varios grupos (cuando se agregue *Tech & Builders*, aparece automáticamente el selector de canal en la barra superior).
+## Qué muestra
 
-## Actualizar con nuevos datos desde Community Lens
+- **Pulso y horario del año**: mensajes por mes, día récord, racha más larga y mapa de calor por día y hora.
+- **Fuentes, prensa y ecosistema IA**: dominios más compartidos, medios de Costa Rica e internacionales, noticias más reenviadas y labs/repos de IA.
+- **Salón de la fama de stickers**: los memes más usados de la comunidad (con filtro transparente de spam repetitivo).
+- **Mesa redonda IA**: la misma pregunta abierta respondida por 10 modelos de 5 familias (incluyendo modelos locales con Ollama) + explicación clara de cómo se cuidaron los datos.
+- **Tarjeta PNG (1080×1350)** lista para compartir en WhatsApp, modo **Historia** y modo **Póster**.
+
+## Privacidad
+
+- **Solo conteos y datos agregados**: este repositorio no contiene mensajes textuales, citas, números de teléfono, correos ni enlaces privados (reuniones, invitaciones o documentos).
+- **Conteos locales**: todas las cifras las calcula [Community Lens](https://github.com/stern9/community-lens) en una compu local con SQL determinista; ninguna IA calcula estadísticas.
+- **Stickers revisados**: se excluyen fotos de personas reales antes de publicar.
+
+## Correr en local
 
 ```bash
-cd ~/Documents/code/community-lens
+npm install
+npm run dev      # abre la vista previa en http://localhost:5173
+npm run build    # verifica TypeScript y genera dist/
+```
+
+## Actualizar datos desde Community Lens
+
+Con tu historial importado en [Community Lens](https://github.com/stern9/community-lens), regenerá `public/data/wrapped.json` y `public/stickers/` con un solo comando:
+
+```bash
 .venv/bin/python -m community_lens wrapped \
   --grupo-id 5 \
   --canal-nombre "Comunidad General" \
   --titulo "FAIR.CR Wrapped 2026" \
   --comunidad "FAIR.CR" \
   --con-autores \
-  --cta-whatsapp "https://TU-ENLACE-WHATSAPP" \
   --cta-sitio "https://fair.cr" \
-  --web-dir ~/Documents/code/fair-wrapped/public
+  --web-dir /ruta/a/fair-wrapped/public
 ```
 
-Para agregar un segundo canal (por ejemplo *Tech & Builders*, `--grupo-id 4`), repetí `--grupo-id` y `--canal-nombre`:
+Si querés sumar más canales (por ejemplo *Tech & Builders*), repetí `--grupo-id` y `--canal-nombre`: el selector de canal aparece automáticamente en la barra superior. También podés excluir stickers con `--excluir-sticker <prefijo-sha256>` o apartar spam repetitivo con `--spam-stickers-autor "<nombre>"`.
 
-```bash
-.venv/bin/python -m community_lens wrapped \
-  --grupo-id 5 --canal-nombre "Comunidad General" \
-  --grupo-id 4 --canal-nombre "Tech & Builders" \
-  --titulo "FAIR.CR Wrapped 2026" \
-  --con-autores \
-  --web-dir ~/Documents/code/fair-wrapped/public
-```
+## Desplegar en Cloudflare Pages
 
-## Desarrollo local y build
-
-```bash
-npm install
-npm run dev      # vista previa en vivo
-npm run build    # verifica TypeScript y genera dist/
-npm run preview  # prueba local del build de producción
-```
-
-## Despliegue en Cloudflare Pages
-
-1. **Por Git (recomendado)**: conectá este repositorio en Cloudflare Dashboard → **Workers & Pages → Create → Pages** con:
-   - Build command: `npm run build`
-   - Output directory: `dist`
-2. **Desde la terminal con Wrangler**:
-   ```bash
-   npm run build
-   npx wrangler pages deploy dist --project-name fair-wrapped
-   ```
-3. **También compatible con Vercel o servidor propio**: subí la carpeta `dist/` a cualquier servidor estático (Nginx, Caddy, Vercel, GitHub Pages). Los encabezados de seguridad están en `public/_headers`.
+1. En **Cloudflare Dashboard → Workers & Pages → Create → Pages**, conectá este repositorio.
+2. Usá esta configuración:
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+3. Los encabezados de seguridad (CSP estricta y caché) ya vienen en `public/_headers`. También funciona en Vercel, GitHub Pages o cualquier servidor estático sirviendo `dist/`.
