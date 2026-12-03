@@ -1,0 +1,4009 @@
+{
+  "schema_version": 1,
+  "community": "FAIR.CR",
+  "title": "FAIR.CR Wrapped 2026",
+  "subtitle": "Comunidad costarricense de entusiastas y builders de inteligencia artificial",
+  "generated_at": "2026-12-03 02:20 UTC",
+  "cta": {
+    "headline": "¿Todavía no sos parte de FAIR.CR?",
+    "body": "Somos una comunidad abierta de personas en Costa Rica aprendiendo, compartiendo y construyendo con inteligencia artificial.",
+    "whatsapp_url": "https://chat.whatsapp.com/DxEzxrQiSiq8Oyifn1LDaB",
+    "site_url": "https://fair.cr"
+  },
+  "channels": [
+    {
+      "id": "comunidad-general",
+      "label": "Comunidad General",
+      "timezone": "America/Costa_Rica",
+      "period_badge": "2026",
+      "period_span": "14 de enero al 2 de diciembre de 2026",
+      "include_authors": true,
+      "totals": {
+        "records": 12775,
+        "participant_messages": 11591,
+        "system_notices": 1181,
+        "unrecognized": 3,
+        "flagged_for_review": 33,
+        "messages_with_text": 10304,
+        "active_authors": 372,
+        "author_labels": 372,
+        "attributed_messages": 11591,
+        "active_days": 297,
+        "calendar_days": 323,
+        "conversation_days": 306,
+        "silent_days": 9,
+        "messages_with_links": 2303,
+        "total_links": 2435,
+        "distinct_domains": 625,
+        "media_omitted_messages": 1578,
+        "deleted_messages": 261,
+        "edited_messages": 652,
+        "polls": 8
+      },
+      "averages": {
+        "per_day": 37.9,
+        "per_day_denominator": 306,
+        "per_active_day": 39.0,
+        "per_month": 1153.0,
+        "per_month_denominator": 10,
+        "per_month_messages": 11530,
+        "per_hour": 1.58,
+        "per_hour_denominator": 7344,
+        "peak_hour": 10,
+        "peak_hour_messages": 1051,
+        "peak_hour_per_day": 3.4
+      },
+      "peak_day": {
+        "day": "2026-03-04",
+        "messages": 250,
+        "authors": 27,
+        "label": "Miércoles 4 de marzo de 2026"
+      },
+      "peak_month": {
+        "month": "2026-03",
+        "messages": 2256,
+        "authors": 77,
+        "active_days": 30,
+        "partial": false,
+        "covered_from": "2026-03-01",
+        "covered_to": "2026-03-31",
+        "days_in_month": 31,
+        "days_covered": 31,
+        "label": "Marzo 2026"
+      },
+      "longest_streak": {
+        "days": 63,
+        "start": "2026-09-20",
+        "end": "2026-11-21"
+      },
+      "peak_weekday": {
+        "index": 4,
+        "label": "Jueves",
+        "messages": 2418,
+        "share": 0.2086
+      },
+      "monthly": [
+        {
+          "month": "2026-01",
+          "messages": 18,
+          "authors": 7,
+          "active_days": 1,
+          "partial": true,
+          "covered_from": "2026-01-14",
+          "covered_to": "2026-01-31",
+          "days_in_month": 31,
+          "days_covered": 18
+        },
+        {
+          "month": "2026-02",
+          "messages": 1345,
+          "authors": 70,
+          "active_days": 28,
+          "partial": false,
+          "covered_from": "2026-02-01",
+          "covered_to": "2026-02-28",
+          "days_in_month": 28,
+          "days_covered": 28
+        },
+        {
+          "month": "2026-03",
+          "messages": 2256,
+          "authors": 77,
+          "active_days": 30,
+          "partial": false,
+          "covered_from": "2026-03-01",
+          "covered_to": "2026-03-31",
+          "days_in_month": 31,
+          "days_covered": 31
+        },
+        {
+          "month": "2026-04",
+          "messages": 2084,
+          "authors": 159,
+          "active_days": 30,
+          "partial": false,
+          "covered_from": "2026-04-01",
+          "covered_to": "2026-04-30",
+          "days_in_month": 30,
+          "days_covered": 30
+        },
+        {
+          "month": "2026-05",
+          "messages": 1362,
+          "authors": 136,
+          "active_days": 29,
+          "partial": false,
+          "covered_from": "2026-05-01",
+          "covered_to": "2026-05-31",
+          "days_in_month": 31,
+          "days_covered": 31
+        },
+        {
+          "month": "2026-06",
+          "messages": 462,
+          "authors": 102,
+          "active_days": 30,
+          "partial": false,
+          "covered_from": "2026-06-01",
+          "covered_to": "2026-06-30",
+          "days_in_month": 30,
+          "days_covered": 30
+        },
+        {
+          "month": "2026-07",
+          "messages": 462,
+          "authors": 82,
+          "active_days": 28,
+          "partial": false,
+          "covered_from": "2026-07-01",
+          "covered_to": "2026-07-31",
+          "days_in_month": 31,
+          "days_covered": 31
+        },
+        {
+          "month": "2026-08",
+          "messages": 976,
+          "authors": 112,
+          "active_days": 30,
+          "partial": false,
+          "covered_from": "2026-08-01",
+          "covered_to": "2026-08-31",
+          "days_in_month": 31,
+          "days_covered": 31
+        },
+        {
+          "month": "2026-09",
+          "messages": 1185,
+          "authors": 117,
+          "active_days": 29,
+          "partial": false,
+          "covered_from": "2026-09-01",
+          "covered_to": "2026-09-30",
+          "days_in_month": 30,
+          "days_covered": 30
+        },
+        {
+          "month": "2026-10",
+          "messages": 757,
+          "authors": 97,
+          "active_days": 31,
+          "partial": false,
+          "covered_from": "2026-10-01",
+          "covered_to": "2026-10-31",
+          "days_in_month": 31,
+          "days_covered": 31
+        },
+        {
+          "month": "2026-11",
+          "messages": 641,
+          "authors": 102,
+          "active_days": 29,
+          "partial": false,
+          "covered_from": "2026-11-01",
+          "covered_to": "2026-11-30",
+          "days_in_month": 30,
+          "days_covered": 30
+        },
+        {
+          "month": "2026-12",
+          "messages": 43,
+          "authors": 20,
+          "active_days": 2,
+          "partial": true,
+          "covered_from": "2026-12-01",
+          "covered_to": "2026-12-02",
+          "days_in_month": 31,
+          "days_covered": 2
+        }
+      ],
+      "weekday": [
+        776,
+        1339,
+        1822,
+        2259,
+        2418,
+        2008,
+        969
+      ],
+      "hour": [
+        67,
+        42,
+        15,
+        11,
+        23,
+        50,
+        299,
+        298,
+        673,
+        1039,
+        1051,
+        1046,
+        753,
+        898,
+        936,
+        740,
+        732,
+        604,
+        478,
+        536,
+        589,
+        361,
+        253,
+        97
+      ],
+      "weekday_hour": [
+        {
+          "weekday": 0,
+          "hour": 0,
+          "messages": 6
+        },
+        {
+          "weekday": 0,
+          "hour": 1,
+          "messages": 2
+        },
+        {
+          "weekday": 0,
+          "hour": 2,
+          "messages": 1
+        },
+        {
+          "weekday": 0,
+          "hour": 3,
+          "messages": 1
+        },
+        {
+          "weekday": 0,
+          "hour": 4,
+          "messages": 1
+        },
+        {
+          "weekday": 0,
+          "hour": 5,
+          "messages": 1
+        },
+        {
+          "weekday": 0,
+          "hour": 6,
+          "messages": 17
+        },
+        {
+          "weekday": 0,
+          "hour": 7,
+          "messages": 19
+        },
+        {
+          "weekday": 0,
+          "hour": 8,
+          "messages": 47
+        },
+        {
+          "weekday": 0,
+          "hour": 9,
+          "messages": 64
+        },
+        {
+          "weekday": 0,
+          "hour": 10,
+          "messages": 60
+        },
+        {
+          "weekday": 0,
+          "hour": 11,
+          "messages": 76
+        },
+        {
+          "weekday": 0,
+          "hour": 12,
+          "messages": 53
+        },
+        {
+          "weekday": 0,
+          "hour": 13,
+          "messages": 72
+        },
+        {
+          "weekday": 0,
+          "hour": 14,
+          "messages": 52
+        },
+        {
+          "weekday": 0,
+          "hour": 15,
+          "messages": 76
+        },
+        {
+          "weekday": 0,
+          "hour": 16,
+          "messages": 52
+        },
+        {
+          "weekday": 0,
+          "hour": 17,
+          "messages": 30
+        },
+        {
+          "weekday": 0,
+          "hour": 18,
+          "messages": 31
+        },
+        {
+          "weekday": 0,
+          "hour": 19,
+          "messages": 36
+        },
+        {
+          "weekday": 0,
+          "hour": 20,
+          "messages": 35
+        },
+        {
+          "weekday": 0,
+          "hour": 21,
+          "messages": 14
+        },
+        {
+          "weekday": 0,
+          "hour": 22,
+          "messages": 23
+        },
+        {
+          "weekday": 0,
+          "hour": 23,
+          "messages": 7
+        },
+        {
+          "weekday": 1,
+          "hour": 0,
+          "messages": 4
+        },
+        {
+          "weekday": 1,
+          "hour": 1,
+          "messages": 3
+        },
+        {
+          "weekday": 1,
+          "hour": 3,
+          "messages": 5
+        },
+        {
+          "weekday": 1,
+          "hour": 4,
+          "messages": 4
+        },
+        {
+          "weekday": 1,
+          "hour": 5,
+          "messages": 6
+        },
+        {
+          "weekday": 1,
+          "hour": 6,
+          "messages": 56
+        },
+        {
+          "weekday": 1,
+          "hour": 7,
+          "messages": 31
+        },
+        {
+          "weekday": 1,
+          "hour": 8,
+          "messages": 85
+        },
+        {
+          "weekday": 1,
+          "hour": 9,
+          "messages": 59
+        },
+        {
+          "weekday": 1,
+          "hour": 10,
+          "messages": 86
+        },
+        {
+          "weekday": 1,
+          "hour": 11,
+          "messages": 97
+        },
+        {
+          "weekday": 1,
+          "hour": 12,
+          "messages": 82
+        },
+        {
+          "weekday": 1,
+          "hour": 13,
+          "messages": 80
+        },
+        {
+          "weekday": 1,
+          "hour": 14,
+          "messages": 84
+        },
+        {
+          "weekday": 1,
+          "hour": 15,
+          "messages": 96
+        },
+        {
+          "weekday": 1,
+          "hour": 16,
+          "messages": 71
+        },
+        {
+          "weekday": 1,
+          "hour": 17,
+          "messages": 85
+        },
+        {
+          "weekday": 1,
+          "hour": 18,
+          "messages": 91
+        },
+        {
+          "weekday": 1,
+          "hour": 19,
+          "messages": 60
+        },
+        {
+          "weekday": 1,
+          "hour": 20,
+          "messages": 94
+        },
+        {
+          "weekday": 1,
+          "hour": 21,
+          "messages": 102
+        },
+        {
+          "weekday": 1,
+          "hour": 22,
+          "messages": 39
+        },
+        {
+          "weekday": 1,
+          "hour": 23,
+          "messages": 19
+        },
+        {
+          "weekday": 2,
+          "hour": 0,
+          "messages": 23
+        },
+        {
+          "weekday": 2,
+          "hour": 1,
+          "messages": 10
+        },
+        {
+          "weekday": 2,
+          "hour": 2,
+          "messages": 4
+        },
+        {
+          "weekday": 2,
+          "hour": 3,
+          "messages": 2
+        },
+        {
+          "weekday": 2,
+          "hour": 4,
+          "messages": 1
+        },
+        {
+          "weekday": 2,
+          "hour": 5,
+          "messages": 10
+        },
+        {
+          "weekday": 2,
+          "hour": 6,
+          "messages": 47
+        },
+        {
+          "weekday": 2,
+          "hour": 7,
+          "messages": 37
+        },
+        {
+          "weekday": 2,
+          "hour": 8,
+          "messages": 101
+        },
+        {
+          "weekday": 2,
+          "hour": 9,
+          "messages": 129
+        },
+        {
+          "weekday": 2,
+          "hour": 10,
+          "messages": 63
+        },
+        {
+          "weekday": 2,
+          "hour": 11,
+          "messages": 220
+        },
+        {
+          "weekday": 2,
+          "hour": 12,
+          "messages": 91
+        },
+        {
+          "weekday": 2,
+          "hour": 13,
+          "messages": 181
+        },
+        {
+          "weekday": 2,
+          "hour": 14,
+          "messages": 122
+        },
+        {
+          "weekday": 2,
+          "hour": 15,
+          "messages": 110
+        },
+        {
+          "weekday": 2,
+          "hour": 16,
+          "messages": 128
+        },
+        {
+          "weekday": 2,
+          "hour": 17,
+          "messages": 136
+        },
+        {
+          "weekday": 2,
+          "hour": 18,
+          "messages": 85
+        },
+        {
+          "weekday": 2,
+          "hour": 19,
+          "messages": 115
+        },
+        {
+          "weekday": 2,
+          "hour": 20,
+          "messages": 114
+        },
+        {
+          "weekday": 2,
+          "hour": 21,
+          "messages": 60
+        },
+        {
+          "weekday": 2,
+          "hour": 22,
+          "messages": 21
+        },
+        {
+          "weekday": 2,
+          "hour": 23,
+          "messages": 12
+        },
+        {
+          "weekday": 3,
+          "hour": 0,
+          "messages": 3
+        },
+        {
+          "weekday": 3,
+          "hour": 1,
+          "messages": 4
+        },
+        {
+          "weekday": 3,
+          "hour": 2,
+          "messages": 2
+        },
+        {
+          "weekday": 3,
+          "hour": 3,
+          "messages": 3
+        },
+        {
+          "weekday": 3,
+          "hour": 4,
+          "messages": 4
+        },
+        {
+          "weekday": 3,
+          "hour": 5,
+          "messages": 8
+        },
+        {
+          "weekday": 3,
+          "hour": 6,
+          "messages": 54
+        },
+        {
+          "weekday": 3,
+          "hour": 7,
+          "messages": 67
+        },
+        {
+          "weekday": 3,
+          "hour": 8,
+          "messages": 103
+        },
+        {
+          "weekday": 3,
+          "hour": 9,
+          "messages": 204
+        },
+        {
+          "weekday": 3,
+          "hour": 10,
+          "messages": 304
+        },
+        {
+          "weekday": 3,
+          "hour": 11,
+          "messages": 294
+        },
+        {
+          "weekday": 3,
+          "hour": 12,
+          "messages": 188
+        },
+        {
+          "weekday": 3,
+          "hour": 13,
+          "messages": 106
+        },
+        {
+          "weekday": 3,
+          "hour": 14,
+          "messages": 130
+        },
+        {
+          "weekday": 3,
+          "hour": 15,
+          "messages": 117
+        },
+        {
+          "weekday": 3,
+          "hour": 16,
+          "messages": 104
+        },
+        {
+          "weekday": 3,
+          "hour": 17,
+          "messages": 107
+        },
+        {
+          "weekday": 3,
+          "hour": 18,
+          "messages": 104
+        },
+        {
+          "weekday": 3,
+          "hour": 19,
+          "messages": 95
+        },
+        {
+          "weekday": 3,
+          "hour": 20,
+          "messages": 111
+        },
+        {
+          "weekday": 3,
+          "hour": 21,
+          "messages": 56
+        },
+        {
+          "weekday": 3,
+          "hour": 22,
+          "messages": 66
+        },
+        {
+          "weekday": 3,
+          "hour": 23,
+          "messages": 25
+        },
+        {
+          "weekday": 4,
+          "hour": 0,
+          "messages": 21
+        },
+        {
+          "weekday": 4,
+          "hour": 1,
+          "messages": 16
+        },
+        {
+          "weekday": 4,
+          "hour": 2,
+          "messages": 2
+        },
+        {
+          "weekday": 4,
+          "hour": 4,
+          "messages": 6
+        },
+        {
+          "weekday": 4,
+          "hour": 5,
+          "messages": 13
+        },
+        {
+          "weekday": 4,
+          "hour": 6,
+          "messages": 51
+        },
+        {
+          "weekday": 4,
+          "hour": 7,
+          "messages": 57
+        },
+        {
+          "weekday": 4,
+          "hour": 8,
+          "messages": 189
+        },
+        {
+          "weekday": 4,
+          "hour": 9,
+          "messages": 320
+        },
+        {
+          "weekday": 4,
+          "hour": 10,
+          "messages": 288
+        },
+        {
+          "weekday": 4,
+          "hour": 11,
+          "messages": 175
+        },
+        {
+          "weekday": 4,
+          "hour": 12,
+          "messages": 117
+        },
+        {
+          "weekday": 4,
+          "hour": 13,
+          "messages": 242
+        },
+        {
+          "weekday": 4,
+          "hour": 14,
+          "messages": 170
+        },
+        {
+          "weekday": 4,
+          "hour": 15,
+          "messages": 124
+        },
+        {
+          "weekday": 4,
+          "hour": 16,
+          "messages": 105
+        },
+        {
+          "weekday": 4,
+          "hour": 17,
+          "messages": 117
+        },
+        {
+          "weekday": 4,
+          "hour": 18,
+          "messages": 66
+        },
+        {
+          "weekday": 4,
+          "hour": 19,
+          "messages": 91
+        },
+        {
+          "weekday": 4,
+          "hour": 20,
+          "messages": 111
+        },
+        {
+          "weekday": 4,
+          "hour": 21,
+          "messages": 60
+        },
+        {
+          "weekday": 4,
+          "hour": 22,
+          "messages": 59
+        },
+        {
+          "weekday": 4,
+          "hour": 23,
+          "messages": 18
+        },
+        {
+          "weekday": 5,
+          "hour": 0,
+          "messages": 3
+        },
+        {
+          "weekday": 5,
+          "hour": 1,
+          "messages": 5
+        },
+        {
+          "weekday": 5,
+          "hour": 2,
+          "messages": 5
+        },
+        {
+          "weekday": 5,
+          "hour": 4,
+          "messages": 5
+        },
+        {
+          "weekday": 5,
+          "hour": 5,
+          "messages": 5
+        },
+        {
+          "weekday": 5,
+          "hour": 6,
+          "messages": 60
+        },
+        {
+          "weekday": 5,
+          "hour": 7,
+          "messages": 43
+        },
+        {
+          "weekday": 5,
+          "hour": 8,
+          "messages": 90
+        },
+        {
+          "weekday": 5,
+          "hour": 9,
+          "messages": 133
+        },
+        {
+          "weekday": 5,
+          "hour": 10,
+          "messages": 149
+        },
+        {
+          "weekday": 5,
+          "hour": 11,
+          "messages": 116
+        },
+        {
+          "weekday": 5,
+          "hour": 12,
+          "messages": 108
+        },
+        {
+          "weekday": 5,
+          "hour": 13,
+          "messages": 150
+        },
+        {
+          "weekday": 5,
+          "hour": 14,
+          "messages": 295
+        },
+        {
+          "weekday": 5,
+          "hour": 15,
+          "messages": 166
+        },
+        {
+          "weekday": 5,
+          "hour": 16,
+          "messages": 247
+        },
+        {
+          "weekday": 5,
+          "hour": 17,
+          "messages": 97
+        },
+        {
+          "weekday": 5,
+          "hour": 18,
+          "messages": 73
+        },
+        {
+          "weekday": 5,
+          "hour": 19,
+          "messages": 112
+        },
+        {
+          "weekday": 5,
+          "hour": 20,
+          "messages": 66
+        },
+        {
+          "weekday": 5,
+          "hour": 21,
+          "messages": 39
+        },
+        {
+          "weekday": 5,
+          "hour": 22,
+          "messages": 33
+        },
+        {
+          "weekday": 5,
+          "hour": 23,
+          "messages": 8
+        },
+        {
+          "weekday": 6,
+          "hour": 0,
+          "messages": 7
+        },
+        {
+          "weekday": 6,
+          "hour": 1,
+          "messages": 2
+        },
+        {
+          "weekday": 6,
+          "hour": 2,
+          "messages": 1
+        },
+        {
+          "weekday": 6,
+          "hour": 4,
+          "messages": 2
+        },
+        {
+          "weekday": 6,
+          "hour": 5,
+          "messages": 7
+        },
+        {
+          "weekday": 6,
+          "hour": 6,
+          "messages": 14
+        },
+        {
+          "weekday": 6,
+          "hour": 7,
+          "messages": 44
+        },
+        {
+          "weekday": 6,
+          "hour": 8,
+          "messages": 58
+        },
+        {
+          "weekday": 6,
+          "hour": 9,
+          "messages": 130
+        },
+        {
+          "weekday": 6,
+          "hour": 10,
+          "messages": 101
+        },
+        {
+          "weekday": 6,
+          "hour": 11,
+          "messages": 68
+        },
+        {
+          "weekday": 6,
+          "hour": 12,
+          "messages": 114
+        },
+        {
+          "weekday": 6,
+          "hour": 13,
+          "messages": 67
+        },
+        {
+          "weekday": 6,
+          "hour": 14,
+          "messages": 83
+        },
+        {
+          "weekday": 6,
+          "hour": 15,
+          "messages": 51
+        },
+        {
+          "weekday": 6,
+          "hour": 16,
+          "messages": 25
+        },
+        {
+          "weekday": 6,
+          "hour": 17,
+          "messages": 32
+        },
+        {
+          "weekday": 6,
+          "hour": 18,
+          "messages": 28
+        },
+        {
+          "weekday": 6,
+          "hour": 19,
+          "messages": 27
+        },
+        {
+          "weekday": 6,
+          "hour": 20,
+          "messages": 58
+        },
+        {
+          "weekday": 6,
+          "hour": 21,
+          "messages": 30
+        },
+        {
+          "weekday": 6,
+          "hour": 22,
+          "messages": 12
+        },
+        {
+          "weekday": 6,
+          "hour": 23,
+          "messages": 8
+        }
+      ],
+      "dayparts": [
+        {
+          "key": "madrugada",
+          "label": "Madrugada",
+          "span": "00:00 – 05:59",
+          "messages": 208,
+          "share": 0.0179
+        },
+        {
+          "key": "manana",
+          "label": "Mañana",
+          "span": "06:00 – 11:59",
+          "messages": 4406,
+          "share": 0.3801
+        },
+        {
+          "key": "tarde",
+          "label": "Tarde",
+          "span": "12:00 – 17:59",
+          "messages": 4663,
+          "share": 0.4023
+        },
+        {
+          "key": "noche",
+          "label": "Noche",
+          "span": "18:00 – 23:59",
+          "messages": 2314,
+          "share": 0.1996
+        }
+      ],
+      "concentration": {
+        "top5": {
+          "n": 5,
+          "messages": 4477,
+          "denominator": 11591,
+          "share": 0.3862
+        },
+        "top10": {
+          "n": 10,
+          "messages": 5797,
+          "denominator": 11591,
+          "share": 0.5001
+        },
+        "curve": [
+          {
+            "rank": 1,
+            "messages": 1607,
+            "share": 0.1386
+          },
+          {
+            "rank": 2,
+            "messages": 2775,
+            "share": 0.2394
+          },
+          {
+            "rank": 3,
+            "messages": 3604,
+            "share": 0.3109
+          },
+          {
+            "rank": 4,
+            "messages": 4078,
+            "share": 0.3518
+          },
+          {
+            "rank": 5,
+            "messages": 4477,
+            "share": 0.3862
+          },
+          {
+            "rank": 6,
+            "messages": 4775,
+            "share": 0.412
+          },
+          {
+            "rank": 7,
+            "messages": 5065,
+            "share": 0.437
+          },
+          {
+            "rank": 8,
+            "messages": 5319,
+            "share": 0.4589
+          },
+          {
+            "rank": 9,
+            "messages": 5570,
+            "share": 0.4805
+          },
+          {
+            "rank": 10,
+            "messages": 5797,
+            "share": 0.5001
+          },
+          {
+            "rank": 11,
+            "messages": 5992,
+            "share": 0.517
+          },
+          {
+            "rank": 12,
+            "messages": 6160,
+            "share": 0.5314
+          },
+          {
+            "rank": 13,
+            "messages": 6304,
+            "share": 0.5439
+          },
+          {
+            "rank": 14,
+            "messages": 6448,
+            "share": 0.5563
+          },
+          {
+            "rank": 15,
+            "messages": 6588,
+            "share": 0.5684
+          },
+          {
+            "rank": 16,
+            "messages": 6727,
+            "share": 0.5804
+          },
+          {
+            "rank": 17,
+            "messages": 6862,
+            "share": 0.592
+          },
+          {
+            "rank": 18,
+            "messages": 6983,
+            "share": 0.6025
+          },
+          {
+            "rank": 19,
+            "messages": 7100,
+            "share": 0.6125
+          },
+          {
+            "rank": 20,
+            "messages": 7216,
+            "share": 0.6226
+          },
+          {
+            "rank": 21,
+            "messages": 7330,
+            "share": 0.6324
+          },
+          {
+            "rank": 22,
+            "messages": 7441,
+            "share": 0.642
+          },
+          {
+            "rank": 23,
+            "messages": 7542,
+            "share": 0.6507
+          },
+          {
+            "rank": 24,
+            "messages": 7639,
+            "share": 0.659
+          },
+          {
+            "rank": 25,
+            "messages": 7728,
+            "share": 0.6667
+          },
+          {
+            "rank": 26,
+            "messages": 7815,
+            "share": 0.6742
+          },
+          {
+            "rank": 27,
+            "messages": 7901,
+            "share": 0.6816
+          },
+          {
+            "rank": 28,
+            "messages": 7987,
+            "share": 0.6891
+          },
+          {
+            "rank": 29,
+            "messages": 8072,
+            "share": 0.6964
+          },
+          {
+            "rank": 30,
+            "messages": 8154,
+            "share": 0.7035
+          },
+          {
+            "rank": 31,
+            "messages": 8234,
+            "share": 0.7104
+          },
+          {
+            "rank": 32,
+            "messages": 8313,
+            "share": 0.7172
+          },
+          {
+            "rank": 33,
+            "messages": 8388,
+            "share": 0.7237
+          },
+          {
+            "rank": 34,
+            "messages": 8463,
+            "share": 0.7301
+          },
+          {
+            "rank": 35,
+            "messages": 8538,
+            "share": 0.7366
+          },
+          {
+            "rank": 36,
+            "messages": 8608,
+            "share": 0.7426
+          },
+          {
+            "rank": 37,
+            "messages": 8674,
+            "share": 0.7483
+          },
+          {
+            "rank": 38,
+            "messages": 8739,
+            "share": 0.7539
+          },
+          {
+            "rank": 39,
+            "messages": 8802,
+            "share": 0.7594
+          },
+          {
+            "rank": 40,
+            "messages": 8864,
+            "share": 0.7647
+          },
+          {
+            "rank": 41,
+            "messages": 8922,
+            "share": 0.7697
+          },
+          {
+            "rank": 42,
+            "messages": 8978,
+            "share": 0.7746
+          },
+          {
+            "rank": 43,
+            "messages": 9033,
+            "share": 0.7793
+          },
+          {
+            "rank": 44,
+            "messages": 9087,
+            "share": 0.784
+          },
+          {
+            "rank": 45,
+            "messages": 9141,
+            "share": 0.7886
+          },
+          {
+            "rank": 46,
+            "messages": 9194,
+            "share": 0.7932
+          },
+          {
+            "rank": 47,
+            "messages": 9245,
+            "share": 0.7976
+          },
+          {
+            "rank": 48,
+            "messages": 9294,
+            "share": 0.8018
+          },
+          {
+            "rank": 49,
+            "messages": 9342,
+            "share": 0.806
+          },
+          {
+            "rank": 50,
+            "messages": 9385,
+            "share": 0.8097
+          },
+          {
+            "rank": 51,
+            "messages": 9427,
+            "share": 0.8133
+          },
+          {
+            "rank": 52,
+            "messages": 9469,
+            "share": 0.8169
+          },
+          {
+            "rank": 53,
+            "messages": 9510,
+            "share": 0.8205
+          },
+          {
+            "rank": 54,
+            "messages": 9551,
+            "share": 0.824
+          },
+          {
+            "rank": 55,
+            "messages": 9591,
+            "share": 0.8275
+          },
+          {
+            "rank": 56,
+            "messages": 9630,
+            "share": 0.8308
+          },
+          {
+            "rank": 57,
+            "messages": 9668,
+            "share": 0.8341
+          },
+          {
+            "rank": 58,
+            "messages": 9705,
+            "share": 0.8373
+          },
+          {
+            "rank": 59,
+            "messages": 9742,
+            "share": 0.8405
+          },
+          {
+            "rank": 60,
+            "messages": 9777,
+            "share": 0.8435
+          },
+          {
+            "rank": 61,
+            "messages": 9812,
+            "share": 0.8465
+          },
+          {
+            "rank": 62,
+            "messages": 9844,
+            "share": 0.8493
+          },
+          {
+            "rank": 63,
+            "messages": 9875,
+            "share": 0.852
+          },
+          {
+            "rank": 64,
+            "messages": 9905,
+            "share": 0.8545
+          },
+          {
+            "rank": 65,
+            "messages": 9934,
+            "share": 0.857
+          },
+          {
+            "rank": 66,
+            "messages": 9963,
+            "share": 0.8595
+          },
+          {
+            "rank": 67,
+            "messages": 9991,
+            "share": 0.862
+          },
+          {
+            "rank": 68,
+            "messages": 10018,
+            "share": 0.8643
+          },
+          {
+            "rank": 69,
+            "messages": 10045,
+            "share": 0.8666
+          },
+          {
+            "rank": 70,
+            "messages": 10071,
+            "share": 0.8689
+          },
+          {
+            "rank": 71,
+            "messages": 10097,
+            "share": 0.8711
+          },
+          {
+            "rank": 72,
+            "messages": 10123,
+            "share": 0.8734
+          },
+          {
+            "rank": 73,
+            "messages": 10148,
+            "share": 0.8755
+          },
+          {
+            "rank": 74,
+            "messages": 10172,
+            "share": 0.8776
+          },
+          {
+            "rank": 75,
+            "messages": 10195,
+            "share": 0.8796
+          },
+          {
+            "rank": 76,
+            "messages": 10218,
+            "share": 0.8815
+          },
+          {
+            "rank": 77,
+            "messages": 10241,
+            "share": 0.8835
+          },
+          {
+            "rank": 78,
+            "messages": 10262,
+            "share": 0.8853
+          },
+          {
+            "rank": 79,
+            "messages": 10282,
+            "share": 0.8871
+          },
+          {
+            "rank": 80,
+            "messages": 10302,
+            "share": 0.8888
+          },
+          {
+            "rank": 81,
+            "messages": 10322,
+            "share": 0.8905
+          },
+          {
+            "rank": 82,
+            "messages": 10341,
+            "share": 0.8922
+          },
+          {
+            "rank": 83,
+            "messages": 10360,
+            "share": 0.8938
+          },
+          {
+            "rank": 84,
+            "messages": 10378,
+            "share": 0.8953
+          },
+          {
+            "rank": 85,
+            "messages": 10396,
+            "share": 0.8969
+          },
+          {
+            "rank": 86,
+            "messages": 10414,
+            "share": 0.8985
+          },
+          {
+            "rank": 87,
+            "messages": 10432,
+            "share": 0.9
+          },
+          {
+            "rank": 88,
+            "messages": 10449,
+            "share": 0.9015
+          },
+          {
+            "rank": 89,
+            "messages": 10466,
+            "share": 0.9029
+          },
+          {
+            "rank": 90,
+            "messages": 10483,
+            "share": 0.9044
+          },
+          {
+            "rank": 91,
+            "messages": 10499,
+            "share": 0.9058
+          },
+          {
+            "rank": 92,
+            "messages": 10514,
+            "share": 0.9071
+          },
+          {
+            "rank": 93,
+            "messages": 10528,
+            "share": 0.9083
+          },
+          {
+            "rank": 94,
+            "messages": 10542,
+            "share": 0.9095
+          },
+          {
+            "rank": 95,
+            "messages": 10556,
+            "share": 0.9107
+          },
+          {
+            "rank": 96,
+            "messages": 10570,
+            "share": 0.9119
+          },
+          {
+            "rank": 97,
+            "messages": 10584,
+            "share": 0.9131
+          },
+          {
+            "rank": 98,
+            "messages": 10597,
+            "share": 0.9142
+          },
+          {
+            "rank": 99,
+            "messages": 10610,
+            "share": 0.9154
+          },
+          {
+            "rank": 100,
+            "messages": 10623,
+            "share": 0.9165
+          },
+          {
+            "rank": 101,
+            "messages": 10636,
+            "share": 0.9176
+          },
+          {
+            "rank": 102,
+            "messages": 10649,
+            "share": 0.9187
+          },
+          {
+            "rank": 103,
+            "messages": 10661,
+            "share": 0.9198
+          },
+          {
+            "rank": 104,
+            "messages": 10673,
+            "share": 0.9208
+          },
+          {
+            "rank": 105,
+            "messages": 10685,
+            "share": 0.9218
+          },
+          {
+            "rank": 106,
+            "messages": 10697,
+            "share": 0.9229
+          },
+          {
+            "rank": 107,
+            "messages": 10708,
+            "share": 0.9238
+          },
+          {
+            "rank": 108,
+            "messages": 10719,
+            "share": 0.9248
+          },
+          {
+            "rank": 109,
+            "messages": 10730,
+            "share": 0.9257
+          },
+          {
+            "rank": 110,
+            "messages": 10741,
+            "share": 0.9267
+          },
+          {
+            "rank": 111,
+            "messages": 10752,
+            "share": 0.9276
+          },
+          {
+            "rank": 112,
+            "messages": 10763,
+            "share": 0.9286
+          },
+          {
+            "rank": 113,
+            "messages": 10774,
+            "share": 0.9295
+          },
+          {
+            "rank": 114,
+            "messages": 10785,
+            "share": 0.9305
+          },
+          {
+            "rank": 115,
+            "messages": 10796,
+            "share": 0.9314
+          },
+          {
+            "rank": 116,
+            "messages": 10807,
+            "share": 0.9324
+          },
+          {
+            "rank": 117,
+            "messages": 10817,
+            "share": 0.9332
+          },
+          {
+            "rank": 118,
+            "messages": 10827,
+            "share": 0.9341
+          },
+          {
+            "rank": 119,
+            "messages": 10837,
+            "share": 0.9349
+          },
+          {
+            "rank": 120,
+            "messages": 10847,
+            "share": 0.9358
+          },
+          {
+            "rank": 121,
+            "messages": 10857,
+            "share": 0.9367
+          },
+          {
+            "rank": 122,
+            "messages": 10867,
+            "share": 0.9375
+          },
+          {
+            "rank": 123,
+            "messages": 10877,
+            "share": 0.9384
+          },
+          {
+            "rank": 124,
+            "messages": 10886,
+            "share": 0.9392
+          },
+          {
+            "rank": 125,
+            "messages": 10895,
+            "share": 0.94
+          },
+          {
+            "rank": 126,
+            "messages": 10904,
+            "share": 0.9407
+          },
+          {
+            "rank": 127,
+            "messages": 10913,
+            "share": 0.9415
+          },
+          {
+            "rank": 128,
+            "messages": 10922,
+            "share": 0.9423
+          },
+          {
+            "rank": 129,
+            "messages": 10931,
+            "share": 0.9431
+          },
+          {
+            "rank": 130,
+            "messages": 10939,
+            "share": 0.9437
+          },
+          {
+            "rank": 131,
+            "messages": 10947,
+            "share": 0.9444
+          },
+          {
+            "rank": 132,
+            "messages": 10955,
+            "share": 0.9451
+          },
+          {
+            "rank": 133,
+            "messages": 10963,
+            "share": 0.9458
+          },
+          {
+            "rank": 134,
+            "messages": 10970,
+            "share": 0.9464
+          },
+          {
+            "rank": 135,
+            "messages": 10977,
+            "share": 0.947
+          },
+          {
+            "rank": 136,
+            "messages": 10984,
+            "share": 0.9476
+          },
+          {
+            "rank": 137,
+            "messages": 10991,
+            "share": 0.9482
+          },
+          {
+            "rank": 138,
+            "messages": 10998,
+            "share": 0.9488
+          },
+          {
+            "rank": 139,
+            "messages": 11005,
+            "share": 0.9494
+          },
+          {
+            "rank": 140,
+            "messages": 11012,
+            "share": 0.95
+          },
+          {
+            "rank": 141,
+            "messages": 11019,
+            "share": 0.9507
+          },
+          {
+            "rank": 142,
+            "messages": 11026,
+            "share": 0.9513
+          },
+          {
+            "rank": 143,
+            "messages": 11033,
+            "share": 0.9519
+          },
+          {
+            "rank": 144,
+            "messages": 11040,
+            "share": 0.9525
+          },
+          {
+            "rank": 145,
+            "messages": 11047,
+            "share": 0.9531
+          },
+          {
+            "rank": 146,
+            "messages": 11054,
+            "share": 0.9537
+          },
+          {
+            "rank": 147,
+            "messages": 11060,
+            "share": 0.9542
+          },
+          {
+            "rank": 148,
+            "messages": 11066,
+            "share": 0.9547
+          },
+          {
+            "rank": 149,
+            "messages": 11072,
+            "share": 0.9552
+          },
+          {
+            "rank": 150,
+            "messages": 11078,
+            "share": 0.9557
+          },
+          {
+            "rank": 151,
+            "messages": 11084,
+            "share": 0.9563
+          },
+          {
+            "rank": 152,
+            "messages": 11090,
+            "share": 0.9568
+          },
+          {
+            "rank": 153,
+            "messages": 11096,
+            "share": 0.9573
+          },
+          {
+            "rank": 154,
+            "messages": 11102,
+            "share": 0.9578
+          },
+          {
+            "rank": 155,
+            "messages": 11108,
+            "share": 0.9583
+          },
+          {
+            "rank": 156,
+            "messages": 11114,
+            "share": 0.9588
+          },
+          {
+            "rank": 157,
+            "messages": 11120,
+            "share": 0.9594
+          },
+          {
+            "rank": 158,
+            "messages": 11126,
+            "share": 0.9599
+          },
+          {
+            "rank": 159,
+            "messages": 11132,
+            "share": 0.9604
+          },
+          {
+            "rank": 160,
+            "messages": 11138,
+            "share": 0.9609
+          },
+          {
+            "rank": 161,
+            "messages": 11143,
+            "share": 0.9613
+          },
+          {
+            "rank": 162,
+            "messages": 11148,
+            "share": 0.9618
+          },
+          {
+            "rank": 163,
+            "messages": 11153,
+            "share": 0.9622
+          },
+          {
+            "rank": 164,
+            "messages": 11158,
+            "share": 0.9626
+          },
+          {
+            "rank": 165,
+            "messages": 11163,
+            "share": 0.9631
+          },
+          {
+            "rank": 166,
+            "messages": 11168,
+            "share": 0.9635
+          },
+          {
+            "rank": 167,
+            "messages": 11173,
+            "share": 0.9639
+          },
+          {
+            "rank": 168,
+            "messages": 11178,
+            "share": 0.9644
+          },
+          {
+            "rank": 169,
+            "messages": 11183,
+            "share": 0.9648
+          },
+          {
+            "rank": 170,
+            "messages": 11188,
+            "share": 0.9652
+          },
+          {
+            "rank": 171,
+            "messages": 11193,
+            "share": 0.9657
+          },
+          {
+            "rank": 172,
+            "messages": 11198,
+            "share": 0.9661
+          },
+          {
+            "rank": 173,
+            "messages": 11203,
+            "share": 0.9665
+          },
+          {
+            "rank": 174,
+            "messages": 11208,
+            "share": 0.967
+          },
+          {
+            "rank": 175,
+            "messages": 11213,
+            "share": 0.9674
+          },
+          {
+            "rank": 176,
+            "messages": 11218,
+            "share": 0.9678
+          },
+          {
+            "rank": 177,
+            "messages": 11223,
+            "share": 0.9683
+          },
+          {
+            "rank": 178,
+            "messages": 11228,
+            "share": 0.9687
+          },
+          {
+            "rank": 179,
+            "messages": 11232,
+            "share": 0.969
+          },
+          {
+            "rank": 180,
+            "messages": 11236,
+            "share": 0.9694
+          },
+          {
+            "rank": 181,
+            "messages": 11240,
+            "share": 0.9697
+          },
+          {
+            "rank": 182,
+            "messages": 11244,
+            "share": 0.9701
+          },
+          {
+            "rank": 183,
+            "messages": 11248,
+            "share": 0.9704
+          },
+          {
+            "rank": 184,
+            "messages": 11252,
+            "share": 0.9708
+          },
+          {
+            "rank": 185,
+            "messages": 11256,
+            "share": 0.9711
+          },
+          {
+            "rank": 186,
+            "messages": 11260,
+            "share": 0.9714
+          },
+          {
+            "rank": 187,
+            "messages": 11264,
+            "share": 0.9718
+          },
+          {
+            "rank": 188,
+            "messages": 11268,
+            "share": 0.9721
+          },
+          {
+            "rank": 189,
+            "messages": 11272,
+            "share": 0.9725
+          },
+          {
+            "rank": 190,
+            "messages": 11276,
+            "share": 0.9728
+          },
+          {
+            "rank": 191,
+            "messages": 11280,
+            "share": 0.9732
+          },
+          {
+            "rank": 192,
+            "messages": 11284,
+            "share": 0.9735
+          },
+          {
+            "rank": 193,
+            "messages": 11288,
+            "share": 0.9739
+          },
+          {
+            "rank": 194,
+            "messages": 11292,
+            "share": 0.9742
+          },
+          {
+            "rank": 195,
+            "messages": 11296,
+            "share": 0.9745
+          },
+          {
+            "rank": 196,
+            "messages": 11300,
+            "share": 0.9749
+          },
+          {
+            "rank": 197,
+            "messages": 11304,
+            "share": 0.9752
+          },
+          {
+            "rank": 198,
+            "messages": 11308,
+            "share": 0.9756
+          },
+          {
+            "rank": 199,
+            "messages": 11312,
+            "share": 0.9759
+          },
+          {
+            "rank": 200,
+            "messages": 11316,
+            "share": 0.9763
+          },
+          {
+            "rank": 201,
+            "messages": 11320,
+            "share": 0.9766
+          },
+          {
+            "rank": 202,
+            "messages": 11323,
+            "share": 0.9769
+          },
+          {
+            "rank": 203,
+            "messages": 11326,
+            "share": 0.9771
+          },
+          {
+            "rank": 204,
+            "messages": 11329,
+            "share": 0.9774
+          },
+          {
+            "rank": 205,
+            "messages": 11332,
+            "share": 0.9777
+          },
+          {
+            "rank": 206,
+            "messages": 11335,
+            "share": 0.9779
+          },
+          {
+            "rank": 207,
+            "messages": 11338,
+            "share": 0.9782
+          },
+          {
+            "rank": 208,
+            "messages": 11341,
+            "share": 0.9784
+          },
+          {
+            "rank": 209,
+            "messages": 11344,
+            "share": 0.9787
+          },
+          {
+            "rank": 210,
+            "messages": 11347,
+            "share": 0.9789
+          },
+          {
+            "rank": 211,
+            "messages": 11350,
+            "share": 0.9792
+          },
+          {
+            "rank": 212,
+            "messages": 11353,
+            "share": 0.9795
+          },
+          {
+            "rank": 213,
+            "messages": 11356,
+            "share": 0.9797
+          },
+          {
+            "rank": 214,
+            "messages": 11359,
+            "share": 0.98
+          },
+          {
+            "rank": 215,
+            "messages": 11362,
+            "share": 0.9802
+          },
+          {
+            "rank": 216,
+            "messages": 11365,
+            "share": 0.9805
+          },
+          {
+            "rank": 217,
+            "messages": 11368,
+            "share": 0.9808
+          },
+          {
+            "rank": 218,
+            "messages": 11371,
+            "share": 0.981
+          },
+          {
+            "rank": 219,
+            "messages": 11374,
+            "share": 0.9813
+          },
+          {
+            "rank": 220,
+            "messages": 11377,
+            "share": 0.9815
+          },
+          {
+            "rank": 221,
+            "messages": 11380,
+            "share": 0.9818
+          },
+          {
+            "rank": 222,
+            "messages": 11383,
+            "share": 0.9821
+          },
+          {
+            "rank": 223,
+            "messages": 11386,
+            "share": 0.9823
+          },
+          {
+            "rank": 224,
+            "messages": 11389,
+            "share": 0.9826
+          },
+          {
+            "rank": 225,
+            "messages": 11392,
+            "share": 0.9828
+          },
+          {
+            "rank": 226,
+            "messages": 11395,
+            "share": 0.9831
+          },
+          {
+            "rank": 227,
+            "messages": 11398,
+            "share": 0.9833
+          },
+          {
+            "rank": 228,
+            "messages": 11401,
+            "share": 0.9836
+          },
+          {
+            "rank": 229,
+            "messages": 11404,
+            "share": 0.9839
+          },
+          {
+            "rank": 230,
+            "messages": 11407,
+            "share": 0.9841
+          },
+          {
+            "rank": 231,
+            "messages": 11410,
+            "share": 0.9844
+          },
+          {
+            "rank": 232,
+            "messages": 11413,
+            "share": 0.9846
+          },
+          {
+            "rank": 233,
+            "messages": 11416,
+            "share": 0.9849
+          },
+          {
+            "rank": 234,
+            "messages": 11419,
+            "share": 0.9852
+          },
+          {
+            "rank": 235,
+            "messages": 11422,
+            "share": 0.9854
+          },
+          {
+            "rank": 236,
+            "messages": 11424,
+            "share": 0.9856
+          },
+          {
+            "rank": 237,
+            "messages": 11426,
+            "share": 0.9858
+          },
+          {
+            "rank": 238,
+            "messages": 11428,
+            "share": 0.9859
+          },
+          {
+            "rank": 239,
+            "messages": 11430,
+            "share": 0.9861
+          },
+          {
+            "rank": 240,
+            "messages": 11432,
+            "share": 0.9863
+          },
+          {
+            "rank": 241,
+            "messages": 11434,
+            "share": 0.9865
+          },
+          {
+            "rank": 242,
+            "messages": 11436,
+            "share": 0.9866
+          },
+          {
+            "rank": 243,
+            "messages": 11438,
+            "share": 0.9868
+          },
+          {
+            "rank": 244,
+            "messages": 11440,
+            "share": 0.987
+          },
+          {
+            "rank": 245,
+            "messages": 11442,
+            "share": 0.9871
+          },
+          {
+            "rank": 246,
+            "messages": 11444,
+            "share": 0.9873
+          },
+          {
+            "rank": 247,
+            "messages": 11446,
+            "share": 0.9875
+          },
+          {
+            "rank": 248,
+            "messages": 11448,
+            "share": 0.9877
+          },
+          {
+            "rank": 249,
+            "messages": 11450,
+            "share": 0.9878
+          },
+          {
+            "rank": 250,
+            "messages": 11452,
+            "share": 0.988
+          },
+          {
+            "rank": 251,
+            "messages": 11454,
+            "share": 0.9882
+          },
+          {
+            "rank": 252,
+            "messages": 11456,
+            "share": 0.9884
+          },
+          {
+            "rank": 253,
+            "messages": 11458,
+            "share": 0.9885
+          },
+          {
+            "rank": 254,
+            "messages": 11460,
+            "share": 0.9887
+          },
+          {
+            "rank": 255,
+            "messages": 11462,
+            "share": 0.9889
+          },
+          {
+            "rank": 256,
+            "messages": 11464,
+            "share": 0.989
+          },
+          {
+            "rank": 257,
+            "messages": 11466,
+            "share": 0.9892
+          },
+          {
+            "rank": 258,
+            "messages": 11468,
+            "share": 0.9894
+          },
+          {
+            "rank": 259,
+            "messages": 11470,
+            "share": 0.9896
+          },
+          {
+            "rank": 260,
+            "messages": 11472,
+            "share": 0.9897
+          },
+          {
+            "rank": 261,
+            "messages": 11474,
+            "share": 0.9899
+          },
+          {
+            "rank": 262,
+            "messages": 11476,
+            "share": 0.9901
+          },
+          {
+            "rank": 263,
+            "messages": 11478,
+            "share": 0.9903
+          },
+          {
+            "rank": 264,
+            "messages": 11480,
+            "share": 0.9904
+          },
+          {
+            "rank": 265,
+            "messages": 11482,
+            "share": 0.9906
+          },
+          {
+            "rank": 266,
+            "messages": 11484,
+            "share": 0.9908
+          },
+          {
+            "rank": 267,
+            "messages": 11486,
+            "share": 0.9909
+          },
+          {
+            "rank": 268,
+            "messages": 11487,
+            "share": 0.991
+          },
+          {
+            "rank": 269,
+            "messages": 11488,
+            "share": 0.9911
+          },
+          {
+            "rank": 270,
+            "messages": 11489,
+            "share": 0.9912
+          },
+          {
+            "rank": 271,
+            "messages": 11490,
+            "share": 0.9913
+          },
+          {
+            "rank": 272,
+            "messages": 11491,
+            "share": 0.9914
+          },
+          {
+            "rank": 273,
+            "messages": 11492,
+            "share": 0.9915
+          },
+          {
+            "rank": 274,
+            "messages": 11493,
+            "share": 0.9915
+          },
+          {
+            "rank": 275,
+            "messages": 11494,
+            "share": 0.9916
+          },
+          {
+            "rank": 276,
+            "messages": 11495,
+            "share": 0.9917
+          },
+          {
+            "rank": 277,
+            "messages": 11496,
+            "share": 0.9918
+          },
+          {
+            "rank": 278,
+            "messages": 11497,
+            "share": 0.9919
+          },
+          {
+            "rank": 279,
+            "messages": 11498,
+            "share": 0.992
+          },
+          {
+            "rank": 280,
+            "messages": 11499,
+            "share": 0.9921
+          },
+          {
+            "rank": 281,
+            "messages": 11500,
+            "share": 0.9921
+          },
+          {
+            "rank": 282,
+            "messages": 11501,
+            "share": 0.9922
+          },
+          {
+            "rank": 283,
+            "messages": 11502,
+            "share": 0.9923
+          },
+          {
+            "rank": 284,
+            "messages": 11503,
+            "share": 0.9924
+          },
+          {
+            "rank": 285,
+            "messages": 11504,
+            "share": 0.9925
+          },
+          {
+            "rank": 286,
+            "messages": 11505,
+            "share": 0.9926
+          },
+          {
+            "rank": 287,
+            "messages": 11506,
+            "share": 0.9927
+          },
+          {
+            "rank": 288,
+            "messages": 11507,
+            "share": 0.9928
+          },
+          {
+            "rank": 289,
+            "messages": 11508,
+            "share": 0.9928
+          },
+          {
+            "rank": 290,
+            "messages": 11509,
+            "share": 0.9929
+          },
+          {
+            "rank": 291,
+            "messages": 11510,
+            "share": 0.993
+          },
+          {
+            "rank": 292,
+            "messages": 11511,
+            "share": 0.9931
+          },
+          {
+            "rank": 293,
+            "messages": 11512,
+            "share": 0.9932
+          },
+          {
+            "rank": 294,
+            "messages": 11513,
+            "share": 0.9933
+          },
+          {
+            "rank": 295,
+            "messages": 11514,
+            "share": 0.9934
+          },
+          {
+            "rank": 296,
+            "messages": 11515,
+            "share": 0.9934
+          },
+          {
+            "rank": 297,
+            "messages": 11516,
+            "share": 0.9935
+          },
+          {
+            "rank": 298,
+            "messages": 11517,
+            "share": 0.9936
+          },
+          {
+            "rank": 299,
+            "messages": 11518,
+            "share": 0.9937
+          },
+          {
+            "rank": 300,
+            "messages": 11519,
+            "share": 0.9938
+          },
+          {
+            "rank": 301,
+            "messages": 11520,
+            "share": 0.9939
+          },
+          {
+            "rank": 302,
+            "messages": 11521,
+            "share": 0.994
+          },
+          {
+            "rank": 303,
+            "messages": 11522,
+            "share": 0.994
+          },
+          {
+            "rank": 304,
+            "messages": 11523,
+            "share": 0.9941
+          },
+          {
+            "rank": 305,
+            "messages": 11524,
+            "share": 0.9942
+          },
+          {
+            "rank": 306,
+            "messages": 11525,
+            "share": 0.9943
+          },
+          {
+            "rank": 307,
+            "messages": 11526,
+            "share": 0.9944
+          },
+          {
+            "rank": 308,
+            "messages": 11527,
+            "share": 0.9945
+          },
+          {
+            "rank": 309,
+            "messages": 11528,
+            "share": 0.9946
+          },
+          {
+            "rank": 310,
+            "messages": 11529,
+            "share": 0.9947
+          },
+          {
+            "rank": 311,
+            "messages": 11530,
+            "share": 0.9947
+          },
+          {
+            "rank": 312,
+            "messages": 11531,
+            "share": 0.9948
+          },
+          {
+            "rank": 313,
+            "messages": 11532,
+            "share": 0.9949
+          },
+          {
+            "rank": 314,
+            "messages": 11533,
+            "share": 0.995
+          },
+          {
+            "rank": 315,
+            "messages": 11534,
+            "share": 0.9951
+          },
+          {
+            "rank": 316,
+            "messages": 11535,
+            "share": 0.9952
+          },
+          {
+            "rank": 317,
+            "messages": 11536,
+            "share": 0.9953
+          },
+          {
+            "rank": 318,
+            "messages": 11537,
+            "share": 0.9953
+          },
+          {
+            "rank": 319,
+            "messages": 11538,
+            "share": 0.9954
+          },
+          {
+            "rank": 320,
+            "messages": 11539,
+            "share": 0.9955
+          },
+          {
+            "rank": 321,
+            "messages": 11540,
+            "share": 0.9956
+          },
+          {
+            "rank": 322,
+            "messages": 11541,
+            "share": 0.9957
+          },
+          {
+            "rank": 323,
+            "messages": 11542,
+            "share": 0.9958
+          },
+          {
+            "rank": 324,
+            "messages": 11543,
+            "share": 0.9959
+          },
+          {
+            "rank": 325,
+            "messages": 11544,
+            "share": 0.9959
+          },
+          {
+            "rank": 326,
+            "messages": 11545,
+            "share": 0.996
+          },
+          {
+            "rank": 327,
+            "messages": 11546,
+            "share": 0.9961
+          },
+          {
+            "rank": 328,
+            "messages": 11547,
+            "share": 0.9962
+          },
+          {
+            "rank": 329,
+            "messages": 11548,
+            "share": 0.9963
+          },
+          {
+            "rank": 330,
+            "messages": 11549,
+            "share": 0.9964
+          },
+          {
+            "rank": 331,
+            "messages": 11550,
+            "share": 0.9965
+          },
+          {
+            "rank": 332,
+            "messages": 11551,
+            "share": 0.9965
+          },
+          {
+            "rank": 333,
+            "messages": 11552,
+            "share": 0.9966
+          },
+          {
+            "rank": 334,
+            "messages": 11553,
+            "share": 0.9967
+          },
+          {
+            "rank": 335,
+            "messages": 11554,
+            "share": 0.9968
+          },
+          {
+            "rank": 336,
+            "messages": 11555,
+            "share": 0.9969
+          },
+          {
+            "rank": 337,
+            "messages": 11556,
+            "share": 0.997
+          },
+          {
+            "rank": 338,
+            "messages": 11557,
+            "share": 0.9971
+          },
+          {
+            "rank": 339,
+            "messages": 11558,
+            "share": 0.9972
+          },
+          {
+            "rank": 340,
+            "messages": 11559,
+            "share": 0.9972
+          },
+          {
+            "rank": 341,
+            "messages": 11560,
+            "share": 0.9973
+          },
+          {
+            "rank": 342,
+            "messages": 11561,
+            "share": 0.9974
+          },
+          {
+            "rank": 343,
+            "messages": 11562,
+            "share": 0.9975
+          },
+          {
+            "rank": 344,
+            "messages": 11563,
+            "share": 0.9976
+          },
+          {
+            "rank": 345,
+            "messages": 11564,
+            "share": 0.9977
+          },
+          {
+            "rank": 346,
+            "messages": 11565,
+            "share": 0.9978
+          },
+          {
+            "rank": 347,
+            "messages": 11566,
+            "share": 0.9978
+          },
+          {
+            "rank": 348,
+            "messages": 11567,
+            "share": 0.9979
+          },
+          {
+            "rank": 349,
+            "messages": 11568,
+            "share": 0.998
+          },
+          {
+            "rank": 350,
+            "messages": 11569,
+            "share": 0.9981
+          },
+          {
+            "rank": 351,
+            "messages": 11570,
+            "share": 0.9982
+          },
+          {
+            "rank": 352,
+            "messages": 11571,
+            "share": 0.9983
+          },
+          {
+            "rank": 353,
+            "messages": 11572,
+            "share": 0.9984
+          },
+          {
+            "rank": 354,
+            "messages": 11573,
+            "share": 0.9984
+          },
+          {
+            "rank": 355,
+            "messages": 11574,
+            "share": 0.9985
+          },
+          {
+            "rank": 356,
+            "messages": 11575,
+            "share": 0.9986
+          },
+          {
+            "rank": 357,
+            "messages": 11576,
+            "share": 0.9987
+          },
+          {
+            "rank": 358,
+            "messages": 11577,
+            "share": 0.9988
+          },
+          {
+            "rank": 359,
+            "messages": 11578,
+            "share": 0.9989
+          },
+          {
+            "rank": 360,
+            "messages": 11579,
+            "share": 0.999
+          },
+          {
+            "rank": 361,
+            "messages": 11580,
+            "share": 0.9991
+          },
+          {
+            "rank": 362,
+            "messages": 11581,
+            "share": 0.9991
+          },
+          {
+            "rank": 363,
+            "messages": 11582,
+            "share": 0.9992
+          },
+          {
+            "rank": 364,
+            "messages": 11583,
+            "share": 0.9993
+          },
+          {
+            "rank": 365,
+            "messages": 11584,
+            "share": 0.9994
+          },
+          {
+            "rank": 366,
+            "messages": 11585,
+            "share": 0.9995
+          },
+          {
+            "rank": 367,
+            "messages": 11586,
+            "share": 0.9996
+          },
+          {
+            "rank": 368,
+            "messages": 11587,
+            "share": 0.9997
+          },
+          {
+            "rank": 369,
+            "messages": 11588,
+            "share": 0.9997
+          },
+          {
+            "rank": 370,
+            "messages": 11589,
+            "share": 0.9998
+          },
+          {
+            "rank": 371,
+            "messages": 11590,
+            "share": 0.9999
+          },
+          {
+            "rank": 372,
+            "messages": 11591,
+            "share": 1.0
+          }
+        ],
+        "half_rank": 10,
+        "denominator": 11591
+      },
+      "top_domains": [
+        {
+          "domain": "x.com",
+          "links": 344,
+          "messages": 343,
+          "share": 0.1413
+        },
+        {
+          "domain": "youtube.com",
+          "links": 217,
+          "messages": 215,
+          "share": 0.0891
+        },
+        {
+          "domain": "linkedin.com",
+          "links": 194,
+          "messages": 189,
+          "share": 0.0797
+        },
+        {
+          "domain": "instagram.com",
+          "links": 172,
+          "messages": 172,
+          "share": 0.0706
+        },
+        {
+          "domain": "facebook.com",
+          "links": 71,
+          "messages": 71,
+          "share": 0.0292
+        },
+        {
+          "domain": "tiktok.com",
+          "links": 53,
+          "messages": 53,
+          "share": 0.0218
+        },
+        {
+          "domain": "openai.com",
+          "links": 51,
+          "messages": 50,
+          "share": 0.0209
+        },
+        {
+          "domain": "anthropic.com",
+          "links": 42,
+          "messages": 39,
+          "share": 0.0172
+        },
+        {
+          "domain": "github.com",
+          "links": 37,
+          "messages": 34,
+          "share": 0.0152
+        },
+        {
+          "domain": "perplexity.ai",
+          "links": 34,
+          "messages": 34,
+          "share": 0.014
+        }
+      ],
+      "link_ecosystem": [
+        {
+          "key": "social",
+          "label": "Redes sociales",
+          "links": 1095,
+          "share": 0.4828
+        },
+        {
+          "key": "ai_tech",
+          "label": "Labs de IA, código y papers",
+          "links": 206,
+          "share": 0.0908
+        },
+        {
+          "key": "media",
+          "label": "Medios de comunicación",
+          "links": 223,
+          "share": 0.0983
+        },
+        {
+          "key": "other",
+          "label": "Otros sitios, blogs y herramientas",
+          "links": 744,
+          "share": 0.328
+        }
+      ],
+      "ai_tech_domains": [
+        {
+          "domain": "openai.com",
+          "links": 51,
+          "messages": 50,
+          "share": 0.0225
+        },
+        {
+          "domain": "anthropic.com",
+          "links": 42,
+          "messages": 39,
+          "share": 0.0185
+        },
+        {
+          "domain": "github.com",
+          "links": 37,
+          "messages": 34,
+          "share": 0.0163
+        },
+        {
+          "domain": "perplexity.ai",
+          "links": 34,
+          "messages": 34,
+          "share": 0.015
+        },
+        {
+          "domain": "claude.ai",
+          "links": 9,
+          "messages": 9,
+          "share": 0.004
+        },
+        {
+          "domain": "huggingface.co",
+          "links": 7,
+          "messages": 7,
+          "share": 0.0031
+        },
+        {
+          "domain": "chatgpt.com",
+          "links": 6,
+          "messages": 6,
+          "share": 0.0026
+        },
+        {
+          "domain": "arxiv.org",
+          "links": 6,
+          "messages": 5,
+          "share": 0.0026
+        }
+      ],
+      "media_outlets": {
+        "total_links": 223,
+        "distinct_links": 217,
+        "distinct_outlets": 51,
+        "cr_links": 66,
+        "intl_links": 157,
+        "all_outlets": [
+          {
+            "domain": "nytimes.com",
+            "name": "The New York Times",
+            "scope": "intl",
+            "messages": 18,
+            "links": 19,
+            "distinct_links": 19
+          },
+          {
+            "domain": "crhoy.com",
+            "name": "CRHoy",
+            "scope": "cr",
+            "messages": 14,
+            "links": 14,
+            "distinct_links": 13
+          },
+          {
+            "domain": "reuters.com",
+            "name": "Reuters",
+            "scope": "intl",
+            "messages": 13,
+            "links": 13,
+            "distinct_links": 13
+          },
+          {
+            "domain": "delfino.cr",
+            "name": "Delfino.cr",
+            "scope": "cr",
+            "messages": 12,
+            "links": 12,
+            "distinct_links": 11
+          },
+          {
+            "domain": "axios.com",
+            "name": "Axios",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8
+          },
+          {
+            "domain": "cnbc.com",
+            "name": "CNBC",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8
+          },
+          {
+            "domain": "techcrunch.com",
+            "name": "TechCrunch",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8
+          },
+          {
+            "domain": "theguardian.com",
+            "name": "The Guardian",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8
+          },
+          {
+            "domain": "cnn.com",
+            "name": "CNN",
+            "scope": "intl",
+            "messages": 7,
+            "links": 7,
+            "distinct_links": 7
+          },
+          {
+            "domain": "semanariouniversidad.com",
+            "name": "Semanario Universidad",
+            "scope": "cr",
+            "messages": 7,
+            "links": 7,
+            "distinct_links": 7
+          }
+        ],
+        "cr_outlets": [
+          {
+            "domain": "crhoy.com",
+            "name": "CRHoy",
+            "scope": "cr",
+            "messages": 14,
+            "links": 14,
+            "distinct_links": 13
+          },
+          {
+            "domain": "delfino.cr",
+            "name": "Delfino.cr",
+            "scope": "cr",
+            "messages": 12,
+            "links": 12,
+            "distinct_links": 11
+          },
+          {
+            "domain": "semanariouniversidad.com",
+            "name": "Semanario Universidad",
+            "scope": "cr",
+            "messages": 7,
+            "links": 7,
+            "distinct_links": 7
+          },
+          {
+            "domain": "diarioextra.com",
+            "name": "Diario Extra",
+            "scope": "cr",
+            "messages": 6,
+            "links": 6,
+            "distinct_links": 6
+          },
+          {
+            "domain": "larepublica.net",
+            "name": "La República",
+            "scope": "cr",
+            "messages": 6,
+            "links": 6,
+            "distinct_links": 6
+          },
+          {
+            "domain": "elfinancierocr.com",
+            "name": "El Financiero",
+            "scope": "cr",
+            "messages": 5,
+            "links": 5,
+            "distinct_links": 5
+          },
+          {
+            "domain": "observador.cr",
+            "name": "El Observador",
+            "scope": "cr",
+            "messages": 5,
+            "links": 5,
+            "distinct_links": 4
+          },
+          {
+            "domain": "nacion.com",
+            "name": "La Nación",
+            "scope": "cr",
+            "messages": 4,
+            "links": 4,
+            "distinct_links": 4
+          }
+        ],
+        "intl_outlets": [
+          {
+            "domain": "nytimes.com",
+            "name": "The New York Times",
+            "scope": "intl",
+            "messages": 18,
+            "links": 19,
+            "distinct_links": 19
+          },
+          {
+            "domain": "reuters.com",
+            "name": "Reuters",
+            "scope": "intl",
+            "messages": 13,
+            "links": 13,
+            "distinct_links": 13
+          },
+          {
+            "domain": "axios.com",
+            "name": "Axios",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8
+          },
+          {
+            "domain": "cnbc.com",
+            "name": "CNBC",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8
+          },
+          {
+            "domain": "techcrunch.com",
+            "name": "TechCrunch",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8
+          },
+          {
+            "domain": "theguardian.com",
+            "name": "The Guardian",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8
+          },
+          {
+            "domain": "cnn.com",
+            "name": "CNN",
+            "scope": "intl",
+            "messages": 7,
+            "links": 7,
+            "distinct_links": 7
+          },
+          {
+            "domain": "fortune.com",
+            "name": "Fortune",
+            "scope": "intl",
+            "messages": 6,
+            "links": 6,
+            "distinct_links": 5
+          }
+        ],
+        "top_links": [
+          {
+            "url": "https://fortune.com/2026/10/20/as-billionaires-fight-tax-hike-jensen-huang-paying-8-billion-is-privilidge-just-afraid-of-being-poor/",
+            "domain": "fortune.com",
+            "outlet": "Fortune",
+            "scope": "intl",
+            "shares": 2,
+            "last_shared": "2026-11-12"
+          },
+          {
+            "url": "https://observador.cr/ocde-halla-rezagos-digitales-en-costa-rica-pese-a-avances-en-estrategia-e-inteligencia-artificial/",
+            "domain": "observador.cr",
+            "outlet": "El Observador",
+            "scope": "cr",
+            "shares": 2,
+            "last_shared": "2026-06-26"
+          },
+          {
+            "url": "https://delfino.cr/2026/05/ccss-usara-inteligencia-artificial-para-depurar-listas-de-espera",
+            "domain": "delfino.cr",
+            "outlet": "Delfino.cr",
+            "scope": "cr",
+            "shares": 2,
+            "last_shared": "2026-05-07"
+          },
+          {
+            "url": "https://www.npr.org/2026/05/01/nx-s1-5807131/tech-worker-china-ai",
+            "domain": "npr.org",
+            "outlet": "NPR",
+            "scope": "intl",
+            "shares": 2,
+            "last_shared": "2026-05-02"
+          },
+          {
+            "url": "https://tldr.tech/ai",
+            "domain": "tldr.tech",
+            "outlet": "TLDR",
+            "scope": "intl",
+            "shares": 2,
+            "last_shared": "2026-04-12"
+          },
+          {
+            "url": "https://crhoy.com/tecnologia/uso-de-ia-en-poder-judicial-la-responsabilidad-del-contenido-recae-sobre-el-funcionario/",
+            "domain": "crhoy.com",
+            "outlet": "CRHoy",
+            "scope": "cr",
+            "shares": 2,
+            "last_shared": "2026-03-08"
+          }
+        ],
+        "note": "Catálogo fijo de medios de prensa de Costa Rica e internacionales de noticias y tecnología; excluye redes sociales (X, YouTube, Instagram, LinkedIn, etc.)."
+      },
+      "top_links": [
+        {
+          "url": "https://jobloss.ai/",
+          "domain": "jobloss.ai",
+          "shares": 4,
+          "first_shared": "2026-03-18",
+          "last_shared": "2026-07-07"
+        },
+        {
+          "url": "https://www.darioamodei.com/essay/the-adolescence-of-technology",
+          "domain": "darioamodei.com",
+          "shares": 3,
+          "first_shared": "2026-02-02",
+          "last_shared": "2026-02-27"
+        },
+        {
+          "url": "https://www.citriniresearch.com/p/2028gic",
+          "domain": "citriniresearch.com",
+          "shares": 3,
+          "first_shared": "2026-02-23",
+          "last_shared": "2026-04-20"
+        },
+        {
+          "url": "https://anthropic.skilljar.com/",
+          "domain": "anthropic.skilljar.com",
+          "shares": 3,
+          "first_shared": "2026-03-01",
+          "last_shared": "2026-04-30"
+        },
+        {
+          "url": "https://www.latamgpt.org/",
+          "domain": "latamgpt.org",
+          "shares": 3,
+          "first_shared": "2026-02-08",
+          "last_shared": "2026-06-14"
+        },
+        {
+          "url": "https://youtu.be/mm4W5Y-TNH0",
+          "domain": "youtube.com",
+          "shares": 3,
+          "first_shared": "2026-05-02",
+          "last_shared": "2026-10-17"
+        }
+      ],
+      "media": {
+        "total_links": 223,
+        "distinct_links": 217,
+        "messages": 218,
+        "distinct_outlets": 51,
+        "outlets": [
+          {
+            "domain": "nytimes.com",
+            "name": "The New York Times",
+            "scope": "intl",
+            "messages": 18,
+            "links": 19,
+            "distinct_links": 19,
+            "share": 0.0852
+          },
+          {
+            "domain": "crhoy.com",
+            "name": "CRHoy",
+            "scope": "cr",
+            "messages": 14,
+            "links": 14,
+            "distinct_links": 13,
+            "share": 0.0628
+          },
+          {
+            "domain": "reuters.com",
+            "name": "Reuters",
+            "scope": "intl",
+            "messages": 13,
+            "links": 13,
+            "distinct_links": 13,
+            "share": 0.0583
+          },
+          {
+            "domain": "delfino.cr",
+            "name": "Delfino.cr",
+            "scope": "cr",
+            "messages": 12,
+            "links": 12,
+            "distinct_links": 11,
+            "share": 0.0538
+          },
+          {
+            "domain": "axios.com",
+            "name": "Axios",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8,
+            "share": 0.0359
+          },
+          {
+            "domain": "cnbc.com",
+            "name": "CNBC",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8,
+            "share": 0.0359
+          },
+          {
+            "domain": "techcrunch.com",
+            "name": "TechCrunch",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8,
+            "share": 0.0359
+          },
+          {
+            "domain": "theguardian.com",
+            "name": "The Guardian",
+            "scope": "intl",
+            "messages": 8,
+            "links": 8,
+            "distinct_links": 8,
+            "share": 0.0359
+          },
+          {
+            "domain": "cnn.com",
+            "name": "CNN",
+            "scope": "intl",
+            "messages": 7,
+            "links": 7,
+            "distinct_links": 7,
+            "share": 0.0314
+          },
+          {
+            "domain": "semanariouniversidad.com",
+            "name": "Semanario Universidad",
+            "scope": "cr",
+            "messages": 7,
+            "links": 7,
+            "distinct_links": 7,
+            "share": 0.0314
+          }
+        ],
+        "links": [
+          {
+            "url": "https://fortune.com/2026/10/20/as-billionaires-fight-tax-hike-jensen-huang-paying-8-billion-is-privilidge-just-afraid-of-being-poor/",
+            "domain": "fortune.com",
+            "outlet": "Fortune",
+            "scope": "intl",
+            "shares": 2,
+            "first_shared": "2026-11-08",
+            "last_shared": "2026-11-12"
+          },
+          {
+            "url": "https://observador.cr/ocde-halla-rezagos-digitales-en-costa-rica-pese-a-avances-en-estrategia-e-inteligencia-artificial/",
+            "domain": "observador.cr",
+            "outlet": "El Observador",
+            "scope": "cr",
+            "shares": 2,
+            "first_shared": "2026-06-26",
+            "last_shared": "2026-06-26"
+          },
+          {
+            "url": "https://delfino.cr/2026/05/ccss-usara-inteligencia-artificial-para-depurar-listas-de-espera",
+            "domain": "delfino.cr",
+            "outlet": "Delfino.cr",
+            "scope": "cr",
+            "shares": 2,
+            "first_shared": "2026-05-07",
+            "last_shared": "2026-05-07"
+          },
+          {
+            "url": "https://www.npr.org/2026/05/01/nx-s1-5807131/tech-worker-china-ai",
+            "domain": "npr.org",
+            "outlet": "NPR",
+            "scope": "intl",
+            "shares": 2,
+            "first_shared": "2026-05-01",
+            "last_shared": "2026-05-02"
+          },
+          {
+            "url": "https://tldr.tech/ai",
+            "domain": "tldr.tech",
+            "outlet": "TLDR",
+            "scope": "intl",
+            "shares": 2,
+            "first_shared": "2026-04-07",
+            "last_shared": "2026-04-12"
+          },
+          {
+            "url": "https://crhoy.com/tecnologia/uso-de-ia-en-poder-judicial-la-responsabilidad-del-contenido-recae-sobre-el-funcionario/",
+            "domain": "crhoy.com",
+            "outlet": "CRHoy",
+            "scope": "cr",
+            "shares": 2,
+            "first_shared": "2026-02-23",
+            "last_shared": "2026-03-08"
+          },
+          {
+            "url": "https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/",
+            "domain": "reuters.com",
+            "outlet": "Reuters",
+            "scope": "intl",
+            "shares": 1,
+            "first_shared": "2026-11-30",
+            "last_shared": "2026-11-30"
+          },
+          {
+            "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
+            "domain": "theguardian.com",
+            "outlet": "The Guardian",
+            "scope": "intl",
+            "shares": 1,
+            "first_shared": "2026-11-30",
+            "last_shared": "2026-11-30"
+          }
+        ],
+        "note": "Catálogo fijo de medios de prensa de Costa Rica e internacionales de noticias y tecnología; excluye redes sociales (X, YouTube, Instagram, LinkedIn, etc.)."
+      },
+      "top_documents": [],
+      "documents_total": 11,
+      "stickers": {
+        "sticker_messages": 234,
+        "with_image": 234,
+        "distinct": 177,
+        "items": [
+          {
+            "id": "72c9bafa24b0f4c8",
+            "src": "stickers/72c9bafa24b0f4c8.webp",
+            "times": 4,
+            "first_day": "2026-04-30",
+            "last_day": "2026-10-15",
+            "senders": [
+              {
+                "label": "Jaime Figueres",
+                "times": 3
+              },
+              {
+                "label": "Daniel López",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "id": "d46ca69c8e53f777",
+            "src": "stickers/d46ca69c8e53f777.webp",
+            "times": 3,
+            "first_day": "2026-02-14",
+            "last_day": "2026-03-07",
+            "senders": [
+              {
+                "label": "Daniel López",
+                "times": 3
+              }
+            ]
+          },
+          {
+            "id": "f31c3908ec207eae",
+            "src": "stickers/f31c3908ec207eae.webp",
+            "times": 3,
+            "first_day": "2026-02-27",
+            "last_day": "2026-03-11",
+            "senders": [
+              {
+                "label": "Daniel López",
+                "times": 2
+              },
+              {
+                "label": "Estef",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "id": "60c72f94cd2d47e6",
+            "src": "stickers/60c72f94cd2d47e6.webp",
+            "times": 3,
+            "first_day": "2026-03-11",
+            "last_day": "2026-04-30",
+            "senders": [
+              {
+                "label": "Estef",
+                "times": 3
+              }
+            ]
+          },
+          {
+            "id": "e24d188f272ac10d",
+            "src": "stickers/e24d188f272ac10d.webp",
+            "times": 3,
+            "first_day": "2026-03-20",
+            "last_day": "2026-04-22",
+            "senders": [
+              {
+                "label": "Javier Brenes",
+                "times": 2
+              },
+              {
+                "label": "Estef",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "id": "74208931ba41ab56",
+            "src": "stickers/74208931ba41ab56.webp",
+            "times": 3,
+            "first_day": "2026-03-21",
+            "last_day": "2026-04-30",
+            "senders": [
+              {
+                "label": "Ronny",
+                "times": 3
+              }
+            ]
+          },
+          {
+            "id": "9d94a35248112b12",
+            "src": "stickers/9d94a35248112b12.webp",
+            "times": 3,
+            "first_day": "2026-03-27",
+            "last_day": "2026-04-09",
+            "senders": [
+              {
+                "label": "Jose Cascante",
+                "times": 3
+              }
+            ]
+          },
+          {
+            "id": "239b37dfd2d75bd8",
+            "src": "stickers/239b37dfd2d75bd8.webp",
+            "times": 3,
+            "first_day": "2026-04-07",
+            "last_day": "2026-04-21",
+            "senders": [
+              {
+                "label": "Daniel López",
+                "times": 3
+              }
+            ]
+          },
+          {
+            "id": "e4794f77529011db",
+            "src": "stickers/e4794f77529011db.webp",
+            "times": 3,
+            "first_day": "2026-04-22",
+            "last_day": "2026-04-29",
+            "senders": [
+              {
+                "label": "Javier Brenes",
+                "times": 3
+              }
+            ]
+          }
+        ],
+        "senders": [
+          {
+            "label": "Daniel López",
+            "times": 41
+          },
+          {
+            "label": "Estef",
+            "times": 41
+          },
+          {
+            "label": "Javier Brenes",
+            "times": 38
+          },
+          {
+            "label": "Félix Mata García 🪴",
+            "times": 17
+          },
+          {
+            "label": "Jaime Figueres",
+            "times": 11
+          }
+        ],
+        "filtered_spam": {
+          "total_times": 80,
+          "count": 6,
+          "items": [
+            {
+              "id": "85e79a49c160e501",
+              "src": "stickers/85e79a49c160e501.webp",
+              "times": 23,
+              "first_day": "2026-02-05",
+              "last_day": "2026-02-05"
+            },
+            {
+              "id": "6aa46bf942e9d398",
+              "src": "stickers/6aa46bf942e9d398.webp",
+              "times": 20,
+              "first_day": "2026-02-05",
+              "last_day": "2026-02-05"
+            },
+            {
+              "id": "79a9358ed5cc6604",
+              "src": "stickers/79a9358ed5cc6604.webp",
+              "times": 14,
+              "first_day": "2026-02-05",
+              "last_day": "2026-02-05"
+            },
+            {
+              "id": "efd88969d5d1a18e",
+              "src": "stickers/efd88969d5d1a18e.webp",
+              "times": 13,
+              "first_day": "2026-02-05",
+              "last_day": "2026-02-05"
+            },
+            {
+              "id": "79c308b69cf3ec48",
+              "src": "stickers/79c308b69cf3ec48.webp",
+              "times": 8,
+              "first_day": "2026-02-05",
+              "last_day": "2026-02-05"
+            },
+            {
+              "id": "bc9662fe5631ee61",
+              "src": "stickers/bc9662fe5631ee61.webp",
+              "times": 2,
+              "first_day": "2026-02-05",
+              "last_day": "2026-02-05"
+            }
+          ]
+        }
+      },
+      "words": {
+        "total_words": 271685,
+        "text_messages": 10304,
+        "avg_words": 26.4
+      },
+      "formats": [
+        {
+          "label": "Con texto",
+          "count": 10304
+        },
+        {
+          "label": "Con enlaces",
+          "count": 2303
+        },
+        {
+          "label": "Fotos e imágenes",
+          "count": 81
+        },
+        {
+          "label": "Stickers",
+          "count": 314
+        },
+        {
+          "label": "Videos",
+          "count": 4
+        },
+        {
+          "label": "Audios y notas de voz",
+          "count": 28
+        },
+        {
+          "label": "GIFs",
+          "count": 3
+        },
+        {
+          "label": "Documentos",
+          "count": 11
+        },
+        {
+          "label": "Adjuntos (fotos, videos, archivos)",
+          "count": 1137
+        },
+        {
+          "label": "Encuestas",
+          "count": 8
+        },
+        {
+          "label": "Editados",
+          "count": 652
+        },
+        {
+          "label": "Eliminados",
+          "count": 261
+        }
+      ],
+      "authors": [
+        {
+          "label": "Jaime Figueres",
+          "messages": 1607,
+          "share": 0.1386,
+          "active_days": 244
+        },
+        {
+          "label": "Estef",
+          "messages": 1168,
+          "share": 0.1008,
+          "active_days": 150
+        },
+        {
+          "label": "Daniel López",
+          "messages": 829,
+          "share": 0.0715,
+          "active_days": 121
+        },
+        {
+          "label": "Félix Mata García 🪴",
+          "messages": 474,
+          "share": 0.0409,
+          "active_days": 129
+        },
+        {
+          "label": "Javier Brenes",
+          "messages": 399,
+          "share": 0.0344,
+          "active_days": 125
+        },
+        {
+          "label": "Carlos P",
+          "messages": 298,
+          "share": 0.0257,
+          "active_days": 85
+        },
+        {
+          "label": "Charles",
+          "messages": 290,
+          "share": 0.025,
+          "active_days": 109
+        },
+        {
+          "label": "David R. Luna G.",
+          "messages": 254,
+          "share": 0.0219,
+          "active_days": 69
+        },
+        {
+          "label": "Agustín Gómez Meléndez",
+          "messages": 251,
+          "share": 0.0217,
+          "active_days": 101
+        },
+        {
+          "label": "Alejandro C (CR)",
+          "messages": 227,
+          "share": 0.0196,
+          "active_days": 66
+        }
+      ],
+      "top_link_sharers": [
+        {
+          "label": "Jaime Figueres",
+          "links": 526,
+          "messages": 460
+        },
+        {
+          "label": "Daniel López",
+          "links": 216,
+          "messages": 214
+        },
+        {
+          "label": "Agustín Gómez Meléndez",
+          "links": 149,
+          "messages": 142
+        },
+        {
+          "label": "Alejandro C (CR)",
+          "links": 81,
+          "messages": 81
+        },
+        {
+          "label": "Estef",
+          "links": 80,
+          "messages": 80
+        }
+      ],
+      "awards": [
+        {
+          "kicker": "Más mensajes enviados",
+          "label": "Jaime Figueres",
+          "value": "1 607 mensajes (13,9 %)",
+          "rule": "Mayor volumen de mensajes de participante en el período."
+        },
+        {
+          "kicker": "Más constante",
+          "label": "Jaime Figueres",
+          "value": "244 días activos",
+          "rule": "Días calendario distintos con al menos un mensaje."
+        },
+        {
+          "kicker": "Mayor fuente de enlaces",
+          "label": "Jaime Figueres",
+          "value": "526 enlaces en 460 mensajes",
+          "rule": "Total de URLs compartidas en el período."
+        },
+        {
+          "kicker": "Más stickers enviados",
+          "label": "Daniel López",
+          "value": "41 stickers",
+          "rule": "Cuenta todos los mensajes de sticker, con o sin imagen."
+        },
+        {
+          "kicker": "Más noctámbulo",
+          "label": "Federico Méndez",
+          "value": "32 mensajes de madrugada",
+          "rule": "Mensajes entre 00:00 y 05:59 hora local (mínimo 5)."
+        },
+        {
+          "kicker": "Mensajes más extensos",
+          "label": "John Fonseca",
+          "value": "90,7 palabras por mensaje",
+          "rule": "Promedio en 16 mensajes con texto (mínimo 10)."
+        },
+        {
+          "kicker": "Más encuestas creadas",
+          "label": "Jaime Figueres",
+          "value": "4 encuestas",
+          "rule": "Encuestas de WhatsApp publicadas en el período."
+        }
+      ]
+    }
+  ]
+}

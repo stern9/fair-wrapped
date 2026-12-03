@@ -1,0 +1,9 @@
+/* Estilos de la página 404 en archivo propio: la CSP (style-src 'self') bloquea <style> en línea. */
+body { margin: 0; font: 16px/1.6 "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f8fa; color: #3d3f4a; display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+main { max-width: 460px; text-align: center; background: #ffffff; border: 1px solid #d9e4ef; border-top: 4px solid #2d71b2; border-radius: 20px; padding: 32px 24px; box-shadow: 0 8px 24px rgba(18, 18, 78, .05); }
+.wordmark { font-family: Georgia, "Times New Roman", serif; font-size: 34px; letter-spacing: -.03em; color: #05060a; margin: 0 0 8px; }
+.wordmark span { color: #2d71b2; }
+h1 { font-size: 24px; letter-spacing: -.03em; color: #12124e; margin: 0 0 8px; }
+p { margin: 0; }
+a { display: inline-block; margin-top: 18px; background: #2d71b2; color: #ffffff; text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 999px; }
+a:hover { background: #245e95; }

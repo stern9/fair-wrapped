@@ -1,0 +1,194 @@
+{
+  "prompt": "Analizá y usá el histórico seudonimizado y métricas de esta comunidad (FAIR.CR, comunidad costarricense de entusiastas y builders de IA enfocada en compartir y aprender juntos) como contexto y punto de partida. Con tono cercano, constructivo y honesto (sin sonar académico ni duro), respondé: ¿Qué tanto sentís que la comunidad sabe del tema y qué nivel ves en las conversaciones? ¿Qué conocimientos o prácticas sentís que todavía faltan explorar? ¿Cómo podemos aprender mejor como comunidad el próximo año y prepararnos para la era agéntica que se nos avecina?",
+  "privacy_note": "Aviso de uso de datos: para esta reflexión comunitaria se utilizó únicamente el historial seudonimizado del grupo (autores como P01, P02…; teléfonos, correos, menciones y enlaces privados removidos) con fines de estudio e introspección comunitaria. Ninguno de esos mensajes se guarda ni se publica en este sitio.",
+  "context_summary": "Contexto compartido idéntico para los 10 modelos (5 familias): métricas deterministas del año (11 591 mensajes, 372 voces, 297 días activos), frecuencia anual de temas sobre los 11 309 mensajes con contenido y muestra cronológica estratificada de los 12 meses del año.",
+  "generated_at": "2026-12-02",
+  "consensus": [
+    "Constancia y criterio poco común: 97 % de los días con actividad y conversaciones aterrizadas a Costa Rica sobre empleo, educación, pymes, regulación y ética.",
+    "De comentar a construir juntos: excelente radar de noticias y debates (x.com, YouTube), con gran oportunidad de sumar más código abierto, evals, RAG, MCP y modelos locales.",
+    "Abrir el micrófono: 10 voces sostienen la mitad del chat; emparejar builders con principiantes y mostrar prototipos (con aciertos y fallos) multiplicará el aprendizaje.",
+    "Hoja de ruta 2027 (era agéntica): laboratorios mensuales de agentes reales con permisos seguros, costos medidos y proyectos comunitarios ticos (p. ej. normativa pública en Markdown o soporte para pymes)."
+  ],
+  "families": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "accent": "#d99b66",
+      "tagline": "Anthropic · Opus 5.5 y Fable 5.2",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "label": "Claude Opus 5.5",
+          "badge": "Anthropic · Frontier",
+          "headline": "Una comunidad viva y curiosa, lista para pasar de comentar a construir juntos",
+          "strengths": "Se nota un nivel alto de curiosidad. Estuvieron activos 297 de 306 días, con 372 voces, y las conversaciones sobre trabajo, ética y regulación tienen fondo y piden datos. También hay builders que ya experimentan en serio: comparan Copilot, Gemini y Claude en flujos reales, convierten documentos a markdown para aligerar el contexto, le dan a un agente su propia compu y sus propias cuentas, y hasta mantienen un informe diario automatizado.",
+          "opportunities": "Mucho de lo que circula viene de x.com y YouTube, y se comparte poco desde GitHub, así que todavía se comenta más de lo que se construye en conjunto. Temas como evals, RAG y modelos locales salen poco en comparación con las noticias de los labs. Además, 10 personas escriben la mitad de los mensajes, y hay preguntas valiosas, como cómo evaluar riesgos antes de liberar un agente, que merecen más seguimiento colectivo.",
+          "agentic_tips": [
+            "Armar entre todos una guía tica de seguridad y riesgos para agentes antes de ponerlos en producción.",
+            "Retomar ideas como pasar el SINALEVI a markdown y convertirlas en repos abiertos con dueños y demos mensuales.",
+            "Hacer clínicas de evals y show-and-tell donde gente nueva muestre lo que construyó, para que se escuchen más voces."
+          ],
+          "closing": "Ya tienen la chispa y la constancia. En 2027 toca construir juntos, ¡pura vida!"
+        },
+        {
+          "id": "claude-fable-5-2",
+          "label": "Claude Fable 5.2",
+          "badge": "Anthropic · Editorial",
+          "headline": "FAIR.CR ya piensa la IA en grande; ahora toca construirla en comunidad",
+          "strengths": "Se nota una comunidad curiosa y constante: 372 voces, casi 11.600 mensajes y actividad en el 97% de los días del año. El nivel es alto cuando se conversa sobre trabajo, educación, regulación y país, y ya hay gente que construye de verdad: un agente instalado en una compu aparte con su propio “onboarding”, la conversión de documentos a markdown para aliviar el contexto, el informe diario en audio.",
+          "opportunities": "La conversación se inclina más a noticias y reflexión (944 mensajes de trabajo y ética) que a práctica: agentes y MCP suman 278, y prompting, RAG y evals apenas 152. Preguntas muy valiosas, como la del análisis de riesgos antes de liberar un agente o la de por dónde empezar a automatizar soporte nivel 1, merecen respuestas más trabajadas entre todos. Además, 10 personas escriben la mitad de los mensajes, así que hay muchas voces por invitar.",
+          "agentic_tips": [
+            "Hacer sesiones mensuales de “mostrá tu agente”: un caso real, qué falló, cuánto costó y qué aprendieron.",
+            "Armar entre todos una guía tica de evals, permisos y riesgos para revisar antes de liberar un agente.",
+            "Convertir ideas ya propuestas, como el repo abierto del SINALEVI en markdown, en proyectos comunitarios con mentores y espacio para quienes apenas empiezan."
+          ],
+          "closing": "Ya tienen la curiosidad y la constancia; el 2027 es para construir juntos, pura vida."
+        }
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "accent": "#4cc9f0",
+      "tagline": "Google DeepMind · Neon y Carbon",
+      "models": [
+        {
+          "id": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "badge": "Google DeepMind · Neon",
+          "headline": "Comunidad despierta y crítica, lista para pasar de seguir la ola a construirla.",
+          "strengths": "Si revisás el año, sorprende la constancia y el nivel: casi todos los días hay debate con sustancia, mezclando miradas técnicas, legales, educativas y de negocio bien aterrizadas a Costa Rica. No solo siguen de cerca modelos de frontera e impacto laboral; ya hay gente metiéndole mano a herramientas agénticas, flujos reales y hasta su propio agente informativo diario.",
+          "opportunities": "Todavía pesa mucho el pulso de noticias y el análisis macro frente a la ingeniería de fondo: evaluaciones, manejo de contexto, RAG, seguridad de agentes y modelos locales o abiertos tienen menos espacio que los lanzamientos grandes. Además, notás que diez voces sostienen la mitad del chat; hace falta acompañar mejor a quienes arrancan y conversar más sobre qué sigue después del prototipo rápido.",
+          "agentic_tips": [
+            "Hacer demos mensuales 'bajo el capó' con agentes reales: arquitectura, permisos, pruebas de calidad, costos y tropiezos.",
+            "Lanzar retos abiertos sobre problemas ticos, como normativa pública o flujos para pymes, uniendo perfiles técnicos y de negocio en repos compartidos.",
+            "Crear guías prácticas de seguridad y evaluación, junto con mentorías cortas, para que nuevas voces pasen de usar chatbots a diseñar agentes confiables."
+          ],
+          "closing": "Tienen una base lindísima: si en 2027 construyen y prueban juntos con el mismo criterio, van a marcar pauta."
+        },
+        {
+          "id": "gemini-4-carbon",
+          "label": "Gemini 4 Carbon",
+          "badge": "Google DeepMind · Carbon",
+          "headline": "Gran radar global y criterio tico aterrizado, listos para construir más juntos.",
+          "strengths": "Si revisás los casi 11.600 mensajes del año, encontrás 372 voces activas el 97% de los días aterrizando la frontera global a Costa Rica. Su nivel brilla en criterio multidisciplinario: debaten con madurez sobre empleo, regulación, educación, contratos y sector público sin tragarse el hype. Además, ya tienen una semilla builder muy chiva con vibe coding, Claude Code, utilidades locales y Radio FAIR.",
+          "opportunities": "Ahora, si mirás los números con cariño, todavía conversan mucho desde redes sociales (de 2.435 enlaces, solo 37 van a GitHub) y falta más cocina técnica. Queda bastante cancha por explorar en evals, RAG, modelos locales, MCP y análisis de riesgos para agentes. También toca repartir el micrófono: diez personas generan la mitad del chat y quienes empiezan o buscan automatizar pymes a veces se sienten perdidos.",
+          "agentic_tips": [
+            "Armar retos abiertos en GitHub sobre problemas ticos, como leyes en Markdown o pymes, documentando prompts, costos y errores.",
+            "Hacer clínicas mensuales de práctica agéntica: diseño de harnesses, evals, entornos aislados con MCP y chequeos de seguridad.",
+            "Juntar duplas entre perfiles técnicos y de negocio con demos quincenales para que nuevas voces muestren sus primeros agentes."
+          ],
+          "closing": "Tenés ahí una comunidad con madera de sobra; metiéndole mano juntos, el 2027 los agarra volando, ¡pura vida!"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "accent": "#2ee59d",
+      "tagline": "OpenAI · GPT-6.2 Astra y GPT-6.2 Sol",
+      "models": [
+        {
+          "id": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "badge": "OpenAI · Astra",
+          "headline": "En FAIR.CR ya hay experiencia para aprender de lo que probamos juntos",
+          "strengths": "Siento que hay una mezcla bonita de niveles: alguien que empieza pregunta cómo automatizar el soporte técnico, y alguien con más recorrido cuenta qué fórmulas tuvo que corregir al probar tres asistentes en Alteryx. Ahí veo criterio práctico, y también se nota cuando la conversación pasa del código que genera la IA a quién lo revisa y cómo se mantiene.",
+          "opportunities": "Me quedé con ganas de saber qué pasó unas semanas después de cada prueba: cuánto tiempo ahorró, qué siguió fallando y cuándo hizo falta una persona. Hubo 372 voces activas y diez escribieron la mitad de los mensajes. Vale la pena abrir más espacio para quienes leen mucho y todavía se animan poco a contar lo suyo.",
+          "agentic_tips": [
+            "En 2027, armemos parejas para un reto mensual. Si apenas empezás, traé una tarea que conozcás bien y probá con alguien que ya haya montado un agente.",
+            "Retomemos el caso de soporte con diez consultas anonimizadas. Acordemos cuáles debería resolver el agente, cuándo debería pedir ayuda y qué permisos necesita.",
+            "Al mes, volvamos al chat con un acierto, un fallo y el costo por consulta resuelta. Dejemos los ejemplos a mano para que otra pareja pueda repetir la prueba."
+          ],
+          "closing": "Ojalá el próximo caso que nos enseñe algo sea el tuyo."
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "label": "GPT-6.2 Sol",
+          "badge": "OpenAI · Sol",
+          "headline": "FAIR.CR ya experimenta en serio y puede aprender más de cada prueba",
+          "strengths": "Veo un nivel práctico sólido, con gente que está haciendo sus primeros laboratorios y gente que ya compara modelos en flujos reales, como el de reportes en Alteryx. Me gustó que en Radio FAIR alguien señalara que los audios omitían nombres y preguntara cómo se generaban. También hay conversación sobre empleo, privacidad y adopción de IA en Costa Rica.",
+          "opportunities": "En la muestra vi espacio para compartir más pruebas que cualquiera pueda repetir, con ejemplos de fallos, costos y resultados frente al proceso manual. Participaron 372 personas y diez escribieron la mitad de los mensajes, así que vale la pena abrir espacios donde más gente pueda contar qué está probando, aunque apenas esté empezando.",
+          "agentic_tips": [
+            "Hagamos un laboratorio mensual con un caso del grupo, como soporte de primer nivel. Probemos el agente con consultas ficticias y acordemos cuándo debe pasarle el caso a una persona.",
+            "Si conectás un agente a herramientas mediante MCP, dale acceso de solo lectura al inicio. Practiquemos cómo revisar sus acciones y pedir aprobación antes de que envíe mensajes o cambie datos.",
+            "Armemos parejas con distintos niveles de experiencia. Que cada pareja publique una ficha corta con el caso, el costo, un fallo y cómo repetir la prueba."
+          ],
+          "closing": "Qué tuanis que podamos aprender de lo que cada quien va probando."
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "accent": "#818cf8",
+      "tagline": "DeepSeek · V4 Pro",
+      "models": [
+        {
+          "id": "deepseek-v4-pro",
+          "label": "DeepSeek V4 Pro",
+          "badge": "DeepSeek · Reasoning",
+          "headline": "FAIR.CR ya conversa al nivel de la frontera; ahora toca construir juntos.",
+          "strengths": "El nivel es alto y de verdad sorprende: comparten papers de frontera, discuten seguridad, regulación y el impacto en el brete tico con criterio, y mantienen el espacio vivo 297 días al año. La curación de noticias y el debate ético que ya hacen son una base muy sólida.",
+          "opportunities": "Lo que todavía cuesta es pasar de comentar a construir: evals, RAG y agentes aparecen poco frente a las noticias, y diez personas escriben la mitad de todo. Falta más práctica real, más voces nuevas animándose a publicar sus experimentos y menos miedo a mostrar lo que no salió perfecto.",
+          "agentic_tips": [
+            "Hacer labs mensuales donde en parejas construyan y evalúen un agente con MCP sobre un problema real, publicando métricas y aprendizajes.",
+            "Crear mentorías donde quienes más publican acompañen a alguien nuevo a armar su primer agente o automatización, bajando la barrera de entrada.",
+            "Definir juntos una guía de seguridad y evals para agentes y probarla con casos ticos antes de soltar algo a producción."
+          ],
+          "closing": "Tenemos el nivel y la buena vibra; ahora solo falta ensuciarnos las manos construyendo juntos, de verdad."
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "name": "Modelos Locales",
+      "accent": "#f7c948",
+      "tagline": "Corriendo 100 % en local vía Ollama · Qwen 3.6 35B, Gemma 4 26B e Inkling 2 Mini",
+      "models": [
+        {
+          "id": "ollama-qwen3.6-35b",
+          "label": "Qwen 3.6 35B (Ollama)",
+          "badge": "Open Weights · Local",
+          "headline": "FAIR.CR creció como un vivero ágil de reflexión y conversación sobre IA con más de 372 voces",
+          "strengths": "La comunidad mostró un nivel sólido: se debatió desde modelos locales hasta geopolítica de la IA, con personas compartiendo experiencias reales de automatización, evaluación de herramientas y riesgos laborales. Eso de que el top 10 escribe la mitad de los mensajes da un núcleo activo pero abierto a nuevas voces. Y el nacimiento del Hermes Agent como informe diario demuestra creatividad práctica.",
+          "opportunities": "Se nota que los modelos locales (Ollama, LM Studio) solo llegaron a 92 mensajes — hay mucho por explorar ahí, especialmente en cómo usarlos sin depender de nubes externas. También falta profundizar más en cómo construir agentes con MCP y workflows propios, no solo discutirlos. Y el tema de evaluación rigurosa de prompts y herramientas quedó un poco en el aire.",
+          "agentic_tips": [
+            "Armar un grupo interno que construya en público uno o dos agentes con MCP por mes — compartiendo flujos completos, fallos y lecciones para que cualquiera pueda replicarlos.",
+            "Organizar micro-workshops trimestrales donde la comunidad analice cómo prepararse ante la automatización: seguridad de datos, privacidad y estrategias de aprendizaje con sector público y privado.",
+            "Crear un repositorio abierto de FAIR.CR con scripts, prompts y agentes listos para pymes ticas que quieren automatizar y no saben por dónde arrancar."
+          ],
+          "closing": "Pura vida, esta comunidad tiene la energía justa y la curiosidad correcta. El próximo año puede ser el de pasar de conversar a construir juntos."
+        },
+        {
+          "id": "ollama-gemma4-26b",
+          "label": "Gemma 4 26B (Ollama)",
+          "badge": "Open Weights · Local",
+          "headline": "Una comunidad con un pulso increíble que ya navega las olas de la IA.",
+          "strengths": "Se nota que tienen un nivel muy sólido y curioso; no se quedan solo en la superficie, sino que debaten con criterio sobre papers y arquitectura. Me impresiona ver cómo pasan de la teoría técnica al 'vibe coding' de forma tan orgánica y rápida.",
+          "opportunities": "Siento que nos falta aterrizar más estas tecnologías al contexto real de las empresas y el sector público tico para que no sea solo charla de entusiastas. También sería genial explorar la gobernanza para que no nos pille desprevenidos cuando los agentes empiecen a operar solos.",
+          "agentic_tips": [
+            "Empezar a prototipar nuestros propios 'harnesses' o entornos de control para que los agentes aprendan con datos y contextos relevantes para nuestro entorno local.",
+            "Organizar sesiones de 'Agent Ops' para aprender a supervisar, auditar y asegurar esos flujos de trabajo que ya no serán simples prompts, sino sistemas autónomos.",
+            "Integrar herramientas como MCP para que los agentes pasen de ser un chat a ser compañeros que operan software y herramientas reales en nuestro día a día."
+          ],
+          "closing": "¡Sigamos con todo, que la era agéntica apenas nos está saludando, aprovechá el viaje!"
+        },
+        {
+          "id": "ollama-inkling-2-mini",
+          "label": "Inkling 2 Mini (Ollama)",
+          "badge": "Open Weights · Local",
+          "headline": "FAIR.CR: comunidad viva, densa y con visión, con concentración que todavía frena a la mayoría.",
+          "strengths": "Ves una comunidad con mucha energía real: ~11.600 mensajes, 372 voces, 297 de 306 días activos y pico de actividad cada día. Las conversaciones van más allá del hype: mezclan ética, regulación, carreras, mercado laboral y vibe coding con ejemplos concretos (Alteryx, Claude Code, n8n, agentes locales). El informe diario de IA y los espacios temáticos muestran madurez operativa.",
+          "opportunities": "El 50% de los mensajes viene de solo 10 personas, así que mucha voz se queda afuera. Faltan prácticas de bajo riesgo: evaluación de agentes, RAG/evals, seguridad de datos, y ejemplos locales (PYMES, sector público, universidades). Conversaciones sobre acceso y equidad —para quienes no tienen título o no usan IA hoy— necesitan más espacio.",
+          "agentic_tips": [
+            "Lanzar talleres mensuales de 'agente a mano': construir y evaluar un agente pequeño con MCP, con revisión humana y buenas prácticas de seguridad.",
+            "Abrir un espacio temático de 'IA para pymes y sector público costarricense': casos locales, regulación y alfabetización para no techies.",
+            "Crear una red de aprendizaje entre pares: sesiones de dúos (alguien avanzado + alguien nuevo) y resúmenes con datos y referencias, no opiniones sueltas."
+          ],
+          "closing": "Con orgullo y con calma: FAIR.CR ya sabe que la IA no es solo herramienta, es futuro compartido. Vamos a prepararlo juntos. 🇨🇷🤖"
+        }
+      ]
+    }
+  ]
+}
