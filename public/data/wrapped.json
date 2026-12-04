@@ -3614,8 +3614,75 @@
       "stickers": {
         "sticker_messages": 234,
         "with_image": 234,
-        "distinct": 177,
+        "distinct": 172,
         "items": [
+          {
+            "id": "ad5cb88d0883de55",
+            "src": "stickers/ad5cb88d0883de55.webp",
+            "times": 8,
+            "first_day": "2026-02-27",
+            "last_day": "2026-11-12",
+            "senders": [
+              {
+                "label": "Javier Brenes",
+                "times": 5
+              },
+              {
+                "label": "Carlos P",
+                "times": 1
+              },
+              {
+                "label": "Daniel López",
+                "times": 1
+              },
+              {
+                "label": "Jaime Figueres",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "id": "4d45677b3522542a",
+            "src": "stickers/4d45677b3522542a.webp",
+            "times": 4,
+            "first_day": "2026-05-12",
+            "last_day": "2026-11-23",
+            "senders": [
+              {
+                "label": "Jaime Figueres",
+                "times": 2
+              },
+              {
+                "label": "A.B.",
+                "times": 1
+              },
+              {
+                "label": "Javier Brenes",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "id": "ffee8b3c141e00ba",
+            "src": "stickers/ffee8b3c141e00ba.webp",
+            "times": 4,
+            "first_day": "2026-03-04",
+            "last_day": "2026-04-08",
+            "senders": [
+              {
+                "label": "Estef",
+                "times": 2
+              },
+              {
+                "label": "Daniel López",
+                "times": 1
+              },
+              {
+                "label": "Javier Brenes",
+                "times": 1
+              }
+            ]
+          },
           {
             "id": "72c9bafa24b0f4c8",
             "src": "stickers/72c9bafa24b0f4c8.webp",
@@ -3634,15 +3701,96 @@
             ]
           },
           {
-            "id": "d46ca69c8e53f777",
-            "src": "stickers/d46ca69c8e53f777.webp",
-            "times": 3,
-            "first_day": "2026-02-14",
-            "last_day": "2026-03-07",
+            "id": "fba5c98f486ea677",
+            "src": "stickers/fba5c98f486ea677.webp",
+            "times": 4,
+            "first_day": "2026-04-27",
+            "last_day": "2026-09-30",
             "senders": [
               {
+                "label": "Javier Brenes",
+                "times": 4
+              }
+            ]
+          },
+          {
+            "id": "853bd5decbf4bbaa",
+            "src": "stickers/853bd5decbf4bbaa.webp",
+            "times": 4,
+            "first_day": "2026-04-21",
+            "last_day": "2026-04-30",
+            "senders": [
+              {
+                "label": "Félix Mata García 🪴",
+                "times": 4
+              }
+            ]
+          },
+          {
+            "id": "d545d10c9fd4fd80",
+            "src": "stickers/d545d10c9fd4fd80.webp",
+            "times": 3,
+            "first_day": "2026-06-10",
+            "last_day": "2026-11-12",
+            "senders": [
+              {
+                "label": "Félix Mata García 🪴",
+                "times": 2
+              },
+              {
+                "label": "Estef",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "id": "ab461d2e198c2552",
+            "src": "stickers/ab461d2e198c2552.webp",
+            "times": 3,
+            "first_day": "2026-09-18",
+            "last_day": "2026-09-20",
+            "senders": [
+              {
+                "label": "Paula",
+                "times": 2
+              },
+              {
                 "label": "Daniel López",
-                "times": 3
+                "times": 1
+              }
+            ]
+          },
+          {
+            "id": "d134d09bcc3c06c2",
+            "src": "stickers/d134d09bcc3c06c2.webp",
+            "times": 3,
+            "first_day": "2026-05-14",
+            "last_day": "2026-09-11",
+            "senders": [
+              {
+                "label": "Javier Brenes",
+                "times": 2
+              },
+              {
+                "label": "Félix Mata García 🪴",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "id": "e24d188f272ac10d",
+            "src": "stickers/e24d188f272ac10d.webp",
+            "times": 3,
+            "first_day": "2026-03-20",
+            "last_day": "2026-04-22",
+            "senders": [
+              {
+                "label": "Javier Brenes",
+                "times": 2
+              },
+              {
+                "label": "Estef",
+                "times": 1
               }
             ]
           },
@@ -3677,23 +3825,6 @@
             ]
           },
           {
-            "id": "e24d188f272ac10d",
-            "src": "stickers/e24d188f272ac10d.webp",
-            "times": 3,
-            "first_day": "2026-03-20",
-            "last_day": "2026-04-22",
-            "senders": [
-              {
-                "label": "Javier Brenes",
-                "times": 2
-              },
-              {
-                "label": "Estef",
-                "times": 1
-              }
-            ]
-          },
-          {
             "id": "74208931ba41ab56",
             "src": "stickers/74208931ba41ab56.webp",
             "times": 3,
@@ -3707,14 +3838,14 @@
             ]
           },
           {
-            "id": "9d94a35248112b12",
-            "src": "stickers/9d94a35248112b12.webp",
+            "id": "e4794f77529011db",
+            "src": "stickers/e4794f77529011db.webp",
             "times": 3,
-            "first_day": "2026-03-27",
-            "last_day": "2026-04-09",
+            "first_day": "2026-04-22",
+            "last_day": "2026-04-29",
             "senders": [
               {
-                "label": "Jose Cascante",
+                "label": "Javier Brenes",
                 "times": 3
               }
             ]
@@ -3733,14 +3864,27 @@
             ]
           },
           {
-            "id": "e4794f77529011db",
-            "src": "stickers/e4794f77529011db.webp",
+            "id": "9d94a35248112b12",
+            "src": "stickers/9d94a35248112b12.webp",
             "times": 3,
-            "first_day": "2026-04-22",
-            "last_day": "2026-04-29",
+            "first_day": "2026-03-27",
+            "last_day": "2026-04-09",
             "senders": [
               {
-                "label": "Javier Brenes",
+                "label": "Jose Cascante",
+                "times": 3
+              }
+            ]
+          },
+          {
+            "id": "d46ca69c8e53f777",
+            "src": "stickers/d46ca69c8e53f777.webp",
+            "times": 3,
+            "first_day": "2026-02-14",
+            "last_day": "2026-03-07",
+            "senders": [
+              {
+                "label": "Daniel López",
                 "times": 3
               }
             ]

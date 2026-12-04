@@ -972,7 +972,7 @@ function renderRoundtable(st: AppState, rerender: (focusKey?: string) => void): 
         h("div", { class: "how-card" },
           h("h4", null, "Qué se publica y qué no"),
           h("p", null,
-            "Este sitio no guarda ni publica la muestra, los mensajes originales ni citas textuales de participantes. Tampoco teléfonos, enlaces privados de invitación o reunión, ni stickers con fotos de personas reales."),
+            "Este sitio no guarda ni publica la muestra, los mensajes originales ni citas textuales de participantes. Tampoco teléfonos, enlaces privados de invitación o reunión, ni stickers con fotos privadas de miembros del grupo."),
           ch.include_authors
             ? h("p", null,
                 "En otras secciones vas a ver algunos nombres o apodos de WhatsApp, por ejemplo quién compartió más enlaces o stickers. Esos datos salen de los conteos del grupo y solo muestran cantidad de mensajes, no calidad del aporte.")
