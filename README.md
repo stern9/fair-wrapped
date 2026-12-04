@@ -1,34 +1,48 @@
 # FAIR.CR Wrapped 2026
 
-Resumen anual interactivo de **[FAIR.CR](https://fair.cr)**, comunidad costarricense de entusiastas y builders de inteligencia artificial.
+Sitio en vivo: **[https://fair-wrapped-2026.pages.dev/](https://fair-wrapped-2026.pages.dev/)**
 
-Todas las estadísticas se generan localmente con **[Community Lens](https://github.com/stern9/community-lens)** (sin enviar chats desde el navegador) y se publican como un sitio estático liviano en TypeScript + Vite.
+Resumen anual interactivo del chat general de **[FAIR.CR](https://fair.cr)**, iniciativa costarricense de inteligencia artificial responsable.
+
+Todas las estadísticas se calculan localmente con **[Community Lens](https://github.com/stern9/community-lens)** (sin enviar chats desde el navegador) y se publican como una aplicación estática liviana en TypeScript + Vite.
 
 ## Qué muestra
 
-- **Pulso y horario del año**: mensajes por mes, día récord, racha más larga y mapa de calor por día y hora.
-- **Fuentes, prensa y ecosistema IA**: dominios más compartidos, medios de Costa Rica e internacionales, noticias más reenviadas y labs/repos de IA.
-- **Salón de la fama de stickers**: los memes más usados de la comunidad (con filtro transparente de spam repetitivo).
-- **Puntos de vista**: la misma pregunta abierta respondida por 10 modelos de 5 familias (incluyendo modelos locales con Ollama) + explicación clara de cómo se cuidaron los datos.
-- **Tarjeta PNG (1080×1350)** lista para compartir en WhatsApp, con el sticker #1, tres citas de modelos y la dirección del sitio.
+- **Actividad y horarios del año**: adivinanza del mes más activo, evolución mensual, día récord, racha más larga y mapa de calor por día y hora (hora de Costa Rica).
+- **Enlaces, prensa y ecosistema IA**: adivinanza del sitio más compartido, medios de Costa Rica e internacionales, noticias más reenviadas y sitios de IA y código.
+- **Salón de la fama de stickers**: los stickers más usados del año (agrupando copias duplicadas y dejando aparte ráfagas repetitivas).
+- **Formatos y participación**: palabras escritas, formatos usados, top de participación y reconocimientos del año.
+- **Puntos de vista**: la misma pregunta abierta respondida por 10 modelos de 5 familias (incluyendo modelos locales con Ollama) + explicación clara de qué recibieron y qué no.
+- **Tarjeta PNG (1080×1350)** lista para compartir en WhatsApp desde el cierre, con el sticker #1 y tres citas de modelos.
 
 ## Privacidad
 
-- **Solo conteos y datos agregados**: este repositorio no contiene mensajes textuales, citas, números de teléfono, correos ni enlaces privados (reuniones, invitaciones o documentos).
-- **Conteos locales**: todas las cifras las calcula [Community Lens](https://github.com/stern9/community-lens) en una compu local con SQL determinista; ninguna IA calcula estadísticas.
-- **Stickers revisados**: se excluyen fotos de personas reales antes de publicar.
+- **Datos agregados**: este repositorio no contiene el historial del chat, mensajes textuales, citas, teléfonos, correos ni enlaces privados (reuniones o documentos). El único enlace de invitación es el enlace público oficial de la comunidad FAIR.CR.
+- **Nombres del top**: las secciones de participación y reconocimientos muestran nombres o apodos públicos de WhatsApp (exportados con `--con-autores`), nunca teléfonos ni mensajes privados.
+- **Conteos deterministas**: todas las cifras se calculan en local con SQL desde [Community Lens](https://github.com/stern9/community-lens); ningún modelo de IA calcula métricas.
+- **Stickers revisados**: se excluyen fotos privadas de miembros del grupo; solo se muestran memes, ilustraciones y figuras públicas.
 
-## Correr en local
+## Desarrollo local y verificaciones
+
+Requiere Node 24 (definido en `.nvmrc`).
 
 ```bash
-npm install
-npm run dev      # abre la vista previa en http://localhost:5173
-npm run build    # verifica TypeScript y genera dist/
+npm ci
+npm run dev      # vista previa local en http://localhost:5173
+npm run check    # TypeScript estricto (src + functions) y guardrails de datos/CSP
+npm run build    # ejecuta npm run check y genera dist/
 ```
 
-## Actualizar datos desde Community Lens
+El script `scripts/check.mjs` corre automáticamente en cada `npm run build` (tanto en GitHub Actions como en Cloudflare Pages) y verifica:
+- Esquema válido de `public/data/wrapped.json` y `public/data/roundtable.json`.
+- Correspondencia exacta entre los stickers referenciados y los archivos en `public/stickers/` (sin faltantes ni huérfanos).
+- Sincronía de las cifras principales en las etiquetas Open Graph de `index.html`.
+- Guardrails de privacidad (sin correos, teléfonos, enlaces privados ni guiones largos) y de CSP estricta (`public/_headers`, sin `innerHTML` ni estilos/scripts inline).
 
-Con tu historial importado en [Community Lens](https://github.com/stern9/community-lens), regenerá `public/data/wrapped.json` y `public/stickers/` con un solo comando:
+## Actualizar datos
+
+### 1. Métricas y stickers (`wrapped.json` + `public/stickers/`)
+Con el historial importado en [Community Lens](https://github.com/stern9/community-lens):
 
 ```bash
 .venv/bin/python -m community_lens wrapped \
@@ -41,12 +55,13 @@ Con tu historial importado en [Community Lens](https://github.com/stern9/communi
   --web-dir /ruta/a/fair-wrapped/public
 ```
 
-Si querés sumar más canales (por ejemplo *Tech & Builders*), repetí `--grupo-id` y `--canal-nombre`: el selector de canal aparece automáticamente en la barra superior. También podés excluir stickers con `--excluir-sticker <prefijo-sha256>` o apartar spam repetitivo con `--spam-stickers-autor "<nombre>"`.
+### 2. Puntos de vista (`public/data/roundtable.json`)
+Se genera aparte enviando a los modelos únicamente las métricas agregadas y una muestra seudonimizada (códigos `P01..P372` sin nombres ni enlaces privados). Los resultados se validan contra los datos antes de guardarlos en `public/data/roundtable.json`.
 
-## Desplegar en Cloudflare Pages
+## Despliegue en Cloudflare Pages
 
-1. En **Cloudflare Dashboard → Workers & Pages → Create → Pages**, conectá este repositorio.
-2. Usá esta configuración:
+1. Conectá este repositorio en **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
+2. Configuración del build:
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
-3. Los encabezados de seguridad (CSP estricta y caché) ya vienen en `public/_headers`. También funciona en Vercel, GitHub Pages o cualquier servidor estático sirviendo `dist/`.
+3. Los encabezados de seguridad (CSP estricta y caché) viven en `public/_headers`. La parte estática en `dist/` también puede servirse en cualquier otro host estático.

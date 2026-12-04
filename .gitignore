@@ -2,3 +2,10 @@ node_modules/
 dist/
 .wrangler/
 .DS_Store
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.db
+*.sqlite
+*.sqlite3

@@ -2,19 +2,14 @@
 :root {
   --header-h: 48px;
   --navy: #12124e;
-  --night: #0b1229;
   --blue: #2d71b2;
   --blue-ink: #1e4f82;
-  --celeste: #69b9df;
-  --sky-soft: #9bcefa;
-  --indigo: #3d3d80;
   --terra: #914730;
   --emerald: #1d6354;
   --paper: #f6ebe5;
   --paper-soft: #fbf7f4;
   --ink-muted: #524d66;
   --line-dark: rgba(18, 18, 78, .13);
-  --line-light: rgba(255, 255, 255, .18);
   --radius: 22px;
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", ui-serif, serif;
   --sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -453,11 +448,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 1px solid var(--atm-border);
   color: var(--atm-fg);
 }
-.pill.hi {
-  background: var(--atm-accent);
-  border-color: transparent;
-  color: var(--atm-accent-fg);
-}
 
 /* Atajos debajo del CTA principal */
 .hero-teasers-wrap {
@@ -607,18 +597,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform .12s ease, background .12s ease;
 }
 .quiz-opt:active { transform: scale(.98); }
-.quiz-skip {
-  justify-self: start;
-  min-height: 44px;
-  padding: 0 4px;
-  background: transparent;
-  border: 0;
-  color: var(--atm-muted);
-  font-weight: 700;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .quiz-feedback {
   margin-top: 12px;
   padding: 12px 15px;

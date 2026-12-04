@@ -169,14 +169,13 @@ export interface RoundtableFamily {
   id: string;
   name: string;
   accent: string;
-  tagline: string;
+  tagline?: string;
   models: RoundtableModelResponse[];
 }
 
 export interface RoundtableData {
+  version?: number;
   prompt: string;
-  privacy_note: string;
-  context_summary: string;
   generated_at: string;
   consensus: string[];
   families: RoundtableFamily[];
