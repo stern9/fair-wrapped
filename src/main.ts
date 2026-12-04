@@ -282,21 +282,26 @@ function buildQuiz(
 function renderHero(
   st: AppState,
   ch: WrappedChannel,
-  goNext: () => void,
+  goSlide: (idx: number) => void,
   rerender: (focusKey?: string) => void,
 ): HTMLElement {
   const suffix = titleSuffix(st.data);
   const name = st.data.community.trim().toLowerCase();
   const dot = name.indexOf(".");
 
-  // Adelantos sin cifras del año: la portada abre el apetito, los números se descubren adentro.
+  // Adelantos sin cifras del año: cada píldora lleva directo a su sección en el orden del Wrapped.
   const modelCount = st.roundtable?.families.reduce((sum, f) => sum + f.models.length, 0) ?? 0;
-  const teasers = [
-    "El mes más activo y dos adivinanzas",
-    "Los stickers y enlaces más compartidos",
-    modelCount > 0
-      ? `Qué dijeron ${fmtInt(modelCount)} modelos de IA de nosotros`
-      : "Qué dijeron los modelos de IA de nosotros",
+  const teasers: Array<{ text: string; slide: number; highlight?: boolean }> = [
+    { text: "¿Cuál fue el mes más activo?", slide: 1 },
+    { text: "¿Cuál fue el enlace más compartido?", slide: 3 },
+    { text: "Stickers más compartidos", slide: 5 },
+    {
+      text: modelCount > 0
+        ? `Qué dijeron ${fmtInt(modelCount)} modelos de IA de nosotros →`
+        : "Qué dijeron los modelos de IA de nosotros →",
+      slide: 8,
+      highlight: true,
+    },
   ];
 
   return h("section", { class: slideClass(st, 0, "slide-cover"), css: slideEnterStyle(st) },
@@ -328,10 +333,19 @@ function renderHero(
           suffix ? h("span", { class: "sub-yr" }, suffix) : null)
       : h("h1", { class: "hero-title", tabindex: "-1", "data-slide-heading": "true" }, st.data.title),
     h("p", { class: "slide-lead" }, st.data.subtitle),
-    h("ul", { class: "hero-teasers", "aria-label": "Lo que vas a encontrar" },
-      teasers.map((text) => h("li", { class: "pill" }, text))),
     h("div", { class: "hero-actions" },
-      h("button", { class: "btn-primary", type: "button", onclick: goNext }, "Empezar →"),
+      h("button", { class: "btn-primary", type: "button", onclick: () => goSlide(1) }, "Empezar →"),
+    ),
+    h("div", { class: "hero-teasers-wrap" },
+      h("p", { class: "hero-teasers-label" }, "O saltá directo a"),
+      h("ul", { class: "hero-teasers", "aria-label": "Atajos a secciones" },
+        teasers.map((item) =>
+          h("li", null,
+            h("button", {
+              type: "button",
+              class: `pill pill-link${item.highlight ? " pill-ai" : ""}`,
+              onclick: () => goSlide(item.slide),
+            }, item.text)))),
     ),
   );
 }
@@ -1201,7 +1215,12 @@ function mountApp(root: HTMLElement, st: AppState): void {
 
     const topbar = h("header", { class: "topbar" },
       h("div", { class: "topbar-inner" },
-        h("div", { class: "brand-group" },
+        h("button", {
+          type: "button",
+          class: "brand-group brand-home",
+          "aria-label": "Volver al inicio",
+          onclick: () => go(0),
+        },
           brandSuffix != null
             ? [brandWordmark(st.data.community), brandSuffix ? h("span", { class: "brand-year" }, brandSuffix) : null]
             : h("span", { class: "brand-wordmark" }, st.data.title),
@@ -1230,7 +1249,7 @@ function mountApp(root: HTMLElement, st: AppState): void {
 
     const renderSlide = (idx: number): HTMLElement => {
       switch (idx) {
-        case 0: return renderHero(st, ch, () => go(1), rerender);
+        case 0: return renderHero(st, ch, go, rerender);
         case 1: return renderPulse(st, ch, rerender);
         case 2: return renderSchedule(st, ch);
         case 3: return renderSources(st, ch, rerender);
@@ -1398,11 +1417,19 @@ async function boot(): Promise<void> {
     }
     const validFamilies = roundtable?.families.filter((f) => Array.isArray(f.models) && f.models.length > 0) ?? [];
     const firstFamily = validFamilies[0]?.id ?? "";
+    const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+    const slideParam = Number(new URLSearchParams(window.location.search).get("slide"));
+    let initialSlide = 0;
+    if (hash === "puntos-de-vista" || hash === "ia" || hash === "modelos") {
+      initialSlide = 8;
+    } else if (Number.isInteger(slideParam) && slideParam >= 1 && slideParam <= SLIDE_LABELS.length) {
+      initialSlide = slideParam - 1;
+    }
     const state: AppState = {
       data,
       roundtable,
       channelIndex: 0,
-      slideIndex: 0,
+      slideIndex: initialSlide,
       navDir: 1,
       animateSlide: true,
       revealed: { month: false, domain: false },
