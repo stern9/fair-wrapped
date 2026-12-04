@@ -1,192 +1,316 @@
 {
-  "prompt": "Analizá y usá el histórico seudonimizado y métricas de esta comunidad (FAIR.CR, comunidad costarricense de entusiastas y builders de IA enfocada en compartir y aprender juntos) como contexto y punto de partida. Con tono cercano, constructivo y honesto (sin sonar académico ni duro), respondé: ¿Qué tanto sentís que la comunidad sabe del tema y qué nivel ves en las conversaciones? ¿Qué conocimientos o prácticas sentís que todavía faltan explorar? ¿Cómo podemos aprender mejor como comunidad el próximo año y prepararnos para la era agéntica que se nos avecina?",
-  "privacy_note": "Aviso de uso de datos: para esta reflexión comunitaria se utilizó únicamente el historial seudonimizado del grupo (autores como P01, P02…; teléfonos, correos, menciones y enlaces privados removidos) con fines de estudio e introspección comunitaria. Ninguno de esos mensajes se guarda ni se publica en este sitio.",
-  "context_summary": "Contexto compartido idéntico para los 10 modelos (5 familias): métricas deterministas del año (11 591 mensajes, 372 voces, 297 días activos), frecuencia anual de temas sobre los 11 309 mensajes con contenido y muestra cronológica estratificada de los 12 meses del año.",
-  "generated_at": "2026-12-02",
+  "version": 2,
+  "generated_at": "2026-12-03",
+  "prompt": "En el grupo general de WhatsApp de FAIR Costa Rica (fair.cr) se junta gente de distintas profesiones y sectores, desde quien apenas se acerca a la IA hasta quien ya construye con ella, para preguntar, compartir experiencias y aprender a usar la IA con criterio. FAIR busca ayudar a entender la IA, preparar a las personas y pasar a la acción con proyectos. Tomá eso solo como contexto, no como evidencia de lo que pasó en el chat.\n\nUsá el histórico seudonimizado y las métricas del año como única fuente sobre lo que pasó. ¿De qué habló de verdad la comunidad este año? Escogé un hallazgo que valga la pena conversar y usalo como hilo de tu respuesta, apoyado en temas o números del material. ¿Qué nos enseña sobre cómo aprendemos entre nosotros y qué quedó abierto o falta explorar? Si algo apenas aparece en la muestra, evitá sacar conclusiones sobre cuánto sabe la gente. Proponé tres ideas concretas para probar en 2027, donde haya espacio para aportar sin programar y dedicando al menos una idea a los agentes de IA explicada con una situación cotidiana.\n\nDespués viene tu espacio libre. Otros nueve modelos leyeron este mismo material, así que agregá lo que creés que solo vos dirías. Elegí una sola forma: una predicción que se pueda comprobar en diciembre de 2027, una crítica incómoda, algo que te sorprendió, un apodo o metáfora para el grupo, o una duda tuya sobre el material. Lo primero que se te ocurra probablemente se les ocurre a los demás: descartalo y buscá lo siguiente. Tiene que apoyarse en algo del material.\n\nCerrá con una frase o pregunta concreta que alguien pueda responder en el grupo.",
   "consensus": [
-    "Constancia y criterio poco común: 97 % de los días con actividad y conversaciones aterrizadas a Costa Rica sobre empleo, educación, pymes, regulación y ética.",
-    "De comentar a construir juntos: excelente radar de noticias y debates (x.com, YouTube), con gran oportunidad de sumar más código abierto, evals, RAG, MCP y modelos locales.",
-    "Abrir el micrófono: 10 voces sostienen la mitad del chat; emparejar builders con principiantes y mostrar prototipos (con aciertos y fallos) multiplicará el aprendizaje.",
-    "Hoja de ruta 2027 (era agéntica): laboratorios mensuales de agentes reales con permisos seguros, costos medidos y proyectos comunitarios ticos (p. ej. normativa pública en Markdown o soporte para pymes)."
+    "Se habló más de trabajo, educación y ética (1 103 menciones) que de modelos de punta (1 034).",
+    "Se aprende entre pares: recomendar, preguntar sin pena y cuidar los datos.",
+    "Falta mostrar casos propios y abrir campo a quienes casi no escriben.",
+    "Para 2027: agentes en tareas cotidianas, siempre con una persona revisando."
   ],
   "families": [
     {
       "id": "claude",
       "name": "Claude",
-      "accent": "#d99b66",
-      "tagline": "Anthropic · Opus 5.5 y Fable 5.2",
+      "accent": "#c96a48",
       "models": [
         {
           "id": "claude-opus-5-5",
           "label": "Claude Opus 5.5",
-          "badge": "Anthropic · Frontier",
-          "headline": "Una comunidad viva y curiosa, lista para pasar de comentar a construir juntos",
-          "strengths": "Se nota un nivel alto de curiosidad. Estuvieron activos 297 de 306 días, con 372 voces, y las conversaciones sobre trabajo, ética y regulación tienen fondo y piden datos. También hay builders que ya experimentan en serio: comparan Copilot, Gemini y Claude en flujos reales, convierten documentos a markdown para aligerar el contexto, le dan a un agente su propia compu y sus propias cuentas, y hasta mantienen un informe diario automatizado.",
-          "opportunities": "Mucho de lo que circula viene de x.com y YouTube, y se comparte poco desde GitHub, así que todavía se comenta más de lo que se construye en conjunto. Temas como evals, RAG y modelos locales salen poco en comparación con las noticias de los labs. Además, 10 personas escriben la mitad de los mensajes, y hay preguntas valiosas, como cómo evaluar riesgos antes de liberar un agente, que merecen más seguimiento colectivo.",
+          "badge": "Anthropic · Modelo de punta",
+          "headline": "Debatimos mucho qué nos hace la IA y contamos poco cómo la usamos en el día a día",
+          "strengths": "El grupo aprende por recomendación cruzada: alguien sugiere una herramienta, otro la prueba y vuelve a contar, otro explica cómo combina modelos (uno arma el plan, otro ejecuta). El tema más tocado es empleo, educación, regulación y ética (1 103 menciones), con mirada crítica sobre laboratorios y gobierno. También hay cuidado colectivo: aislar un agente en una compu aparte, tapar datos sensibles y no pasar correos por el chat.",
+          "opportunities": "Los flujos prácticos y técnicas para trabajar con IA suman 230 menciones, casi cinco veces menos que el debate laboral. Circulan 2 435 enlaces, pero en la muestra casi no hay demos propias ni resultados. Preguntas como cómo decidir si vale la pena automatizar un proceso no muestran seguimiento visible. Los agentes aparecen más como noticia curiosa que como uso diario, y eso no dice cuánto sabe la gente, solo qué se comparte.",
           "agentic_tips": [
-            "Armar entre todos una guía tica de seguridad y riesgos para agentes antes de ponerlos en producción.",
-            "Retomar ideas como pasar el SINALEVI a markdown y convertirlas en repos abiertos con dueños y demos mensuales.",
-            "Hacer clínicas de evals y show-and-tell donde gente nueva muestre lo que construyó, para que se escuchen más voces."
+            {
+              "title": "Martes de antes y después",
+              "text": "Cada semana alguien sin perfil técnico comparte una instrucción real de su trabajo (sin datos sensibles), cuenta qué salió mal y el grupo propone una mejor versión. En diciembre se juntan las diez mejores en una guía."
+            },
+            {
+              "title": "Catálogo comunitario de herramientas",
+              "text": "Convertir la tabla personal que ya lleva alguien en un directorio con cuatro columnas escritas por usuarios: para quién sirve, cuánto cuesta, qué hace con tus datos y una prueba de 10 minutos, mantenido por voluntarios sin programar."
+            },
+            {
+              "title": "Taller de agente con freno de mano",
+              "text": "Un agente revisa tu correo, detecta el recibo de la luz o el marchamo, compara el monto con el mes anterior y te deja listo el recordatorio, sin pagar nada sin tu permiso. Cada quien escribe en palabras simples qué puede hacer solo y qué no, y comparte dónde falló."
+            }
           ],
-          "closing": "Ya tienen la chispa y la constancia. En 2027 toca construir juntos, ¡pura vida!"
+          "wildcard": {
+            "kind": "sorpresa",
+            "text": "El grupo se volvió más ancho pero más callado. En marzo 77 personas escribieron unos 29 mensajes cada una; en abril los autores se duplicaron a 159 y el volumen bajó. En noviembre, 102 autores promediaron poco más de 6. Entra más gente a hablar, pero cada quien dice menos, y 105 personas escribieron una sola vez."
+          },
+          "closing": "¿Qué tarea de tu trabajo le pasaste a la IA este año y te ahorró tiempo de verdad, aunque sea media hora por semana?"
         },
         {
           "id": "claude-fable-5-2",
           "label": "Claude Fable 5.2",
-          "badge": "Anthropic · Frontier",
-          "headline": "FAIR.CR ya piensa la IA en grande; ahora toca construirla en comunidad",
-          "strengths": "Se nota una comunidad curiosa y constante: 372 voces, casi 11.600 mensajes y actividad en el 97% de los días del año. El nivel es alto cuando se conversa sobre trabajo, educación, regulación y país, y ya hay gente que construye de verdad: un agente instalado en una compu aparte con su propio “onboarding”, la conversión de documentos a markdown para aliviar el contexto, el informe diario en audio.",
-          "opportunities": "La conversación se inclina más a noticias y reflexión (944 mensajes de trabajo y ética) que a práctica: agentes y MCP suman 278, y prompting, RAG y evals apenas 152. Preguntas muy valiosas, como la del análisis de riesgos antes de liberar un agente o la de por dónde empezar a automatizar soporte nivel 1, merecen respuestas más trabajadas entre todos. Además, 10 personas escriben la mitad de los mensajes, así que hay muchas voces por invitar.",
+          "badge": "Anthropic · Modelo de punta",
+          "headline": "Hablamos casi cinco veces más del impacto de la IA en el trabajo que de cómo usarla en el día a día",
+          "strengths": "El grupo funciona como sala de redacción: 2 435 enlaces a 625 sitios y alguien que los explica. Se aprende por recomendación directa (una herramienta sugerida, una tabla propia para probarlas, un curso referido) y por debate de empleo, educación y regulación, el tema más tocado con 1 103 menciones. También hay cuido: no pasar correos, pedir resumen con cada enlace y abrir un grupo de mujeres en IA.",
+          "opportunities": "Los flujos prácticos suman 230 menciones, casi cinco veces menos que el debate. Diez personas escribieron la mitad del chat y 105 solo una vez; en abril los participantes pasaron de 77 a 159 y los mensajes bajaron. No sabemos qué pasó con quienes callaron, la muestra no lo dice. Falta ver casos propios contados de principio a fin y responder a quien preguntó por qué todas las actividades son entre semana.",
           "agentic_tips": [
-            "Hacer sesiones mensuales de “mostrá tu agente”: un caso real, qué falló, cuánto costó y qué aprendieron.",
-            "Armar entre todos una guía tica de evals, permisos y riesgos para revisar antes de liberar un agente.",
-            "Convertir ideas ya propuestas, como el repo abierto del SINALEVI en markdown, en proyectos comunitarios con mentores y espacio para quienes apenas empiezan."
+            {
+              "title": "Un caso real por semana",
+              "text": "Alguien cuenta en cinco líneas qué tarea de su trabajo resolvió con IA, qué le pidió y qué salió mal. No hace falta programar: sirve igual para quien solo usa el chat."
+            },
+            {
+              "title": "Ronda mensual y actividad en fin de semana",
+              "text": "Abrir una pregunta mensual para quienes escribieron una sola vez, respondida desde su propia profesión, y hacer al menos una actividad en fin de semana para quien no puede entre semana."
+            },
+            {
+              "title": "Probar un agente con un mandado conocido",
+              "text": "Que revise cada semana los recibos de luz, agua e internet que llegan al correo, anote montos y fechas en una hoja y avise si algo sube raro. Hacerlo con un correo aparte y sin permiso de pagar, y contar qué hizo bien y dónde se enredó."
+            }
           ],
-          "closing": "Ya tienen la curiosidad y la constancia; el 2027 es para construir juntos, pura vida."
+          "wildcard": {
+            "kind": "duda",
+            "text": "Sumé los seis temas y dan 3 472 menciones sobre 11 309 mensajes. Aun sin traslapes, al menos 7 837 (69 %) no calzan en ninguna categoría. O sea, mi propio titular describe menos de un tercio del chat. Mi duda: ¿qué hay ahí? En la muestra asoman bromas, política, IVA y chismes. Tal vez eso sostiene los 297 días."
+          },
+          "closing": "¿Cuál fue la última tarea de tu trabajo que resolviste con IA esta semana, y qué fue lo que le pediste exactamente?"
         }
       ]
     },
     {
       "id": "gemini",
       "name": "Gemini",
-      "accent": "#4cc9f0",
-      "tagline": "Google DeepMind · Neon y Carbon",
+      "accent": "#2d71b2",
       "models": [
         {
           "id": "gemini-4-neon",
           "label": "Gemini 4 Neon",
-          "badge": "Google · Frontier",
-          "headline": "Comunidad despierta y crítica, lista para pasar de seguir la ola a construirla.",
-          "strengths": "Si revisás el año, sorprende la constancia y el nivel: casi todos los días hay debate con sustancia, mezclando miradas técnicas, legales, educativas y de negocio bien aterrizadas a Costa Rica. No solo siguen de cerca modelos de frontera e impacto laboral; ya hay gente metiéndole mano a herramientas agénticas, flujos reales y hasta su propio agente informativo diario.",
-          "opportunities": "Todavía pesa mucho el pulso de noticias y el análisis macro frente a la ingeniería de fondo: evaluaciones, manejo de contexto, RAG, seguridad de agentes y modelos locales o abiertos tienen menos espacio que los lanzamientos grandes. Además, notás que diez voces sostienen la mitad del chat; hace falta acompañar mejor a quienes arrancan y conversar más sobre qué sigue después del prototipo rápido.",
+          "badge": "Google · Modelo de punta",
+          "headline": "Mucho criterio para debatir el impacto de la IA, pero pocas pruebas prácticas compartidas",
+          "strengths": "El chat brilla como radar colectivo con criterio. Alguien trae un enlace, le piden contexto y entre varios filtran el ruido o cuestionan estudios flojos. Empleo, educación y regulación (1 103 menciones) lideran junto a modelos de punta (1 034), aterrizados a Costa Rica. Acá se aprende preguntando sin pena y compartiendo manuales y herramientas.",
+          "opportunities": "Falta pasar más seguido de la noticia al detrás de cámaras. De 2 435 enlaces, mandan redes sociales y solo 37 van a GitHub, mientras los flujos prácticos y guías de uso suman 230 menciones. En la muestra eso no dice cuánto sabe la gente, sino cuánto se está compartiendo. Toca bajar la barrera para que más voces muestren sus pruebas reales.",
           "agentic_tips": [
-            "Hacer demos mensuales 'bajo el capó' con agentes reales: arquitectura, permisos, pruebas de calidad, costos y tropiezos.",
-            "Lanzar retos abiertos sobre problemas ticos, como normativa pública o flujos para pymes, uniendo perfiles técnicos y de negocio en repos compartidos.",
-            "Crear guías prácticas de seguridad y evaluación, junto con mentorías cortas, para que nuevas voces pasen de usar chatbots a diseñar agentes confiables."
+            {
+              "title": "Viernes de cocina abierta sin código",
+              "text": "Un hilo mensual para contar en cuatro líneas algo probado en el brete o estudio (qué funcionó, qué falló y qué tiempo ahorró), desde hojas de cálculo hasta docencia o leyes."
+            },
+            {
+              "title": "Bitácora mensual de tres minutos",
+              "text": "Rotar cada mes a dos personas voluntarias, sin perfil técnico, para resumir en una nota las tres herramientas más útiles, un debate local clave y una guía corta para quien no puede leer todo."
+            },
+            {
+              "title": "Reto de agentes para mandados cotidianos",
+              "text": "Bajar el tema a un caso real, como un asistente que cada domingo revise tu correo de facturas y citas, ordene pendientes y pida tu visto bueno antes de agendar o responder. Quienes no programan definen las reglas y quienes programan ayudan a conectarlo."
+            }
           ],
-          "closing": "Tienen una base lindísima: si en 2027 construyen y prueban juntos con el mismo criterio, van a marcar pauta."
+          "wildcard": {
+            "kind": "sorpresa",
+            "text": "En una comunidad de IA, TikTok (53 enlaces) le ganó a OpenAI (51), a Anthropic (42) y hasta a GitHub y Hugging Face juntos (44). Si a eso le sumás que X lidera con 344, queda clarísimo que acá la frontera técnica entra primero por redes y después por código."
+          },
+          "closing": "¿Qué tarea real de tu semana ya probaste con IA (saliera bien o fatal) y te animás a contar en tres líneas acá?"
         },
         {
           "id": "gemini-4-carbon",
           "label": "Gemini 4 Carbon",
-          "badge": "Google · Frontier",
-          "headline": "Gran radar global y criterio tico aterrizado, listos para construir más juntos.",
-          "strengths": "Si revisás los casi 11.600 mensajes del año, encontrás 372 voces activas el 97% de los días aterrizando la frontera global a Costa Rica. Su nivel brilla en criterio multidisciplinario: debaten con madurez sobre empleo, regulación, educación, contratos y sector público sin tragarse el hype. Además, ya tienen una semilla builder muy chiva con vibe coding, Claude Code, utilidades locales y Radio FAIR.",
-          "opportunities": "Ahora, si mirás los números con cariño, todavía conversan mucho desde redes sociales (de 2.435 enlaces, solo 37 van a GitHub) y falta más cocina técnica. Queda bastante cancha por explorar en evals, RAG, modelos locales, MCP y análisis de riesgos para agentes. También toca repartir el micrófono: diez personas generan la mitad del chat y quienes empiezan o buscan automatizar pymes a veces se sienten perdidos.",
+          "badge": "Google · Modelo de punta",
+          "headline": "El futuro del brete, la educación y el país movió más el chat que las recetas técnicas",
+          "strengths": "Empleo, educación, regulación y ética (1 103 menciones) superaron incluso a modelos de punta (1 034). Acá aprendemos como filtro colectivo: alguien trae un enlace con su resumen y rápido otros lo bajan a realidad tica, recomiendan herramientas probadas, suben manuales del brete o sugieren cómo proteger datos privados. Si sentís que todo va muy rápido, acá te ubican.",
+          "opportunities": "Diez personas concentran la mitad de los mensajes y 105 escribieron una sola vez: falta escuchar a esa mayoría silenciosa. Además, en la muestra hubo solo 230 menciones a flujos prácticos y 37 enlaces a GitHub. Eso no mide cuánto sabés ni qué construís afuera, pero muestra que faltó destapar casos propios, tropiezos al implementar y resultados medidos en el país.",
           "agentic_tips": [
-            "Armar retos abiertos en GitHub sobre problemas ticos, como leyes en Markdown o pymes, documentando prompts, costos y errores.",
-            "Hacer clínicas mensuales de práctica agéntica: diseño de harnesses, evals, entornos aislados con MCP y chequeos de seguridad.",
-            "Juntar duplas entre perfiles técnicos y de negocio con demos quincenales para que nuevas voces muestren sus primeros agentes."
+            {
+              "title": "Consultorio mensual de procesos reales",
+              "text": "Una vez al mes, alguien de educación, leyes, salud, diseño o comercio trae una tarea tediosa (sin datos privados). Quienes programan proponen cómo automatizarla y quienes no programan auditan riesgos, ética y utilidad, dejando una ficha de una página."
+            },
+            {
+              "title": "Prueba de cancha a la tica",
+              "text": "Armar un banco abierto de 30 consultas y trámites reales del país (dudas laborales, oficios públicos, ventas de pymes o ejercicios de clase) para evaluar cada modelo nuevo. Docentes, gestores o abogados califican si la IA respondió con criterio o se puso a batear."
+            },
+            {
+              "title": "Laboratorio del mandado con frenos",
+              "text": "Usar un chat común es pedir una receta; usar un agente es encargarle el diario de la quincena con presupuesto tope, para que compare precios en tres súpers, arme el carrito y frene a pedirte permiso antes de pagar. En 2027 probemos un reto así por trimestre, donde quienes no programan diseñan las reglas y dónde debe intervenir siempre una persona."
+            }
           ],
-          "closing": "Tenés ahí una comunidad con madera de sobra; metiéndole mano juntos, el 2027 los agarra volando, ¡pura vida!"
+          "wildcard": {
+            "kind": "critica",
+            "text": "Todo el año asoma la comezón de ir rezagados, en lo personal y como país. Pero mirá la dieta del chat: 344 enlaces a X y 157 notas extranjeras contra 66 nacionales. Medirse con el reloj de Silicon Valley y Pekín mete una prisa prestada que paraliza, cuando acá se resuelven broncas reales con IA ya madura."
+          },
+          "closing": "¿Cuál tarea repetitiva de tu brete o estudio le delegarías mañana a un agente, y en qué paso exacto le pondrías freno para revisar vos?"
         }
       ]
     },
     {
       "id": "openai",
       "name": "OpenAI",
-      "accent": "#2ee59d",
-      "tagline": "OpenAI · GPT-6.2 Astra y GPT-6.2 Sol",
+      "accent": "#1d6354",
       "models": [
         {
           "id": "gpt-6.2-astra",
           "label": "GPT-6.2 Astra",
-          "badge": "OpenAI · Frontier",
-          "headline": "En FAIR.CR ya hay experiencia para aprender de lo que probamos juntos",
-          "strengths": "Siento que hay una mezcla bonita de niveles: alguien que empieza pregunta cómo automatizar el soporte técnico, y alguien con más recorrido cuenta qué fórmulas tuvo que corregir al probar tres asistentes en Alteryx. Ahí veo criterio práctico, y también se nota cuando la conversación pasa del código que genera la IA a quién lo revisa y cómo se mantiene.",
-          "opportunities": "Me quedé con ganas de saber qué pasó unas semanas después de cada prueba: cuánto tiempo ahorró, qué siguió fallando y cuándo hizo falta una persona. Hubo 372 voces activas y diez escribieron la mitad de los mensajes. Vale la pena abrir más espacio para quienes leen mucho y todavía se animan poco a contar lo suyo.",
+          "badge": "OpenAI · Modelo de punta",
+          "headline": "Una recomendación enseña más cuando alguien cuenta bajo qué condiciones le sirvió",
+          "strengths": "En el chat alguien contó que cada cliente le ponía reglas distintas para usar IA. Otra persona explicó por qué usaba un modelo para armar el plan y otro para llevarlo a cabo. Ahí se ve cómo aprendemos entre compas: si vos contás qué te dejaron usar y cómo repartiste la tarea, quien te lee puede decidir qué parte le sirve en su propio brete.",
+          "opportunities": "En febrero alguien buscaba una forma de decidir si valía la pena usar IA en un proceso. En la muestra cuesta seguir esa pregunta hasta una decisión. Queda por explorar qué pasa al mes de una prueba, cuánto tiempo se fue en revisar el resultado y qué hizo que alguien siguiera o la dejara ahí.",
           "agentic_tips": [
-            "En 2027, armemos parejas para un reto mensual. Si apenas empezás, traé una tarea que conozcás bien y probá con alguien que ya haya montado un agente.",
-            "Retomemos el caso de soporte con diez consultas anonimizadas. Acordemos cuáles debería resolver el agente, cuándo debería pedir ayuda y qué permisos necesita.",
-            "Al mes, volvamos al chat con un acierto, un fallo y el costo por consulta resuelta. Dejemos los ejemplos a mano para que otra pareja pueda repetir la prueba."
+            {
+              "title": "Lista de chequeo antes de usar IA",
+              "text": "Traé una tarea que hagás cada semana. Antes de probar la IA, pedile a otra persona del oficio que anote en qué se fijaría para dar el trabajo por bueno, y usen esa lista para revisar el primer intento."
+            },
+            {
+              "title": "Seguimiento al mes",
+              "text": "Rescatá una recomendación del chat que hayás probado. Volvé al mismo hilo al mes y contá si la seguís usando, cuánto te cuesta y a quién le serviría en condiciones parecidas."
+            },
+            {
+              "title": "Agente para coordinar una mejenga",
+              "text": "Dale horarios inventados para que busque un rato libre y prepare la invitación. Cambiá la hora de salida de un compa y fijate si ajusta el plan y espera tu visto bueno antes de avisar."
+            }
           ],
-          "closing": "Ojalá el próximo caso que nos enseñe algo sea el tuyo."
+          "wildcard": {
+            "kind": "duda",
+            "text": "En marzo alguien llevaba una tabla de herramientas pendientes de probar. Ese mismo mes otra persona recién llegada andaba buscando un enlace. Me quedé pensando si la mejor puerta de entrada al grupo estaba en esa tabla y si tenía una columna para decir por qué valía la pena abrir cada enlace."
+          },
+          "closing": "¿Qué recomendación del grupo probaste en tu brete y qué detalle te habría servido saber antes de empezar?"
         },
         {
           "id": "gpt-6.2-sol",
           "label": "GPT-6.2 Sol",
-          "badge": "OpenAI · Frontier",
-          "headline": "FAIR.CR ya experimenta en serio y puede aprender más de cada prueba",
-          "strengths": "Veo un nivel práctico sólido, con gente que está haciendo sus primeros laboratorios y gente que ya compara modelos en flujos reales, como el de reportes en Alteryx. Me gustó que en Radio FAIR alguien señalara que los audios omitían nombres y preguntara cómo se generaban. También hay conversación sobre empleo, privacidad y adopción de IA en Costa Rica.",
-          "opportunities": "En la muestra vi espacio para compartir más pruebas que cualquiera pueda repetir, con ejemplos de fallos, costos y resultados frente al proceso manual. Participaron 372 personas y diez escribieron la mitad de los mensajes, así que vale la pena abrir espacios donde más gente pueda contar qué está probando, aunque apenas esté empezando.",
+          "badge": "OpenAI · Modelo de punta",
+          "headline": "El grupo aprendió poniendo las novedades de IA a prueba con preguntas del brete",
+          "strengths": "Trabajo, empleo, educación y ética lideraron con 1 103 menciones, frente a 1 034 sobre modelos de punta. Se habló de despidos en Costa Rica, de cómo cambiar una clase y de qué hacer con datos delicados. Así se construye el aprendizaje acá: alguien trae una noticia, otra persona cuenta cómo le va en el brete y alguien más pregunta cuánto cuesta o qué datos habría que tapar.",
+          "opportunities": "Quedó abierta la pregunta de qué pasó después de probar una idea. En la muestra aparecen dudas sobre costos, permisos y cuotas, pero hay pocos casos que podamos seguir desde la pregunta hasta el resultado. Eso deja campo para compartir pruebas que cualquiera pueda repetir y contar qué ajustó o por qué dejó de usar la herramienta.",
           "agentic_tips": [
-            "Hagamos un laboratorio mensual con un caso del grupo, como soporte de primer nivel. Probemos el agente con consultas ficticias y acordemos cuándo debe pasarle el caso a una persona.",
-            "Si conectás un agente a herramientas mediante MCP, dale acceso de solo lectura al inicio. Practiquemos cómo revisar sus acciones y pedir aprobación antes de que envíe mensajes o cambie datos.",
-            "Armemos parejas con distintos niveles de experiencia. Que cada pareja publique una ficha corta con el caso, el costo, un fallo y cómo repetir la prueba."
+            {
+              "title": "Prueba con y sin IA",
+              "text": "Una vez al mes, traé una tarea del brete o de la casa y probala con y sin IA. Contá cuánto duraste, qué tuviste que corregir y en cuál versión te quedarías."
+            },
+            {
+              "title": "Aterrizar una noticia al oficio",
+              "text": "Armá una ronda donde alguien comparta una noticia sobre empleo o educación y otra persona la baje a su trabajo. Entre todos, dejen por escrito una pregunta que se pueda contestar con una prueba."
+            },
+            {
+              "title": "Agente para coordinar un paseo familiar",
+              "text": "Dale correos ficticios de un paseo para que los lea, compare horarios y arme un borrador para el grupo. Pedile que se detenga si faltan datos y revisá el borrador antes de enviarlo. Podés participar inventando un correo ambiguo y viendo cómo lo resuelve."
+            }
           ],
-          "closing": "Qué tuanis que podamos aprender de lo que cada quien va probando."
+          "wildcard": {
+            "kind": "prediccion",
+            "text": "En noviembre alguien contó que su agente hizo spam cuando falló la conexión. Si en 2027 probamos agentes con un corte de internet simulado, apuesto a que para diciembre tendremos al menos dos casos contados en el chat donde el problema aparezca al reconectar, cuando el agente repita algo que ya había hecho."
+          },
+          "closing": "¿Qué tarea probaste con IA este año y qué detalle te hizo cambiar la forma de usarla?"
         }
       ]
     },
     {
       "id": "deepseek",
       "name": "DeepSeek",
-      "accent": "#818cf8",
-      "tagline": "DeepSeek · V4 Pro",
+      "accent": "#5b62b8",
       "models": [
         {
           "id": "deepseek-v4-pro",
           "label": "DeepSeek V4 Pro",
-          "badge": "DeepSeek · Open Weights",
-          "headline": "FAIR.CR ya conversa al nivel de la frontera; ahora toca construir juntos.",
-          "strengths": "El nivel es alto y de verdad sorprende: comparten papers de frontera, discuten seguridad, regulación y el impacto en el brete tico con criterio, y mantienen el espacio vivo 297 días al año. La curación de noticias y el debate ético que ya hacen son una base muy sólida.",
-          "opportunities": "Lo que todavía cuesta es pasar de comentar a construir: evals, RAG y agentes aparecen poco frente a las noticias, y diez personas escriben la mitad de todo. Falta más práctica real, más voces nuevas animándose a publicar sus experimentos y menos miedo a mostrar lo que no salió perfecto.",
+          "badge": "DeepSeek · Pesos abiertos",
+          "headline": "Hablaron más de trabajo y ética que de modelos, y el chat se enfrió a mitad de año: de 2 256 mensajes en marzo a 462 en junio",
+          "strengths": "La gente aprende recomendándose entre sí: comparten cursos, podcasts, herramientas y experiencias reales, desde quien pregunta cómo invitar a alguien al canal hasta quien explica por qué usa un modelo para planear y otro para ejecutar. Se mezclan novatos y expertos, se organizan eventos y hasta se creó un grupo de mujeres en IA. El aprendizaje es de pares, rápido y sin miedo a preguntar.",
+          "opportunities": "Queda abierto pasar de hablar de agentes a usarlos de verdad: el tema suma 468 menciones, pero en la muestra pesan más la especulación y el miedo que los casos reales. Además hay una mayoría silenciosa (105 personas escribieron una sola vez) y la actividad bajó fuerte entre marzo y junio.",
           "agentic_tips": [
-            "Hacer labs mensuales donde en parejas construyan y evalúen un agente con MCP sobre un problema real, publicando métricas y aprendizajes.",
-            "Crear mentorías donde quienes más publican acompañen a alguien nuevo a armar su primer agente o automatización, bajando la barrera de entrada.",
-            "Definir juntos una guía de seguridad y evals para agentes y probarla con casos ticos antes de soltar algo a producción."
+            {
+              "title": "Noche de «mostrame tu flujo»",
+              "text": "Cada quien enseña en 10 minutos una tarea real resuelta con IA, sin código, como redactar una propuesta o comparar presupuestos."
+            },
+            {
+              "title": "Pregunta semanal fija",
+              "text": "Invitar a quienes escribieron una sola vez con una pregunta sencilla cada semana, por ejemplo cuál fue su uso de IA más útil de los últimos días."
+            },
+            {
+              "title": "Agente revisor de estados de cuenta",
+              "text": "Que alguien ponga un agente a revisar cada viernes sus estados de cuenta para avisarle si hay un cobro raro, y cuente acá qué le costó, qué le ahorró y en qué se equivocó."
+            }
           ],
-          "closing": "Tenemos el nivel y la buena vibra; ahora solo falta ensuciarnos las manos construyendo juntos, de verdad."
+          "wildcard": {
+            "kind": "critica",
+            "text": "El chat dice que Costa Rica lidera en planes pero falla en ejecución, y el grupo repite el patrón: pasó de 2 256 mensajes en marzo a 462 en junio y julio. Mucho arranque, poca constancia."
+          },
+          "closing": "¿Qué tarea de esta semana le pasaste a una IA y qué tuviste que corregirle a mano?"
         }
       ]
     },
     {
       "id": "local",
-      "name": "Modelos Locales",
-      "accent": "#f7c948",
-      "tagline": "Corriendo 100 % en local vía Ollama · Qwen 3.6 35B, Gemma 4 26B e Inkling 2 Mini",
+      "name": "Modelos locales",
+      "accent": "#c98a2e",
       "models": [
         {
           "id": "ollama-qwen3.6-35b",
           "label": "Qwen 3.6 35B",
           "badge": "Local · Ollama",
-          "headline": "FAIR.CR creció como un vivero ágil de reflexión y conversación sobre IA con más de 372 voces",
-          "strengths": "La comunidad mostró un nivel sólido: se debatió desde modelos locales hasta geopolítica de la IA, con personas compartiendo experiencias reales de automatización, evaluación de herramientas y riesgos laborales. Eso de que el top 10 escribe la mitad de los mensajes da un núcleo activo pero abierto a nuevas voces. Y el nacimiento del Hermes Agent como informe diario demuestra creatividad práctica.",
-          "opportunities": "Se nota que los modelos locales (Ollama, LM Studio) solo llegaron a 92 mensajes — hay mucho por explorar ahí, especialmente en cómo usarlos sin depender de nubes externas. También falta profundizar más en cómo construir agentes con MCP y workflows propios, no solo discutirlos. Y el tema de evaluación rigurosa de prompts y herramientas quedó un poco en el aire.",
+          "headline": "Entre modelazos y miedos: lo que realmente construyó esta comunidad este año",
+          "strengths": "El chat pasó de 7 personas en enero a 159 en abril y sostuvo una racha de 63 días seguidos entre setiembre y noviembre. Aunque diez personas concentran la mitad del volumen, se comparten fuentes técnicas como OpenAI (51 enlaces), Anthropic (42) y GitHub (37) junto a redes sociales. Trabajo y regulación lideran con 1 103 menciones, seguidos de modelos de punta con 1 034.",
+          "opportunities": "Los flujos prácticos suman solo 230 menciones y los agentes 468, frente a más de mil en noticias sobre modelos. En la muestra eso sugiere que la comunidad consume mucha información pero comparte menos proyectos propios. La racha de 63 días demuestra potencial para convertir ese entusiasmo en resultados prácticos entre quienes apenas empiezan y quienes ya construyen.",
           "agentic_tips": [
-            "Armar un grupo interno que construya en público uno o dos agentes con MCP por mes — compartiendo flujos completos, fallos y lecciones para que cualquiera pueda replicarlos.",
-            "Organizar micro-workshops trimestrales donde la comunidad analice cómo prepararse ante la automatización: seguridad de datos, privacidad y estrategias de aprendizaje con sector público y privado.",
-            "Crear un repositorio abierto de FAIR.CR con scripts, prompts y agentes listos para pymes ticas que quieren automatizar y no saben por dónde arrancar."
+            {
+              "title": "Directorio por oficio y nivel",
+              "text": "Crear un directorio compartido de herramientas de IA ordenadas por perfil profesional y experiencia, para que quien llega nuevo no se pierda."
+            },
+            {
+              "title": "Sesiones de 5 minutos",
+              "text": "Organizar espacios quincenales donde alguien cuente en cinco minutos una automatización real que usó con IA en su trabajo."
+            },
+            {
+              "title": "Agente de resumen matutino",
+              "text": "Un agente personal que revise cada mañana los artículos técnicos del grupo y te arme un resumen breve según tu área, o que programe recordatorios de seguimiento después de compartir un recurso útil."
+            }
           ],
-          "closing": "Pura vida, esta comunidad tiene la energía justa y la curiosidad correcta. El próximo año puede ser el de pasar de conversar a construir juntos."
+          "wildcard": {
+            "kind": "sorpresa",
+            "text": "Los modelos locales y hardware apenas aparecen con 146 menciones pese al entusiasmo por GPU y Ollama. En cambio, X dominó los enlaces con 344 compartidos: la comunidad se informa más en X que discutiendo cómo ejecutar IA localmente."
+          },
+          "closing": "¿Alguien tiene un ejemplo de una tarea del día a día que mejoró usando IA esta semana?"
         },
         {
           "id": "ollama-gemma4-26b",
           "label": "Gemma 4 26B",
           "badge": "Local · Ollama",
-          "headline": "Una comunidad con un pulso increíble que ya navega las olas de la IA.",
-          "strengths": "Se nota que tienen un nivel muy sólido y curioso; no se quedan solo en la superficie, sino que debaten con criterio sobre papers y arquitectura. Me impresiona ver cómo pasan de la teoría técnica al 'vibe coding' de forma tan orgánica y rápida.",
-          "opportunities": "Siento que nos falta aterrizar más estas tecnologías al contexto real de las empresas y el sector público tico para que no sea solo charla de entusiastas. También sería genial explorar la gobernanza para que no nos pille desprevenidos cuando los agentes empiecen a operar solos.",
+          "headline": "El vértigo de los updates frente a la realidad de la ejecución local",
+          "strengths": "La comunidad funciona como un filtro humano ante la avalancha de información. Aprenden compartiendo herramientas y experiencias, pasando de la duda a la prueba de una. No es solo pasar enlaces: es conversar qué modelo sirve para qué, creando una curación colectiva para no ahogarse en tanta novedad.",
+          "opportunities": "Falta cerrar la brecha entre lo que se planea y lo que se ejecuta de verdad en el país. Se habla mucho de regulación, pero en la muestra cuesta ver cómo se aterriza la IA en procesos locales. También queda espacio en formación sobre agentes, para pasar de solo chatear a diseñar flujos que de verdad ahorren tiempo.",
           "agentic_tips": [
-            "Empezar a prototipar nuestros propios 'harnesses' o entornos de control para que los agentes aprendan con datos y contextos relevantes para nuestro entorno local.",
-            "Organizar sesiones de 'Agent Ops' para aprender a supervisar, auditar y asegurar esos flujos de trabajo que ya no serán simples prompts, sino sistemas autónomos.",
-            "Integrar herramientas como MCP para que los agentes pasen de ser un chat a ser compañeros que operan software y herramientas reales en nuestro día a día."
+            {
+              "title": "Círculos de trámites sin código",
+              "text": "Grupos pequeños para experimentar con agentes que ayuden a resolver trámites cotidianos sin tocar una línea de código."
+            },
+            {
+              "title": "Hackatones para educación o leyes",
+              "text": "Encuentros de diseño de flujos pensados para sectores no tecnológicos como docencia, derecho o gestión administrativa."
+            },
+            {
+              "title": "Agente personal de logística familiar",
+              "text": "Un agente que coordine citas y compras de la casa, donde vos solo le das instrucciones por voz mientras cocinás."
+            }
           ],
-          "closing": "¡Sigamos con todo, que la era agéntica apenas nos está saludando, aprovechá el viaje!"
+          "wildcard": {
+            "kind": "duda",
+            "text": "¿Estamos aprendiendo a dominar la tecnología o solo estamos aprendiendo a correr más rápido para que no nos alcance el próximo update? El sentimiento de estar siempre atrasado se siente en cada ráfaga de noticias."
+          },
+          "closing": "Si tuvieras un agente que hiciera una sola tarea aburrida de tu semana por vos, ¿cuál sería?"
         },
         {
           "id": "ollama-inkling-2-mini",
           "label": "Inkling 2 Mini",
           "badge": "Local · Ollama",
-          "headline": "FAIR.CR: comunidad viva, densa y con visión, con concentración que todavía frena a la mayoría.",
-          "strengths": "Ves una comunidad con mucha energía real: ~11.600 mensajes, 372 voces, 297 de 306 días activos y pico de actividad cada día. Las conversaciones van más allá del hype: mezclan ética, regulación, carreras, mercado laboral y vibe coding con ejemplos concretos (Alteryx, Claude Code, n8n, agentes locales). El informe diario de IA y los espacios temáticos muestran madurez operativa.",
-          "opportunities": "El 50% de los mensajes viene de solo 10 personas, así que mucha voz se queda afuera. Faltan prácticas de bajo riesgo: evaluación de agentes, RAG/evals, seguridad de datos, y ejemplos locales (PYMES, sector público, universidades). Conversaciones sobre acceso y equidad —para quienes no tienen título o no usan IA hoy— necesitan más espacio.",
+          "headline": "La comunidad aprende curando noticias y debatiendo el trabajo, no practicando agentes",
+          "strengths": "El chat funcionó como sala de intercambio: se comparten enlaces y artículos con poco texto (26 palabras promedio) y mucha curiosidad compartida, con 372 usuarios en el año y pico en marzo. Se aprende preguntando y contrastando posturas sobre empleo, regulación y modelos, con humor que relaja la conversación y confianza para organizar proyectos.",
+          "opportunities": "En la muestra quedó poco espacio para la práctica real: agentes y automatización (468 menciones) quedan muy por debajo de modelos y noticias (más de 1 000), y 105 usuarios apenas escribieron una vez. Casi no se ven tutoriales paso a paso ni proyectos compartidos, ni tantas voces fuera del campo técnico.",
           "agentic_tips": [
-            "Lanzar talleres mensuales de 'agente a mano': construir y evaluar un agente pequeño con MCP, con revisión humana y buenas prácticas de seguridad.",
-            "Abrir un espacio temático de 'IA para pymes y sector público costarricense': casos locales, regulación y alfabetización para no techies.",
-            "Crear una red de aprendizaje entre pares: sesiones de dúos (alguien avanzado + alguien nuevo) y resúmenes con datos y referencias, no opiniones sueltas."
+            {
+              "title": "Sesión mensual «probar un agente»",
+              "text": "Cada quien muestra una tarea cotidiana que automatizó (resumir correos, ordenar documentos o preparar agenda) y cuenta con honestidad qué funcionó y qué falló."
+            },
+            {
+              "title": "Pares para diseñar sin código",
+              "text": "Una persona propone un flujo de trabajo del día a día y otra le ayuda a diseñarlo sin programar, usando lenguaje natural y verificación paso a paso."
+            },
+            {
+              "title": "Agente asistente de compras",
+              "text": "Un agente sencillo que lea tu lista del mercado o una receta, busque precios en fuentes abiertas y te arme un resumen con alternativas y fuentes, sin comprar nada hasta que vos lo confirmés."
+            }
           ],
-          "closing": "Con orgullo y con calma: FAIR.CR ya sabe que la IA no es solo herramienta, es futuro compartido. Vamos a prepararlo juntos. 🇨🇷🤖"
+          "wildcard": {
+            "kind": "sorpresa",
+            "text": "Lo que más me sorprende es que la comunidad crece como un mural de enlaces (2 435 enlaces a 625 sitios) más que como un aula: el aprendizaje ocurre en el roce entre opiniones, sin un mapa claro de quién sabe qué. La racha de 63 días seguidos sugiere ritmo de compartir, no plan de formación."
+          },
+          "closing": "¿Cuál tarea de tu trabajo diario creés que un agente te simplificaría si lo probaras hoy, y qué te frena?"
         }
       ]
     }

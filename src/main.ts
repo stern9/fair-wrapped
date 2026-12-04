@@ -3,13 +3,13 @@ import "./styles.css";
 import { track, trackSlideOnce } from "./analytics";
 import { buildConcentrationChart, buildHeatmapChart, buildMonthlyChart } from "./charts";
 import {
-  animateCount,
+  booksEquivalentPhrase,
   fmtDayShort,
   fmtDec,
+  fmtGeneratedDate,
   fmtInt,
   fmtPct,
   h,
-  monthFull,
   monthNameOnly,
   safeColorHex,
   safeHttpUrl,
@@ -36,6 +36,7 @@ interface AppState {
   openStickerPackId: string | null;
   showSpamStickers: boolean;
   mediaScope: MediaScopeFilter;
+  rtShowAnalysis: boolean;
 }
 
 const SLIDE_LABELS = [
@@ -47,7 +48,7 @@ const SLIDE_LABELS = [
   "Stickers",
   "Formatos",
   "Participación",
-  "Mesa de IA",
+  "Puntos de vista",
   "Compartir",
 ] as const;
 
@@ -125,6 +126,63 @@ function whatsappIcon(): SVGSVGElement {
   );
 }
 
+// Íconos monocromáticos de 16×16 para las pills de familias. Heredan el color con currentColor.
+const CLAUDE_RAYS = Array.from({ length: 12 }, (_, i) => {
+  const a = ((i * 30 - 90) * Math.PI) / 180;
+  const r2 = i % 3 === 0 ? 7.1 : i % 2 === 0 ? 6 : 6.5;
+  const pt = (r: number): string => `${(8 + r * Math.cos(a)).toFixed(2)} ${(8 + r * Math.sin(a)).toFixed(2)}`;
+  return `M${pt(1.5)}L${pt(r2)}`;
+}).join("");
+
+function familyIcon(famId: string): SVGSVGElement | null {
+  const shapes: SVGElement[] = [];
+  if (famId === "claude") {
+    // Destello de rayos finos
+    shapes.push(svgEl("path", { d: CLAUDE_RAYS, fill: "none", stroke: "currentColor", "stroke-width": 1.15, "stroke-linecap": "round" }));
+  } else if (famId === "gemini") {
+    // Estrella cóncava de cuatro puntas
+    shapes.push(svgEl("path", { d: "M8 .6C8 4.7 11.3 8 15.4 8 11.3 8 8 11.3 8 15.4 8 11.3 4.7 8 .6 8 4.7 8 8 4.7 8 .6Z" }));
+  } else if (famId === "openai") {
+    // Flor hexagonal de seis pétalos entrelazados
+    for (let k = 0; k < 6; k += 1) {
+      shapes.push(svgEl("ellipse", {
+        cx: 8, cy: 4.7, rx: 2.3, ry: 3,
+        fill: "none", stroke: "currentColor", "stroke-width": 1.15,
+        transform: `rotate(${k * 60} 8 8)`,
+      }));
+    }
+  } else if (famId === "deepseek") {
+    // Ballena estilizada
+    shapes.push(svgEl("path", {
+      "fill-rule": "evenodd",
+      d: "M1 9.4C1 6.3 3.7 4.6 6.9 4.6c2.4 0 4.3 1.1 5.2 2.8.5-.8.6-1.8.2-2.8-.9-.1-1.7-.7-2-1.6 1-.3 2-.1 2.7.6.5-.8 1.4-1.2 2.4-1-.1 1-.7 1.8-1.5 2.1.5 1.9.2 4.3-1.3 6.1-1.4 1.6-3.6 2.4-6 2.4C3.5 13.2 1 11.9 1 9.4ZM5 8.7a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z",
+    }));
+  } else if (famId === "local") {
+    // Chip con pines
+    shapes.push(svgEl("path", {
+      "fill-rule": "evenodd",
+      d: "M4.6 3h6.8A1.6 1.6 0 0 1 13 4.6v6.8a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 11.4V4.6A1.6 1.6 0 0 1 4.6 3Zm.3 1.4a.5.5 0 0 0-.5.5v6.2a.5.5 0 0 0 .5.5h6.2a.5.5 0 0 0 .5-.5V4.9a.5.5 0 0 0-.5-.5ZM6.2 6.2h3.6v3.6H6.2Z",
+    }));
+    for (const pos of [5.2, 9.6]) {
+      for (const edge of [0.8, 13.5]) {
+        shapes.push(svgEl("rect", { x: pos, y: edge, width: 1.2, height: 1.7, rx: 0.5 }));
+        shapes.push(svgEl("rect", { x: edge, y: pos, width: 1.7, height: 1.2, rx: 0.5 }));
+      }
+    }
+  } else {
+    return null;
+  }
+  return svgEl("svg", { class: "fam-icon", width: 16, height: 16, viewBox: "0 0 16 16", fill: "currentColor", "aria-hidden": "true", focusable: "false" }, ...shapes);
+}
+
+const WILDCARD_LABELS: Record<string, string> = {
+  prediccion: "Predicción para 2027",
+  critica: "Crítica incómoda",
+  sorpresa: "Lo que me sorprendió",
+  apodo: "Apodo para el grupo",
+  duda: "Una duda",
+};
+
 let toastTimer: number | null = null;
 function showToast(msg: string): void {
   document.querySelector(".toast")?.remove();
@@ -134,18 +192,35 @@ function showToast(msg: string): void {
   toastTimer = window.setTimeout(() => el.remove(), 2800);
 }
 
+let pngBusy = false;
 async function handleDownloadPng(
   data: WrappedData,
   ch: WrappedChannel,
   roundtable: RoundtableData | null,
-  source: "hero" | "outro",
+  source: "outro",
+  btn: HTMLButtonElement | null,
 ): Promise<void> {
+  // Evita doble tap mientras se genera el PNG o está abierta la hoja de compartir.
+  if (pngBusy) return;
+  pngBusy = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.setAttribute("aria-busy", "true");
+  }
   try {
     const outcome = await downloadSummaryPng(data, ch, roundtable);
-    track("share_image", { outcome, source });
-    showToast(outcome === "shared" ? "Imagen lista para compartir." : "Imagen descargada.");
+    if (outcome !== "cancelled") {
+      track("share_image", { outcome, source });
+      showToast(outcome === "shared" ? "Imagen lista para compartir." : "Imagen descargada.");
+    }
   } catch (err) {
     showToast(err instanceof Error ? err.message : "No se pudo crear la imagen.");
+  } finally {
+    pngBusy = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.removeAttribute("aria-busy");
+    }
   }
 }
 
@@ -175,12 +250,23 @@ function formatDateRange(start: string, end: string): string {
   return a === b ? a : `${a} a ${b}`;
 }
 
+function formatHour12(hour: number): string {
+  const period = hour < 12 ? "a. m." : "p. m.";
+  const h12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${h12}:00 ${period}`;
+}
+
+function formatHourRange12(hour: number): string {
+  const period = hour < 12 ? "a. m." : "p. m.";
+  const h12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${h12}:00 a ${h12}:59 ${period}`;
+}
+
 function buildQuiz(
   tag: string,
   question: string,
   options: Array<{ id: string; label: string }>,
   onPick: (id: string) => void,
-  onSkip: () => void,
 ): HTMLElement {
   return h("div", { class: "quiz-stage" },
     h("div", { class: "quiz-pill" }, tag),
@@ -190,7 +276,6 @@ function buildQuiz(
         h("button", { class: "quiz-opt", type: "button", onclick: () => onPick(opt.id) }, opt.label),
       ),
     ),
-    h("button", { class: "quiz-skip", type: "button", onclick: onSkip }, "Ver la respuesta →"),
   );
 }
 
@@ -200,43 +285,39 @@ function renderHero(
   goNext: () => void,
   rerender: (focusKey?: string) => void,
 ): HTMLElement {
-  const t = ch.totals;
-  const activePct = t.conversation_days ? fmtPct(t.active_days / t.conversation_days) : "—";
-  const mBig = h("div", { class: "big num" }, fmtInt(t.participant_messages));
-  const aBig = h("div", { class: "big num" }, fmtInt(t.active_authors));
-  const dBig = h("div", { class: "big num" }, fmtInt(t.active_days));
-  const lBig = h("div", { class: "big num" }, fmtInt(t.total_links));
-
-  requestAnimationFrame(() => {
-    animateCount(mBig, t.participant_messages);
-    animateCount(aBig, t.active_authors);
-    animateCount(dBig, t.active_days);
-    animateCount(lBig, t.total_links);
-  });
-
   const suffix = titleSuffix(st.data);
   const name = st.data.community.trim().toLowerCase();
   const dot = name.indexOf(".");
 
-  return h("section", { class: slideClass(st, 0), css: slideEnterStyle(st) },
+  // Adelantos sin cifras del año: la portada abre el apetito, los números se descubren adentro.
+  const modelCount = st.roundtable?.families.reduce((sum, f) => sum + f.models.length, 0) ?? 0;
+  const teasers = [
+    "El mes más activo y dos adivinanzas",
+    "Los stickers y enlaces más compartidos",
+    modelCount > 0
+      ? `Qué dijeron ${fmtInt(modelCount)} modelos de IA de nosotros`
+      : "Qué dijeron los modelos de IA de nosotros",
+  ];
+
+  return h("section", { class: slideClass(st, 0, "slide-cover"), css: slideEnterStyle(st) },
     heroRibbon(),
     h("div", { class: "hero-meta" },
-      h("span", { class: "pill hi" }, ch.label),
-      h("span", { class: "pill" }, ch.period_span),
+      h("p", { class: "hero-eyebrow" }, `${ch.label} · ${ch.period_span}`),
       st.data.channels.length > 1
-        ? st.data.channels.map((c, idx) =>
-            h("button", {
-              type: "button",
-              class: `filter-pill${idx === st.channelIndex ? " on" : ""}`,
-              "aria-pressed": idx === st.channelIndex ? "true" : "false",
-              "data-focus-key": `ch-${idx}`,
-              onclick: () => {
-                st.channelIndex = idx;
-                st.revealed = { month: false, domain: false };
-                st.quizPick = { month: null, domain: null };
-                rerender(`ch-${idx}`);
-              },
-            }, c.label))
+        ? h("div", { class: "hero-channels", role: "group", "aria-label": "Canal" },
+            st.data.channels.map((c, idx) =>
+              h("button", {
+                type: "button",
+                class: `filter-pill${idx === st.channelIndex ? " on" : ""}`,
+                "aria-pressed": idx === st.channelIndex ? "true" : "false",
+                "data-focus-key": `ch-${idx}`,
+                onclick: () => {
+                  st.channelIndex = idx;
+                  st.revealed = { month: false, domain: false };
+                  st.quizPick = { month: null, domain: null };
+                  rerender(`ch-${idx}`);
+                },
+              }, c.label)))
         : null,
     ),
     suffix != null
@@ -247,15 +328,10 @@ function renderHero(
           suffix ? h("span", { class: "sub-yr" }, suffix) : null)
       : h("h1", { class: "hero-title", tabindex: "-1", "data-slide-heading": "true" }, st.data.title),
     h("p", { class: "slide-lead" }, st.data.subtitle),
-    h("div", { class: "hero-stats" },
-      h("div", { class: "stat-tile" }, mBig, h("div", { class: "lbl" }, "Mensajes"), h("div", { class: "sub" }, `${fmtDec(ch.averages.per_day)} por día`)),
-      h("div", { class: "stat-tile" }, aBig, h("div", { class: "lbl" }, "Usuarios activos"), h("div", { class: "sub" }, "Escribieron este año")),
-      h("div", { class: "stat-tile" }, dBig, h("div", { class: "lbl" }, "Días con mensajes"), h("div", { class: "sub" }, `${activePct} de los días`)),
-      h("div", { class: "stat-tile" }, lBig, h("div", { class: "lbl" }, "Enlaces"), h("div", { class: "sub" }, `${fmtInt(t.distinct_domains)} sitios distintos`)),
-    ),
+    h("ul", { class: "hero-teasers", "aria-label": "Lo que vas a encontrar" },
+      teasers.map((text) => h("li", { class: "pill" }, text))),
     h("div", { class: "hero-actions" },
       h("button", { class: "btn-primary", type: "button", onclick: goNext }, "Empezar →"),
-      h("button", { class: "btn-ghost", type: "button", onclick: () => { void handleDownloadPng(st.data, ch, st.roundtable, "hero"); } }, "Compartir imagen"),
     ),
   );
 }
@@ -284,11 +360,6 @@ function renderPulse(st: AppState, ch: WrappedChannel, rerender: (focusKey?: str
           track("quiz_answer", { quiz: "month", correct: id === correct.month, skipped: false });
           rerender("slide-heading", true);
         },
-        () => {
-          st.revealed.month = true;
-          track("quiz_answer", { quiz: "month", correct: false, skipped: true });
-          rerender("slide-heading", true);
-        },
       ),
     );
   }
@@ -304,7 +375,7 @@ function renderPulse(st: AppState, ch: WrappedChannel, rerender: (focusKey?: str
     boxes.push(["Racha más larga", `${fmtInt(ch.longest_streak.days)} días seguidos`, formatDateRange(ch.longest_streak.start, ch.longest_streak.end)]);
   }
   if (ch.averages.per_day != null) {
-    boxes.push(["Promedio diario", `${fmtDec(ch.averages.per_day)} por día`, `${fmtInt(ch.totals.silent_days)} días sin mensajes`]);
+    boxes.push(["Promedio diario", `${fmtDec(ch.averages.per_day)} mensajes`, `${fmtInt(ch.totals.silent_days)} días sin mensajes`]);
   }
 
   const peakMonthName = correct ? monthNameOnly(correct.month) : null;
@@ -312,7 +383,7 @@ function renderPulse(st: AppState, ch: WrappedChannel, rerender: (focusKey?: str
     ? h("div", { class: "quiz-feedback", role: "status", "aria-live": "polite" },
         st.quizPick.month === correct.month
           ? `¡Correcto! ${peakMonthName} fue el mes de más actividad, con ${fmtInt(correct.messages)} mensajes.`
-          : `Elegiste ${monthFull(st.quizPick.month)}. La respuesta era ${peakMonthName?.toLowerCase()}, con ${fmtInt(correct.messages)} mensajes.`)
+          : `Elegiste ${monthNameOnly(st.quizPick.month).toLowerCase()}. La respuesta era ${peakMonthName?.toLowerCase()}, con ${fmtInt(correct.messages)} mensajes.`)
     : null;
 
   return h("section", { class: slideClass(st, 1), css: slideEnterStyle(st) },
@@ -336,18 +407,17 @@ function renderSchedule(st: AppState, ch: WrappedChannel): HTMLElement {
   const peakDp = [...ch.dayparts].sort((a, b) => b.messages - a.messages)[0];
   const boxes: Array<[string, string, string]> = [];
   if (ch.peak_weekday) {
-    boxes.push(["Día más activo", ch.peak_weekday.label, `${fmtInt(ch.peak_weekday.messages)} mensajes (${fmtPct(ch.peak_weekday.share)})`]);
+    boxes.push(["Día de la semana más activo", ch.peak_weekday.label, `${fmtInt(ch.peak_weekday.messages)} mensajes (${fmtPct(ch.peak_weekday.share)})`]);
   }
   if (ch.averages.peak_hour != null) {
-    const hr = String(ch.averages.peak_hour).padStart(2, "0");
-    boxes.push(["Hora más activa", `${hr}:00 a ${hr}:59`, `${fmtInt(ch.averages.peak_hour_messages)} mensajes · ${fmtDec(ch.averages.peak_hour_per_day)} por día`]);
+    boxes.push(["Hora más activa", formatHourRange12(ch.averages.peak_hour), `${fmtInt(ch.averages.peak_hour_messages)} mensajes · ${fmtDec(ch.averages.peak_hour_per_day)} por día`]);
   }
   if (peakDp && peakDp.messages > 0) {
     boxes.push(["Parte del día más activa", peakDp.label, `${peakDp.span} (${fmtPct(peakDp.share)})`]);
   }
 
   const peakTitle = ch.averages.peak_hour != null
-    ? `La hora más activa: ${String(ch.averages.peak_hour).padStart(2, "0")}:00`
+    ? `La hora más activa: ${formatHour12(ch.averages.peak_hour)}`
     : "A qué hora se escribe más";
 
   return h("section", { class: slideClass(st, 2), css: slideEnterStyle(st) },
@@ -387,11 +457,6 @@ function renderSources(st: AppState, ch: WrappedChannel, rerender: (focusKey?: s
           st.quizPick.domain = id;
           st.revealed.domain = true;
           track("quiz_answer", { quiz: "domain", correct: id === topDom.domain, skipped: false });
-          rerender("slide-heading", true);
-        },
-        () => {
-          st.revealed.domain = true;
-          track("quiz_answer", { quiz: "domain", correct: false, skipped: true });
           rerender("slide-heading", true);
         },
       ),
@@ -463,7 +528,8 @@ function renderMediaAndEcosystem(st: AppState, ch: WrappedChannel, rerender: (fo
   const eco = ch.link_ecosystem ?? [];
   const mo = ch.media_outlets;
   const aiDoms = ch.ai_tech_domains ?? [];
-  const totalEco = eco.reduce((acc, item) => acc + item.links, 0) || 1;
+  const ecoLinks = eco.reduce((acc, item) => acc + item.links, 0);
+  const totalEco = ecoLinks || 1;
 
   const list = !mo
     ? []
@@ -480,7 +546,7 @@ function renderMediaAndEcosystem(st: AppState, ch: WrappedChannel, rerender: (fo
     h("div", { class: "kicker" }, "Medios e IA"),
     h("h2", { class: "slide-title", tabindex: "-1", "data-slide-heading": "true" },
       mo && mo.total_links > 0
-        ? `${fmtInt(mo.distinct_outlets)} medios de prensa y sitios de IA`
+        ? `${fmtInt(mo.distinct_outlets)} medios de prensa distintos`
         : "Medios y sitios de IA"),
     h("p", { class: "slide-lead" },
       mo && mo.total_links > 0
@@ -500,6 +566,10 @@ function renderMediaAndEcosystem(st: AppState, ch: WrappedChannel, rerender: (fo
               h("div", { class: "eco-item" },
                 h("span", { class: `eco-dot ${e.key}`, "aria-hidden": "true" }),
                 h("div", null, h("b", { class: "num" }, `${fmtInt(e.links)} · ${fmtPct(e.share)}`), h("span", null, e.label))))),
+          ecoLinks > 0 && ecoLinks !== ch.totals.total_links
+            ? h("p", { class: "eco-note" },
+                `El gráfico y sus porcentajes cubren los ${fmtInt(ecoLinks)} enlaces con dominio clasificado, de los ${fmtInt(ch.totals.total_links)} enlaces compartidos en total.`)
+            : null,
         ]
       : null,
     mo && mo.total_links > 0
@@ -601,10 +671,6 @@ function renderStickers(st: AppState, ch: WrappedChannel, rerender: (focusKey?: 
               h("div", { class: "sticker-frame" },
                 safeSrc ? h("img", { src: assetUrl(safeSrc), alt: `Sticker #${idx + 1}` }) : h("span", { class: "sticker-sub" }, "Sin imagen")),
               h("div", { class: "sticker-times num" }, `${fmtInt(it.times)} veces`),
-              ch.include_authors && it.senders.length
-                ? h("div", { class: "sticker-sub" }, it.senders.slice(0, 2).map((s) => `${s.label} (${fmtInt(s.times)})`).join(", "))
-                : null,
-              h("div", { class: "sticker-sub" }, formatDateRange(it.first_day, it.last_day)),
               hasPack && it.pack
                 ? h("button", {
                     type: "button",
@@ -629,7 +695,6 @@ function renderStickers(st: AppState, ch: WrappedChannel, rerender: (focusKey?: 
               return h("div", { class: "sticker-mini" },
                 subSrc ? h("img", { src: assetUrl(subSrc), alt: `Sticker del pack #${si + 1}`, loading: "lazy" }) : null,
                 h("b", { class: "num" }, `${fmtInt(sub.times)} veces`),
-                h("small", null, formatDateRange(sub.first_day, sub.last_day)),
               );
             })),
         )
@@ -641,14 +706,13 @@ function renderStickers(st: AppState, ch: WrappedChannel, rerender: (focusKey?: 
             return h("div", { class: "sticker-mini" },
               safeSrc ? h("img", { src: assetUrl(safeSrc), alt: `Sticker #${idx + 4}`, loading: "lazy" }) : null,
               h("b", { class: "num" }, `#${idx + 4} · ${fmtInt(it.times)} veces`),
-              h("small", null, fmtDayShort(it.first_day)),
             );
           }))
       : null,
     spam && spam.items.length > 0
       ? [
           h("p", { class: "spam-note" },
-            `Nota: no contamos ${fmtInt(spam.total_times)} envíos repetidos de una sola cuenta (${spam.count} stickers del mismo pack) porque eran spam. `,
+            `Nota: dejamos fuera del ranking una ráfaga de ${fmtInt(spam.total_times)} envíos en un solo día (${spam.count} stickers del mismo pack, desde una misma cuenta) para que el conteo refleje lo que usó todo el grupo. `,
             h("button", {
               type: "button",
               class: "spam-link",
@@ -668,7 +732,6 @@ function renderStickers(st: AppState, ch: WrappedChannel, rerender: (focusKey?: 
                     return h("div", { class: "sticker-mini" },
                       subSrc ? h("img", { src: assetUrl(subSrc), alt: `Sticker no contado #${si + 1}`, loading: "lazy" }) : null,
                       h("b", { class: "num" }, `${fmtInt(sub.times)} veces`),
-                      h("small", null, formatDateRange(sub.first_day, sub.last_day)),
                     );
                   })),
               )
@@ -694,27 +757,42 @@ function renderStickers(st: AppState, ch: WrappedChannel, rerender: (focusKey?: 
 }
 
 function renderFormats(st: AppState, ch: WrappedChannel): HTMLElement {
-  const approxNovels = ch.words.total_words >= 40_000
-    ? ` · unas ${fmtDec(ch.words.total_words / 75_000, 1)} novelas`
-    : "";
+  const booksNote = booksEquivalentPhrase(ch.words.total_words);
+  const totalMsgs = Math.max(1, ch.totals.participant_messages);
+  const textShare = ch.totals.messages_with_text / totalMsgs;
+  const linkShare = ch.totals.messages_with_links / totalMsgs;
+  const lead = textShare >= 0.85 && textShare <= 0.94 && linkShare >= 0.17 && linkShare <= 0.23
+    ? "Casi 9 de cada 10 mensajes llevaron texto y 1 de cada 5 incluía un enlace."
+    : `${fmtPct(textShare)} de los mensajes llevaron texto y ${fmtPct(linkShare)} incluían un enlace.`;
 
   return h("section", { class: slideClass(st, 6), css: slideEnterStyle(st) },
     h("div", { class: "kicker" }, "Formatos"),
     h("h2", { class: "slide-title", tabindex: "-1", "data-slide-heading": "true" }, "Cómo nos comunicamos"),
-    h("p", { class: "slide-lead" }, "Además de texto, el grupo compartió enlaces, fotos, audios y stickers."),
+    h("p", { class: "slide-lead" }, lead),
     h("div", { class: "highlights" },
       h("div", { class: "hi-box" },
         h("div", { class: "tag" }, "Palabras escritas"),
         h("div", { class: "val num" }, fmtInt(ch.words.total_words)),
-        h("div", { class: "det" }, `En ${fmtInt(ch.words.text_messages)} mensajes con texto${approxNovels}`)),
+        booksNote ? h("div", { class: "det" }, `${booksNote}.`) : null),
       h("div", { class: "hi-box" },
-        h("div", { class: "tag" }, "Palabras por mensaje"),
-        h("div", { class: "val num" }, `${fmtDec(ch.words.avg_words)} palabras`),
-        h("div", { class: "det" }, "Promedio en mensajes con texto")),
+        h("div", { class: "tag" }, "Promedio por mensaje con texto"),
+        h("div", { class: "val num" }, `${fmtDec(ch.words.avg_words)} palabras`)),
     ),
     h("div", { class: "format-grid" },
-      ch.formats.filter((f) => f.count > 0).map((f) =>
-        h("div", { class: "fmt-chip" }, h("div", { class: "v num" }, fmtInt(f.count)), h("div", { class: "l" }, f.label)))),
+      ch.formats.filter((f) => f.count > 0).map((f) => {
+        const share = Math.min(1, f.count / totalMsgs);
+        const showPct = share >= 0.005;
+        return h("div", { class: "fmt-chip" },
+          h("div", { class: "fmt-top" },
+            h("div", { class: "v num" }, fmtInt(f.count)),
+            showPct ? h("span", { class: "fmt-pct num" }, fmtPct(share)) : null,
+          ),
+          h("div", { class: "l" }, f.label),
+          h("div", { class: "fmt-bar", "aria-hidden": "true" },
+            h("div", { class: "fmt-bar-fill", css: { width: `${Math.max(2, Math.round(share * 100))}%` } })),
+        );
+      })),
+    h("p", { class: "fmt-note" }, "Un mismo mensaje puede contar en más de un formato, por ejemplo texto con enlace."),
   );
 }
 
@@ -723,6 +801,31 @@ function renderVoices(st: AppState, ch: WrappedChannel): HTMLElement {
     const top3 = ch.authors.slice(0, 3);
     const rest = ch.authors.slice(3);
     const mx = ch.authors[0]?.messages ?? 1;
+
+    const voiceBoxes: Array<[string, string, string]> = [];
+    const singles = ch.totals.single_message_authors;
+    voiceBoxes.push([
+      "Escribieron en 2026",
+      `${fmtInt(ch.totals.active_authors)} usuarios`,
+      singles != null && singles > 0
+        ? `${fmtInt(singles)} dejaron un solo mensaje, y con eso bastó para ser parte del año.`
+        : "Cada mensaje, aunque fuera uno solo, fue parte del año.",
+    ]);
+    const conc = ch.concentration;
+    const halfRank = conc.half_rank;
+    const halfShare = halfRank == null
+      ? null
+      : halfRank === conc.top10.n
+        ? conc.top10.share
+        : conc.curve.find((pt) => pt.rank === halfRank)?.share ?? null;
+    if (halfRank != null && halfShare != null) {
+      voiceBoxes.push([
+        "La mitad del chat",
+        `${fmtInt(halfRank)} personas`,
+        `Concentran el ${fmtPct(halfShare)} de los mensajes. Hay campo de sobra para sumarte.`,
+      ]);
+    }
+
     return h("section", { class: slideClass(st, 7), css: slideEnterStyle(st) },
       h("div", { class: "kicker" }, "Participación"),
       h("h2", { class: "slide-title", tabindex: "-1", "data-slide-heading": "true" }, "Quiénes enviaron más mensajes"),
@@ -735,9 +838,16 @@ function renderVoices(st: AppState, ch: WrappedChannel): HTMLElement {
             h("div", { class: "cnt num" }, fmtInt(a.messages)),
             h("div", { class: "meta num" }, `${fmtPct(a.share)} · ${fmtInt(a.active_days)} días activos`),
           ))),
+      voiceBoxes.length
+        ? h("div", { class: "highlights" },
+            voiceBoxes.map(([tag, val, det]) =>
+              h("div", { class: "hi-box" }, h("div", { class: "tag" }, tag), h("div", { class: "val num" }, val), h("div", { class: "det" }, det))))
+        : null,
+      h("p", { class: "reader-note" },
+        "Y si vos sos de quienes leen sin escribir, también sos parte de esto. Cuando querás, el chat está abierto."),
       rest.length
         ? [
-            h("div", { class: "subhead" }, "Top 10 con más mensajes"),
+            h("div", { class: "subhead" }, `Del puesto 4 al ${3 + rest.length}`),
             h("div", { class: "bars" },
               rest.map((a, i) =>
                 h("div", { class: "bar-row" },
@@ -777,7 +887,7 @@ function renderRoundtable(st: AppState, rerender: (focusKey?: string) => void): 
   const families = rt?.families.filter((f) => f.models.length > 0) ?? [];
   if (!rt || !families.length) {
     return h("section", { class: slideClass(st, 8), css: slideEnterStyle(st) },
-      h("div", { class: "kicker" }, "Mesa de IA"),
+      h("div", { class: "kicker" }, "Puntos de vista"),
       h("h2", { class: "slide-title", tabindex: "-1", "data-slide-heading": "true" }, "Qué dicen los modelos sobre FAIR.CR"),
       h("div", { class: "empty" }, "Las respuestas de los modelos todavía no están disponibles."),
     );
@@ -873,19 +983,20 @@ function renderRoundtable(st: AppState, rerender: (focusKey?: string) => void): 
         h("summary", null, `La pregunta que recibieron los ${totalModels} modelos`),
         h("blockquote", null, rt.prompt),
         h("p", { class: "prompt-note" },
-          "Donde la pregunta dice «histórico seudonimizado», se refiere a los conteos y la muestra con códigos en lugar de nombres. Los modelos no recibieron el chat completo."),
+          "Donde la pregunta dice «histórico seudonimizado», se refiere a los conteos y la muestra con códigos en lugar de nombres. Los modelos no recibieron el chat completo. También recibieron las mismas instrucciones de formato y extensión para responder."),
         h("button", { type: "button", class: "btn-mini", onclick: () => { void copyPrompt(); } }, "Copiar la pregunta"),
       ),
     ),
   );
 
   const cleanHeadline = activeModel.headline.replace(/\.$/, "");
+  const wildcardText = activeModel.wildcard?.text?.trim() ?? "";
 
   return h("section", { class: slideClass(st, 8), css: slideEnterStyle(st) },
-    h("div", { class: "kicker" }, `Mesa de IA · ${families.length} familias`),
-    h("h2", { class: "slide-title", tabindex: "-1", "data-slide-heading": "true" }, "¿Cómo ven los modelos a FAIR.CR rumbo a los agentes de IA?"),
+    h("div", { class: "kicker" }, "Puntos de vista · diferentes modelos"),
+    h("h2", { class: "slide-title", tabindex: "-1", "data-slide-heading": "true" }, "¿Cómo ven los modelos a FAIR.CR rumbo a un 2027 cargado de IA?"),
     h("p", { class: "slide-lead" },
-      `Les hicimos exactamente la misma pregunta a ${totalModels} modelos de ${families.length} familias, incluidos modelos locales, usando los números del año y una muestra sin nombres reales.`),
+      `Les hicimos exactamente la misma pregunta a ${totalModels} modelos de ${families.length} familias, incluidos modelos locales, usando los números del año y una muestra sin nombres reales. Es la lectura de cada modelo, no la postura de FAIR.`),
     howItWorks,
     rt.consensus.length
       ? h("div", { class: "consensus-box" },
@@ -916,7 +1027,7 @@ function renderRoundtable(st: AppState, rerender: (focusKey?: string) => void): 
               if (nextFam) selectFamily(nextFam.id);
             }
           },
-        }, fam.name);
+        }, familyIcon(fam.id), fam.name);
       })),
     activeFam.models.length > 1
       ? h("div", { class: "model-subtabs", role: "group", "aria-label": `Modelos de ${activeFam.name}` },
@@ -939,13 +1050,35 @@ function renderRoundtable(st: AppState, rerender: (focusKey?: string) => void): 
         h("span", { class: "rt-badge" }, activeModel.badge),
       ),
       h("p", { class: "rt-quote" }, `«${cleanHeadline}»`),
-      h("div", { class: "rt-cols" },
-        h("div", { class: "rt-block" }, h("h4", null, "Lo que el grupo ya hace bien"), h("p", null, activeModel.strengths)),
-        h("div", { class: "rt-block opp" }, h("h4", null, "Lo que podría mejorar"), h("p", null, activeModel.opportunities)),
-      ),
+      wildcardText
+        ? h("div", { class: "rt-wildcard" },
+            h("h4", null, WILDCARD_LABELS[activeModel.wildcard?.kind ?? ""] ?? "Mirada libre"),
+            h("p", null, wildcardText))
+        : null,
+      h("button", {
+        type: "button",
+        class: "rt-toggle",
+        "aria-expanded": st.rtShowAnalysis ? "true" : "false",
+        "data-focus-key": "rt-analysis-toggle",
+        onclick: () => {
+          st.rtShowAnalysis = !st.rtShowAnalysis;
+          rerender("rt-analysis-toggle");
+        },
+      }, st.rtShowAnalysis ? "Ocultar análisis completo ▴" : "Leer análisis completo (qué se ve y qué quedó abierto) ▾"),
+      st.rtShowAnalysis
+        ? h("div", { class: "rt-cols" },
+            h("div", { class: "rt-block" }, h("h4", null, "Lo que se ve en el chat"), h("p", null, activeModel.strengths)),
+            h("div", { class: "rt-block opp" }, h("h4", null, "Lo que quedó abierto"), h("p", null, activeModel.opportunities)),
+          )
+        : null,
       h("div", null,
-        h("div", { class: "subhead", css: { "margin-top": "4px" } }, "Consejos para 2027 con agentes de IA"),
-        h("ol", { class: "rt-tips" }, activeModel.agentic_tips.map((tip) => h("li", null, tip))),
+        h("div", { class: "subhead", css: { "margin-top": "4px" } }, "Ideas para un 2027 cargado de IA"),
+        h("ol", { class: "rt-tips" }, activeModel.agentic_tips.map((tip) =>
+          typeof tip === "string"
+            ? h("li", null, tip)
+            : h("li", null,
+                tip.title ? h("strong", { class: "rt-tip-title" }, `${tip.title}. `) : null,
+                tip.text))),
       ),
       h("p", { class: "rt-closing" }, activeModel.closing),
       totalModels > 1
@@ -965,13 +1098,15 @@ function renderOutro(st: AppState, ch: WrappedChannel): HTMLElement {
   const cta = st.data.cta;
   const waHref = safeHttpUrl(cta.whatsapp_url);
   const siteHref = safeHttpUrl(cta.site_url);
+  // Si el sitio es fair.cr, el botón lleva directo a la página de cómo participar.
+  const joinHref = siteHref && /^https?:\/\/(www\.)?fair\.cr\/?$/.test(siteHref) ? "https://fair.cr/actuar" : siteHref;
 
   return h("section", { class: slideClass(st, 9), css: slideEnterStyle(st) },
     h("div", { class: "kicker" }, "Compartir"),
     h("h2", { class: "slide-title", tabindex: "-1", "data-slide-heading": "true" }, "Llevate el resumen del grupo"),
     h("p", { class: "slide-lead" }, "Compartí la imagen resumen en WhatsApp o con alguien interesado en inteligencia artificial en Costa Rica."),
     h("div", { class: "hero-actions" },
-      h("button", { class: "btn-primary", type: "button", onclick: () => { void handleDownloadPng(st.data, ch, st.roundtable, "outro"); } }, "Compartir imagen"),
+      h("button", { class: "btn-primary", type: "button", onclick: (ev: Event) => { void handleDownloadPng(st.data, ch, st.roundtable, "outro", ev.currentTarget as HTMLButtonElement); } }, "Compartir imagen"),
     ),
     h("div", { class: "cta-box" },
       h("h3", null, cta.headline),
@@ -987,24 +1122,23 @@ function renderOutro(st: AppState, ch: WrappedChannel): HTMLElement {
               onclick: () => track("cta_click", { target: "whatsapp" }),
             }, whatsappIcon(), "Unirme a la comunidad")
           : null,
-        siteHref
+        joinHref
           ? h("a", {
               class: "btn-ghost",
-              href: siteHref,
+              href: joinHref,
               target: "_blank",
               rel: "noopener noreferrer",
               onclick: () => track("cta_click", { target: "fair_cr" }),
-            }, "Visitar fair.cr ↗")
+            }, "Ver cómo participar en fair.cr ↗")
           : null,
       ),
     ),
     h("ul", { class: "limits" },
       h("li", null, "Todos los números se calcularon en local con Community Lens, sin IA. Este sitio no guarda mensajes del chat, teléfonos ni enlaces privados."),
-      h("li", null, "En la sección de Mesa de IA podés ver qué recibieron los modelos y leer la pregunta exacta que les hicimos."),
-      h("li", null, "Usamos PostHog para medir de forma anónima cómo se usa este sitio, sin cookies ni direcciones IP."),
+      h("li", null, "En la sección de Puntos de vista podés ver qué recibieron los modelos y leer la pregunta exacta que les hicimos."),
     ),
     h("div", { class: "foot-meta" },
-      h("span", null, `${st.data.community} · ${ch.label} · ${st.data.generated_at}`),
+      h("span", null, `${st.data.community} · ${ch.label} · ${fmtGeneratedDate(st.data.generated_at, ch.timezone)}`),
       h("span", { class: "repo-links" },
         h("a", { href: COMMUNITY_LENS_REPO, target: "_blank", rel: "noopener noreferrer" }, "Repo Community Lens ↗"),
         h("a", { href: WRAPPED_SITE_REPO, target: "_blank", rel: "noopener noreferrer" }, "Repo de este sitio ↗"),
@@ -1054,6 +1188,12 @@ function mountApp(root: HTMLElement, st: AppState): void {
       go(st.slideIndex + 1);
     };
 
+    const isCover = st.slideIndex === 0;
+    const isLastSlide = st.slideIndex === SLIDE_LABELS.length - 1;
+    // En el último paso no hay "siguiente": el CTA principal devuelve al inicio.
+    const forwardLabel = pendingQuizOnCurrent ? "Ver respuesta" : isLastSlide ? "Volver al inicio" : "Sección siguiente";
+    const onForward = isLastSlide && !pendingQuizOnCurrent ? () => go(0) : goForward;
+
     const brandSuffix = titleSuffix(st.data);
     const progressStrip = h("div", { class: "progress-strip", "aria-hidden": "true" },
       SLIDE_LABELS.map((_, idx) =>
@@ -1068,20 +1208,21 @@ function mountApp(root: HTMLElement, st: AppState): void {
         ),
         h("div", { class: "topbar-controls" },
           h("span", { class: "top-step num", "aria-hidden": "true" }, `${st.slideIndex + 1}/${SLIDE_LABELS.length}`),
-          h("button", {
-            type: "button",
-            class: "top-nav-btn",
-            "aria-label": "Sección anterior",
-            disabled: st.slideIndex === 0,
-            onclick: () => go(st.slideIndex - 1),
-          }, "‹"),
-          h("button", {
-            type: "button",
-            class: "top-nav-btn next",
-            "aria-label": pendingQuizOnCurrent ? "Ver respuesta" : "Sección siguiente",
-            disabled: !pendingQuizOnCurrent && st.slideIndex === SLIDE_LABELS.length - 1,
-            onclick: goForward,
-          }, "›"),
+          // En la portada el único CTA es «Empezar»: sin flechas arriba ni barra inferior.
+          isCover ? null : [
+            h("button", {
+              type: "button",
+              class: "top-nav-btn",
+              "aria-label": "Sección anterior",
+              onclick: () => go(st.slideIndex - 1),
+            }, "‹"),
+            h("button", {
+              type: "button",
+              class: "top-nav-btn next",
+              "aria-label": forwardLabel,
+              onclick: onForward,
+            }, isLastSlide && !pendingQuizOnCurrent ? "↺" : "›"),
+          ],
         ),
       ),
       progressStrip,
@@ -1102,25 +1243,23 @@ function mountApp(root: HTMLElement, st: AppState): void {
       }
     };
 
-    const stage = h("main", { class: "stage" }, renderSlide(st.slideIndex));
+    const stage = h("main", { class: isCover ? "stage stage-cover" : "stage" }, renderSlide(st.slideIndex));
 
-    const storyNav = h("nav", { class: "story-nav", "aria-label": "Navegación entre secciones" },
+    const storyNav = isCover ? null : h("nav", { class: "story-nav", "aria-label": "Navegación entre secciones" },
       h("div", { class: "story-nav-inner" },
         h("button", {
           type: "button",
           class: "nav-btn",
           "aria-label": "Sección anterior",
-          disabled: st.slideIndex === 0,
           onclick: () => go(st.slideIndex - 1),
         }, "‹ Anterior"),
         h("span", { class: "story-counter" }, `${SLIDE_LABELS[st.slideIndex]} · ${st.slideIndex + 1} de ${SLIDE_LABELS.length}`),
         h("button", {
           type: "button",
           class: "nav-btn next",
-          "aria-label": pendingQuizOnCurrent ? "Ver respuesta" : "Sección siguiente",
-          disabled: !pendingQuizOnCurrent && st.slideIndex === SLIDE_LABELS.length - 1,
-          onclick: goForward,
-        }, pendingQuizOnCurrent ? "Ver respuesta ›" : "Siguiente ›"),
+          "aria-label": forwardLabel,
+          onclick: onForward,
+        }, pendingQuizOnCurrent ? "Ver respuesta ›" : isLastSlide ? "↺ Volver al inicio" : "Siguiente ›"),
       ),
     );
 
@@ -1131,11 +1270,13 @@ function mountApp(root: HTMLElement, st: AppState): void {
     );
 
     root.replaceChildren(shell);
+    // En móvil la pestaña de familia activa nunca debe quedar fuera de la fila deslizable.
+    root.querySelector(".fam-tab.on")?.scrollIntoView({ inline: "nearest", block: "nearest" });
     trackSlideOnce(st.slideIndex, SLIDE_LABELS[st.slideIndex] ?? String(st.slideIndex));
 
     if (resetScroll) {
       window.scrollTo({ top: 0, behavior: "auto" });
-    } else if (prevScrollY > 0) {
+    } else {
       window.scrollTo({ top: prevScrollY, behavior: "auto" });
     }
 
@@ -1143,6 +1284,10 @@ function mountApp(root: HTMLElement, st: AppState): void {
       root.querySelector<HTMLElement>("[data-slide-heading='true']")?.focus({ preventScroll: true });
     } else if (focusKey) {
       root.querySelector<HTMLElement>(`[data-focus-key="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
+    }
+    if (focusKey === "next-model-btn") {
+      // El modelo siguiente se lee desde el inicio de su tarjeta.
+      root.querySelector("#rt-panel")?.scrollIntoView({ block: "start", behavior: "auto" });
     }
   };
 
@@ -1267,6 +1412,7 @@ async function boot(): Promise<void> {
       openStickerPackId: null,
       showSpamStickers: false,
       mediaScope: "all",
+      rtShowAnalysis: typeof window !== "undefined" ? window.innerWidth > 720 : true,
     };
     mountApp(root, state);
   } catch (err) {

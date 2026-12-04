@@ -6,6 +6,14 @@ import type { WrappedChannel } from "./types";
 const HEAT_RAMP = ["#eef2f6", "#bedaf7", "#6fb0ea", "#2d71b2", "#12124e"] as const;
 const AXIS_TEXT = "#5f6470";
 
+// En pantallas angostas el SVG conserva un ancho mínimo legible y se desliza dentro de la hoja.
+function scrollWrap(svg: SVGSVGElement): HTMLElement[] {
+  return [
+    h("div", { class: "chart-scroll" }, svg),
+    h("p", { class: "chart-scroll-hint", "aria-hidden": "true" }, "Deslizá hacia los lados para ver todo el gráfico."),
+  ];
+}
+
 export function buildMonthlyChart(ch: WrappedChannel): HTMLElement {
   const monthly = ch.monthly;
   if (!monthly.length) {
@@ -90,7 +98,7 @@ export function buildMonthlyChart(ch: WrappedChannel): HTMLElement {
     }, `${monthShort(m.month)}${m.partial ? "*" : ""}`));
   });
 
-  wrap.append(svg, tip);
+  wrap.append(...scrollWrap(svg), tip);
   if (monthly.some((m) => m.partial)) {
     wrap.append(h("p", { class: "chart-note" },
       "* Las barras rayadas son meses incompletos, por eso no compiten por el máximo."));
@@ -189,7 +197,7 @@ export function buildHeatmapChart(ch: WrappedChannel): HTMLElement {
     ),
   );
 
-  wrap.append(svg, tip, dayTable);
+  wrap.append(...scrollWrap(svg), tip, dayTable);
   return wrap;
 }
 

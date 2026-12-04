@@ -2,11 +2,11 @@
   "schema_version": 1,
   "community": "FAIR.CR",
   "title": "FAIR.CR Wrapped 2026",
-  "subtitle": "Comunidad abierta de inteligencia artificial en Costa Rica",
+  "subtitle": "El chat general de FAIR, iniciativa costarricense de IA responsable",
   "generated_at": "2026-12-03 02:20 UTC",
   "cta": {
     "headline": "Unite a la comunidad de WhatsApp",
-    "body": "Somos una comunidad abierta en Costa Rica donde compartimos lo que aprendemos, recursos y proyectos reales con inteligencia artificial.",
+    "body": "Un grupo abierto donde gente de muchas profesiones conversa, pregunta y aprende sobre IA. En fair.cr está el resto del trabajo.",
     "whatsapp_url": "https://chat.whatsapp.com/DxEzxrQiSiq8Oyifn1LDaB",
     "site_url": "https://fair.cr"
   },
@@ -26,6 +26,7 @@
         "flagged_for_review": 33,
         "messages_with_text": 10304,
         "active_authors": 372,
+        "single_message_authors": 105,
         "author_labels": 372,
         "attributed_messages": 11591,
         "active_days": 297,
@@ -3831,40 +3832,16 @@
           "count": 2303
         },
         {
-          "label": "Fotos e imágenes",
-          "count": 81
+          "label": "Fotos, videos, audios y archivos",
+          "count": 1264
         },
         {
-          "label": "Stickers (incl. 80 repetidos)",
-          "count": 314
-        },
-        {
-          "label": "Videos",
-          "count": 4
-        },
-        {
-          "label": "Audios y notas de voz",
-          "count": 28
-        },
-        {
-          "label": "GIFs",
-          "count": 3
-        },
-        {
-          "label": "Documentos",
-          "count": 11
-        },
-        {
-          "label": "Archivos adjuntos",
-          "count": 1137
+          "label": "Stickers",
+          "count": 234
         },
         {
           "label": "Encuestas",
           "count": 8
-        },
-        {
-          "label": "Editados",
-          "count": 652
         },
         {
           "label": "Eliminados",
@@ -3981,9 +3958,9 @@
         },
         {
           "kicker": "Más stickers enviados",
-          "label": "Daniel López",
-          "value": "41 stickers",
-          "rule": "Cuenta todos los stickers enviados en el grupo."
+          "label": "Daniel López y Estef",
+          "value": "41 stickers cada uno",
+          "rule": "Empate entre quienes más stickers enviaron en 2026 (excluye los 80 envíos repetidos en ráfaga)."
         },
         {
           "kicker": "Más mensajes de madrugada",

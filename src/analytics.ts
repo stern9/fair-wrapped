@@ -7,8 +7,7 @@ export type TrackEventName =
   | "quiz_answer"
   | "share_image"
   | "cta_click"
-  | "roundtable_model"
-  | "view_mode";
+  | "roundtable_model";
 
 export type TrackProps = Record<string, string | number | boolean>;
 

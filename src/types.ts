@@ -28,6 +28,7 @@ export interface WrappedChannel {
     flagged_for_review: number;
     messages_with_text: number;
     active_authors: number;
+    single_message_authors?: number;
     author_labels: number;
     attributed_messages: number;
     active_days: number;
@@ -150,6 +151,8 @@ export interface WrappedChannel {
   awards: Array<{ kicker: string; label: string; value: string; rule: string }>;
 }
 
+export type RoundtableTip = string | { title?: string; text: string };
+
 export interface RoundtableModelResponse {
   id: string;
   label: string;
@@ -157,7 +160,8 @@ export interface RoundtableModelResponse {
   headline: string;
   strengths: string;
   opportunities: string;
-  agentic_tips: string[];
+  agentic_tips: RoundtableTip[];
+  wildcard?: { kind: "prediccion" | "critica" | "sorpresa" | "apodo" | "duda" | string; text: string };
   closing: string;
 }
 

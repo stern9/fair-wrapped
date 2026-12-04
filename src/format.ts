@@ -53,6 +53,32 @@ export function fmtDayShort(iso: string): string {
   return `${Number(parts[2])} ${MONTHS_SHORT[m] ?? parts[1]}`;
 }
 
+export function booksEquivalentPhrase(totalWords: number): string | null {
+  if (totalWords < 52_500) return null;
+  const books = totalWords / 70_000;
+  const whole = Math.floor(books);
+  const frac = books - whole;
+  if (frac >= 0.75) {
+    const target = whole + 1;
+    return target === 1 ? "Con eso pudimos escribir casi 1 libro" : `Con eso pudimos escribir casi ${fmtInt(target)} libros`;
+  }
+  return whole === 1 ? "Con eso pudimos escribir más de 1 libro" : `Con eso pudimos escribir más de ${fmtInt(whole)} libros`;
+}
+
+// Convierte "2026-12-03 02:20 UTC" (o ISO) en "2 de diciembre de 2026" según la zona horaria del grupo.
+export function fmtGeneratedDate(raw: string, timeZone = "America/Costa_Rica"): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(raw.trim());
+  if (!m) return raw;
+  const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] ?? 12), Number(m[5] ?? 0)));
+  if (Number.isNaN(date.getTime())) return raw;
+  const opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" };
+  try {
+    return new Intl.DateTimeFormat("es-CR", { ...opts, timeZone }).format(date);
+  } catch {
+    return new Intl.DateTimeFormat("es-CR", { ...opts, timeZone: "UTC" }).format(date);
+  }
+}
+
 export function safeHttpUrl(url: string): string | null {
   return url.startsWith("https://") || url.startsWith("http://") ? url : null;
 }
@@ -128,19 +154,4 @@ export function svgEl<K extends keyof SVGElementTagNameMap>(
     el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
   }
   return el;
-}
-
-export function animateCount(el: HTMLElement, target: number, durationMs = 720): void {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || target <= 0) {
-    el.textContent = fmtInt(target);
-    return;
-  }
-  const start = performance.now();
-  const step = (now: number): void => {
-    const t = Math.min(1, (now - start) / durationMs);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = fmtInt(Math.round(target * eased));
-    if (t < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
 }

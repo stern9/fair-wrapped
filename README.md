@@ -9,8 +9,8 @@ Todas las estadísticas se generan localmente con **[Community Lens](https://git
 - **Pulso y horario del año**: mensajes por mes, día récord, racha más larga y mapa de calor por día y hora.
 - **Fuentes, prensa y ecosistema IA**: dominios más compartidos, medios de Costa Rica e internacionales, noticias más reenviadas y labs/repos de IA.
 - **Salón de la fama de stickers**: los memes más usados de la comunidad (con filtro transparente de spam repetitivo).
-- **Mesa redonda IA**: la misma pregunta abierta respondida por 10 modelos de 5 familias (incluyendo modelos locales con Ollama) + explicación clara de cómo se cuidaron los datos.
-- **Tarjeta PNG (1080×1350)** lista para compartir en WhatsApp, modo **Historia** y modo **Póster**.
+- **Puntos de vista**: la misma pregunta abierta respondida por 10 modelos de 5 familias (incluyendo modelos locales con Ollama) + explicación clara de cómo se cuidaron los datos.
+- **Tarjeta PNG (1080×1350)** lista para compartir en WhatsApp, con el sticker #1, tres citas de modelos y la dirección del sitio.
 
 ## Privacidad
 
