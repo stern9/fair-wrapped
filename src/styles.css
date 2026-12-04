@@ -1,4 +1,12 @@
 /* FAIR.CR Wrapped 2026: Afiches FAIR con ritmo (Opción A) + App Shell móvil sin oclusión. */
+@font-face {
+  font-family: "Hanken Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 :root {
   --header-h: 48px;
   --navy: #12124e;
@@ -425,14 +433,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 0 34px;
   font-size: 17px;
 }
-/* Entrada escalonada: cada pieza de la portada sube con un pequeño retraso */
-.slide-cover > :not(.ribbon) {
-  animation: coverRise .5s cubic-bezier(.22, 1, .36, 1) both;
+/* Título y bajada visibles al instante (sin retrasar LCP); los controles entran suavemente debajo */
+.slide-cover > .hero-actions,
+.slide-cover > .hero-teasers-wrap {
+  animation: coverRise .35s cubic-bezier(.22, 1, .36, 1) both;
 }
-.slide-cover > .hero-title { animation-delay: .07s; }
-.slide-cover > .slide-lead { animation-delay: .14s; }
-.slide-cover > .hero-actions { animation-delay: .22s; }
-.slide-cover > .hero-teasers-wrap { animation-delay: .32s; }
+.slide-cover > .hero-actions { animation-delay: .05s; }
+.slide-cover > .hero-teasers-wrap { animation-delay: .12s; }
 @keyframes coverRise {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }

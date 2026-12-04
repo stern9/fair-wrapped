@@ -1,4 +1,3 @@
-import "@fontsource-variable/hanken-grotesk/wght.css";
 import "./styles.css";
 import { track, trackSlideOnce } from "./analytics";
 import { buildConcentrationChart, buildHeatmapChart, buildMonthlyChart } from "./charts";
@@ -1431,7 +1430,7 @@ async function boot(): Promise<void> {
       channelIndex: 0,
       slideIndex: initialSlide,
       navDir: 1,
-      animateSlide: true,
+      animateSlide: false,
       revealed: { month: false, domain: false },
       quizPick: { month: null, domain: null },
       familyId: firstFamily,
